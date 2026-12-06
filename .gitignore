@@ -1,0 +1,15 @@
+data/
+.env
+.admin-pass
+src/vendor/
+src/node_modules/
+src/public/build/
+src/public/hot
+src/public/storage
+src/database/*.sqlite
+src/storage/framework/views/*.php
+src/storage/framework/sessions/*
+src/storage/framework/cache/data/*
+src/storage/logs/*
+!src/storage/**/.gitignore
+*.bak-*

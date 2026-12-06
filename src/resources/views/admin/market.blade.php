@@ -1,0 +1,11 @@
+@extends('admin.layout')
+@php $can = auth()->user()->can('projects.markets'); $label = ['project' => __('this project'), 'country' => local_name($x->country->name), 'default' => __('the default profile')]; @endphp
+@section('title', $x->project->name.' · '.local_name($x->country->name))
+@section('main')
+<div class="ix-head"><div><div class="ix-crumb"><a href="/projects">{{ __('Projects') }}</a> / <a href="/projects/{{ $x->project_id }}">{{ $x->project->name }}</a></div><h1>{{ local_name($x->country->name) }}</h1><p>{{ __('In use now:') }} @foreach (\App\Support\Markets::PARTS as $p => $l){{ __(':part from :source', ['part' => mb_strtolower(__($l)), 'source' => $label[$now['source'][$p]]]) }}{{ $loop->last ? '.' : __(', ') }}@endforeach</p></div>@if ($can)<button class="btn btn-outline-danger" type="button" data-bs-toggle="modal" data-bs-target="#del" data-url="/projects/{{ $x->project_id }}/countries/{{ $x->id }}" data-name="{{ local_name($x->country->name) }}"><x-ti name="trash" />{{ __('Remove country') }}</button>@endif</div>
+@include('admin.errors')
+<form data-edit method="post" action="/projects/{{ $x->project_id }}/countries/{{ $x->id }}">@csrf @method('put')<div class="main-col">
+<section class="card"><div class="card-body"><label class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" name="is_active" value="1" @checked(old('_token') ? old('is_active') : $x->is_active) @disabled(! $can)><span class="form-check-label fw-medium">{{ __(':project is active in :country', ['project' => $x->project->name, 'country' => local_name($x->country->name)]) }}</span></label></div></section>
+@foreach (\App\Support\Markets::PARTS as $p => $l)@include('admin.part', ['part' => $p, 'row' => $x, 'isDefault' => false, 'can' => $can, 'inheritLabel' => __('Use the :country settings', ['country' => local_name($x->country->name)]), 'inherited' => $base[$p]])@endforeach
+</div>@if ($can)<div class="save-bar"><button class="btn btn-primary" type="submit">{{ __('Save changes') }}</button><a class="btn" href="/projects/{{ $x->project_id }}">{{ __('Back to project') }}</a><span class="dirty" hidden>{{ __('Unsaved changes') }}</span></div>@endif</form>
+@endsection

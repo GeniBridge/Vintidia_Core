@@ -1,0 +1,14 @@
+# os.vintidia.com — Vintidia Center (Laravel dashboard). Data: ./data (SQLite database, logs).
+# Deploy: docker compose up -d --build   (base image intellnix-php:8.4 is shared with intellnix.com: PHP 8.4 + nginx + supervisor)
+services:
+  web:
+    build: { context: ., dockerfile: docker/Dockerfile }
+    image: vintidia-os:latest
+    container_name: vintidia_os
+    restart: unless-stopped
+    env_file: .env
+    volumes: ["./data:/data"]
+    networks: [srv_frontend]
+networks:
+  srv_frontend:
+    external: true

@@ -1,0 +1,3 @@
+/* Arabic: Tabler right-to-left build + the same Vintidia styles */
+@import '@tabler/core/dist/css/tabler.rtl.css';
+@import './vx.css';
