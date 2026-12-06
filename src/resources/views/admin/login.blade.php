@@ -3,8 +3,7 @@
 @section('body')
 <div class="login">
     <aside>
-        <a class="ix-brand" href="/">@include(app()->getLocale() === 'ar' ? 'admin.logo-ar' : 'admin.logo')</a>
-        @include(app()->getLocale() === 'ar' ? 'admin.tagline-ar' : 'admin.tagline')
+        <a class="ix-brand" href="/">@include(app()->getLocale() === 'ar' ? 'admin.lockup-ar' : 'admin.lockup')</a>
     </aside>
     <main><form method="post" action="/login">
         @csrf

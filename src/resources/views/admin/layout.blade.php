@@ -8,7 +8,7 @@
 <div class="page">
     <aside class="navbar navbar-vertical navbar-expand-lg ix-side">
         <div class="container-fluid">
-            <a class="ix-brand" href="/">@include(app()->getLocale() === 'ar' ? 'admin.logo-ar' : 'admin.logo')</a>
+            <a class="ix-brand vx-brand" href="/">@include(app()->getLocale() === 'ar' ? 'admin.logo-ar' : 'admin.logo')<span class="vx-brand-tag"><i></i>{{ __('Smart tech for everything') }}</span></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#side" aria-controls="side" aria-expanded="false" aria-label="{{ __('Menu') }}"><x-ti name="menu-2" /></button>
             <div class="collapse navbar-collapse" id="side"><nav class="navbar-nav" aria-label="{{ __('Main') }}">
                 <a @class(['nav-link', 'active' => $here === '']) href="/"><x-ti name="home" />{{ __('Dashboard') }}</a>
