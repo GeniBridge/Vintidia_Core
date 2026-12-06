@@ -1,0 +1,11 @@
+@extends('admin.layout')
+@php $new = ! $x->exists; $has = old('_token') ? (array) old('permissions', []) : ($x->permissions ?? []); @endphp
+@section('title', $new ? __('Add role') : $x->name)
+@section('main')
+<div class="ix-head"><div><div class="ix-crumb"><a href="/roles">{{ __('Roles & permissions') }}</a></div><h1>{{ $new ? __('Add role') : $x->name }}</h1></div></div>
+@include('admin.errors')
+<form data-edit method="post" action="/roles{{ $new ? '' : '/'.$x->id }}">@csrf @unless ($new)@method('put')@endunless<div class="main-col">
+<section class="card"><div class="card-body"><div class="row g-3"><div class="col-md-5"><label class="form-label" for="name">{{ __('Role name') }}</label><input @class(['form-control', 'is-invalid' => $errors->has('name')]) id="name" name="name" value="{{ old('name', $x->name) }}" maxlength="60" required></div><div class="col-md-7"><label class="form-label" for="description">{{ __('Description') }}</label><input class="form-control" id="description" name="description" value="{{ old('description', $x->description) }}" maxlength="200"></div></div></div></section>
+@foreach ($groups as $area => $rows)<section class="card perm"><div class="card-header justify-content-between"><h2 class="card-title mb-0">{{ __($area) }}</h2><button class="btn btn-sm" type="button" data-all>{{ __('Select all') }}</button></div><div class="table-responsive"><table class="table mb-0"><tbody>@foreach ($rows as $row => $perms)<tr><th scope="row" class="fw-medium" style="width:240px">{{ __($row) }}</th><td><div class="d-flex flex-wrap gap-4">@foreach ($perms as $p => $l)<label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="permissions[]" value="{{ $p }}" @checked(in_array($p, $has)) @disabled(! in_array($p, $mine))><span class="form-check-label">{{ __($l) }}</span></label>@endforeach</div></td></tr>@endforeach</tbody></table></div></section>@endforeach
+</div><div class="save-bar"><button class="btn btn-primary" type="submit">{{ $new ? __('Add role') : __('Save role') }}</button><a class="btn" href="/roles">{{ $new ? __('Cancel') : __('Back to list') }}</a><span class="dirty" hidden>{{ __('Unsaved changes') }}</span></div></form>
+@endsection

@@ -1,0 +1,1 @@
+@if ($errors->any())<div class="alert alert-danger" role="alert"><div><b>{{ __('Please check the marked fields.') }}</b><ul class="mb-0 mt-1">@foreach (array_slice(array_unique($errors->all()), 0, 8) as $e)<li>{{ $e }}</li>@endforeach</ul></div></div>@endif
