@@ -237,3 +237,12 @@ a { color: var(--vx-ink); } a:hover { color: #000; }
 [dir="rtl"] .ix-side .nav-link.active { font-weight: 500; }
 [dir="rtl"] .ix-side .vx-group-list .nav-link { font-size: 12.5px; }
 [dir="rtl"] .ix-side .nav-title { letter-spacing: 0; font-size: 11.5px; }
+
+/* ---------- logo + tagline ---------- */
+.login .vx-lockup { display: block; width: min(330px, 100%); height: auto; }
+@media (max-width: 860px) { .login .vx-lockup { width: 270px; } }
+.ix-brand.vx-brand { flex-direction: column; align-items: flex-start; gap: 7px; }
+.vx-brand-tag { display: flex; align-items: center; gap: 8px; font-size: 9px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #6B7585; line-height: 1; white-space: nowrap; }
+.vx-brand-tag i { width: 18px; height: 3px; border-radius: 3px; background: #3DFF8B; flex: none; }
+[dir="rtl"] .vx-brand-tag { font-size: 11px; letter-spacing: 0; font-weight: 500; }
+@media (max-width: 991.98px) { .ix-brand.vx-brand { gap: 5px; } }
