@@ -1,0 +1,14 @@
+# Dashboard (Laravel). Data: ./data (SQLite database, logs). Names come from APP_SLUG in ./.env.
+# Deploy: docker compose up -d --build   (base image intellnix-php:8.4: PHP 8.4 + nginx + supervisor; build it from docker/base.Dockerfile if missing)
+services:
+  web:
+    build: { context: ., dockerfile: docker/Dockerfile }
+    image: ${APP_SLUG:-dashboard}:latest
+    container_name: ${APP_SLUG:-dashboard}
+    restart: unless-stopped
+    env_file: .env
+    volumes: ["./data:/data"]
+    networks: [srv_frontend]
+networks:
+  srv_frontend:
+    external: true

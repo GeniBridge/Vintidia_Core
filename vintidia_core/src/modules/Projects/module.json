@@ -1,0 +1,12 @@
+{
+  "name": "projects",
+  "title": "Projects",
+  "description": "Products, sites and services with their status",
+  "version": "1.0.0",
+  "core": ">=1.0 <2.0",
+  "requires": {},
+  "conflicts": [],
+  "industries": ["all"],
+  "provider": "Modules\\Projects\\ProjectsServiceProvider",
+  "icon": "stack-2"
+}

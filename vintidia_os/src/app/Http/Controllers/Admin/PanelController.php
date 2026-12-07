@@ -61,6 +61,13 @@ class PanelController extends Controller
         return back()->with('ok', __('Settings saved.'));
     }
 
+    /** The bell was opened: everything up to now counts as seen. */
+    public function notificationsSeen(Request $r)
+    {
+        $r->user()->forceFill(['notifications_seen_at' => now()])->saveQuietly();
+        return response()->noContent();
+    }
+
     public function search(Request $r)
     {
         $q = trim((string) $r->query('q', ''));

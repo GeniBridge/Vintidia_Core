@@ -1,0 +1,5 @@
+/* Arabic: Tabler right-to-left build + the same styles */
+@import './fonts.css';
+@import '@tabler/core/dist/css/tabler.rtl.css';
+@import './theme.css';
+@import './vx.css';

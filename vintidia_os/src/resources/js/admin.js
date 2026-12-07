@@ -163,3 +163,12 @@ if (loader) {
     document.addEventListener('submit', (e) => { if (!e.defaultPrevented) go(); });
     addEventListener('pageshow', (e) => { if (e.persisted) { loader.classList.remove('go'); done(); } });
 }
+
+/* ---------- header notifications: opening the bell marks them as seen ---------- */
+const bell = $('.vx-notify');
+if (bell) bell.addEventListener('shown.bs.dropdown', () => {
+    if (!bell.hasAttribute('data-unseen')) return;
+    bell.removeAttribute('data-unseen');
+    fetch('/notifications/seen', { method: 'POST', headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').content, 'Accept': 'application/json' } })
+        .then((r) => { if (r.ok) bell.querySelector('.vx-dot')?.remove(); });
+});

@@ -1,0 +1,16 @@
+/* ============================================================
+   THEME: the only file to change for a new project's colours.
+   ink    = main dark colour (text, buttons, active menu)
+   accent = highlight colour (bars, focus ring, loader, marks)
+   Keep the -rgb values in step with the hex values.
+   ============================================================ */
+:root {
+    --brand-ink: #121A2B;
+    --brand-ink-rgb: 18, 26, 43;
+    --brand-accent: #3DFF8B;
+    --brand-accent-rgb: 61, 255, 139;
+    --brand-accent-ink: #0A6B37;   /* accent text on white (darker, readable) */
+    --brand-accent-tint: #E3FFEF;  /* very light accent background */
+    --brand-font: 'Montserrat';    /* also change the @fontsource imports in fonts.css */
+    --brand-font-ar: 'Alexandria';
+}

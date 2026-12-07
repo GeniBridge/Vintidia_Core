@@ -305,5 +305,13 @@
     "the default profile": "الملف الافتراضي",
     "this project": "هذا المشروع",
     "you": "أنت",
-    "Smart tech for everything": "تقنية ذكية لكل شيء"
+    "Smart tech for everything": "تقنية ذكية لكل شيء",
+    "Encrypted connection": "اتصال مشفّر",
+    "Role": "الدور",
+    "Permissions": "الصلاحيات",
+    "Notifications": "الإشعارات",
+    "No notifications yet": "لا توجد إشعارات بعد",
+    "Changes by your team appear here.": "تظهر هنا التغييرات التي يجريها فريقك.",
+    "View all activity": "عرض كل النشاط",
+    ":n new": ":n جديد"
 }

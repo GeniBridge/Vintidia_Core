@@ -20,6 +20,7 @@ Route::middleware(['auth', 'auth.session', AdminAccount::class])->group(function
     Route::get('account', [AuthController::class, 'profile']);
     Route::put('account', [AuthController::class, 'updateProfile']);
     Route::get('search', [PanelController::class, 'search']);
+    Route::post('notifications/seen', [PanelController::class, 'notificationsSeen'])->middleware('throttle:60,1');
     Route::get('settings', [PanelController::class, 'settings'])->can('settings.edit');
     Route::put('settings', [PanelController::class, 'saveSettings'])->can('settings.edit');
     Route::controller(UserController::class)->group(function () {

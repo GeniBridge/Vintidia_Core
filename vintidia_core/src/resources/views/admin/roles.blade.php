@@ -1,0 +1,8 @@
+@extends('admin.layout')
+@section('title', __('Roles & permissions'))
+@section('main')
+<div class="ix-head"><div><h1>{{ __('Roles & permissions') }}</h1><p>{{ __('A role is a set of permissions. Give users one or more roles.') }}</p></div><a class="btn btn-primary" href="/roles/new"><x-ti name="plus" />{{ __('Add role') }}</a></div>
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>{{ __('Role') }}</th><th>{{ __('Users') }}</th><th>{{ __('Permissions') }}</th><th class="w-act"><span class="visually-hidden">{{ __('Actions') }}</span></th></tr></thead><tbody>
+@foreach ($rows as $r)<tr><td><div class="who"><span class="tile"><x-ti name="shield-lock" /></span><span>@if ($may($r))<a href="/roles/{{ $r->id }}">{{ __($r->name) }}</a>@else<strong>{{ __($r->name) }}</strong>@endif<small>{{ __($r->description) }}</small></span></div></td><td class="text-secondary text-nowrap">{{ trans_choice(':n user|:n users', $r->users_count, ['n' => $r->users_count]) }}</td><td><span class="badge {{ $r->is_super ? 'ok' : 'soft' }}">{{ $r->is_super ? __('All permissions') : __(':n of :total permissions', ['n' => count(array_intersect($r->permissions, \App\Admin\Perms::all())), 'total' => $total]) }}</span></td><td class="w-act">@if ($may($r))<a class="btn btn-icon quiet" href="/roles/{{ $r->id }}" aria-label="{{ __('Edit') }} {{ $r->name }}" title="{{ __('Edit') }}"><x-ti name="edit" /></a><button class="btn btn-icon quiet del" type="button" data-bs-toggle="modal" data-bs-target="#del" data-url="/roles/{{ $r->id }}" data-name="{{ $r->name }}" aria-label="{{ __('Delete') }} {{ $r->name }}" title="{{ __('Delete') }}"><x-ti name="trash" /></button>@endif</td></tr>@endforeach
+</tbody></table></div></div>
+@endsection
