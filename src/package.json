@@ -1,3 +1,1 @@
-{ "private": true, "type": "module", "scripts": { "build": "vite build", "dev": "vite" },
-  "devDependencies": { "laravel-vite-plugin": "^3.1", "vite": "^8.0.0" },
-  "dependencies": { "@popperjs/core": "2.11.8", "@tabler/core": "1.7.4", "bootstrap": "5.3.8", "sortablejs": "1.15.7" } }
+{"private":true,"type":"module","scripts":{"build":"vite build","dev":"vite"},"devDependencies":{"laravel-vite-plugin":"^3.1","vite":"^8.0.0"},"dependencies":{"@fontsource/alexandria":"^5.3.1","@fontsource/montserrat":"^5.3.1","@popperjs/core":"2.11.8","@tabler/core":"1.7.4","bootstrap":"5.3.8","sortablejs":"1.15.7"}}

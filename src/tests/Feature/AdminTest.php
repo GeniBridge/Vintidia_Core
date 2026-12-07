@@ -276,4 +276,20 @@ class AdminTest extends TestCase
             $this->get('/')->assertSee($words[1])->assertSee($words[2]);
         }
     }
+
+    public function test_notifications_show_changes_by_others_until_seen(): void
+    {
+        $me = $this->user(); $other = $this->user();
+        $this->actingAs($other); AdminLog::add('Added project', 'Bell-test');
+        $this->actingAs($me); AdminLog::add('Changed settings', 'Own-change');
+        $html = $this->get('/account')->assertOk()->getContent();
+        $this->assertStringContainsString('Bell-test', $html);
+        $this->assertStringNotContainsString('Own-change</span>', $html);
+        $this->assertStringContainsString('1 new', $html);
+        $this->post('/notifications/seen')->assertNoContent();
+        $this->assertNotNull($me->fresh()->notifications_seen_at);
+        $this->get('/account')->assertOk()->assertDontSee('1 new')->assertSee('Bell-test');
+        // without the activity log permission the bell stays empty
+        $this->actingAs($this->withPerms([]))->get('/account')->assertOk()->assertDontSee('Bell-test')->assertSee('No notifications yet');
+    }
 }
