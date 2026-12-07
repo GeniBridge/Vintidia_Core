@@ -1,0 +1,7 @@
+@extends('admin.layout')
+@section('title', __('Projects'))
+@section('main')
+<div class="ix-head"><div><h1>{{ __('Projects') }}</h1><p>{{ __('Products, sites and services with their status') }}</p></div>@can('projects.create')<a class="btn btn-primary" href="/projects/new"><x-ti name="plus" />{{ __('Add project') }}</a>@endcan</div>
+@if ($rows->isEmpty())<div class="card"><div class="empty-ix"><span class="tile"><x-ti name="stack-2" /></span><strong>{{ __('No projects yet') }}</strong>{{ __('Add the first project.') }}@can('projects.create')<div class="mt-3"><a class="btn btn-primary" href="/projects/new"><x-ti name="plus" />{{ __('Add project') }}</a></div>@endcan</div></div>@endif
+<div class="row g-3">@foreach ($rows as $p)<div class="col-md-6 col-xl-4"><div class="card h-100"><div class="card-body"><div class="d-flex align-items-start gap-3 mb-3"><span class="tile"><x-ti name="stack-2" /></span><div class="flex-fill"><h3 class="mb-0"><a class="text-reset" href="/projects/{{ $p->id }}">{{ $p->name }}</a></h3><span class="text-secondary">{{ $p->url ? preg_replace('#^https://#', '', $p->url) : $p->division }}</span></div><span class="badge {{ ['live' => 'ok', 'building' => 'warn'][$p->status] ?? 'soft' }}">{{ __(\Modules\Projects\Models\Project::STATUS[$p->status]) }}</span></div><p class="text-secondary mb-0">{{ $p->description }}</p></div></div></div></div>@endforeach</div>
+@endsection

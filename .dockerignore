@@ -1,0 +1,11 @@
+data
+.env
+.admin-pass
+src/vendor
+src/node_modules
+src/public/build
+src/.env
+src/database/*.sqlite
+src/storage/logs/*
+src/storage/framework/views/*
+src/bootstrap/cache/*.php
