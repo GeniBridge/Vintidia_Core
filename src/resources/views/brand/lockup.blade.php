@@ -1,0 +1,2 @@
+{{-- Sign-in logo: logo with the tagline under it. Replace with the project's SVG lockup (class="vx-lockup"). --}}
+<div class="vx-lockup"><span class="vx-logo-auto"><span class="vx-mark" aria-hidden="true">{{ mb_strtoupper(mb_substr(config('brand.name'), 0, 1)) }}</span><b>{{ config('brand.name') }}</b></span>@if (config('brand.tagline'))<span class="vx-brand-tag"><i></i>{{ __(config('brand.tagline')) }}</span>@endif</div>
