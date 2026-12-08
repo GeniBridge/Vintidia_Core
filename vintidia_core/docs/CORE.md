@@ -75,6 +75,10 @@ Rule: the core holds only what **every** project needs. If one industry could li
 | Dates and numbers per language | 🔶 dates yes, numbers partly | v1 |
 | Check that every text has every translation (test) | ⬜ | v1 |
 
+### Languages added per installation ✅ (7 Dec 2026)
+
+System → Languages: add French, Spanish or German (Languages::CATALOGUE, founder choice), translate by hand (no automatic translation, founder decision), switch on; missing texts fall back to English; right to left detected; files in data/storage/app/lang.
+
 ## 6. Design system
 
 | Part | Status | Priority |

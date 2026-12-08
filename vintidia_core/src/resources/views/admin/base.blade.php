@@ -1,5 +1,5 @@
 <!doctype html>
-@php $rtl = app()->getLocale() === 'ar'; $words = collect(['Saved.', 'Could not save. Reload the page and try again.', 'Order saved.', 'Could not save the order.', 'Close', 'Today', ':n action', ':n actions', 'action in the last :d days', 'actions in the last :d days'])->mapWithKeys(fn ($k) => [$k => __($k)]); @endphp
+@php $rtl = \App\Support\Languages::rtl(app()->getLocale()); $words = collect(['Saved.', 'Could not save. Reload the page and try again.', 'Order saved.', 'Could not save the order.', 'Close', 'Today', ':n action', ':n actions', 'action in the last :d days', 'actions in the last :d days'])->mapWithKeys(fn ($k) => [$k => __($k)]); @endphp
 <html lang="{{ app()->getLocale() }}" dir="{{ $rtl ? 'rtl' : 'ltr' }}" data-bs-theme="light">
 <head>
     <meta charset="utf-8">

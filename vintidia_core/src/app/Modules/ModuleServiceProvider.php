@@ -40,13 +40,18 @@ abstract class ModuleServiceProvider extends ServiceProvider
     /** @param array<string, array<string, string>> $rows row label => [permission => label] */
     protected function permissions(string $area, array $rows): void { $this->modules()->add('permissions', $this->name(), ['area' => $area, 'rows' => $rows]); }
 
-    /** A sidebar link. Group "workspace" exists; another key needs menuGroup(). */
+    /**
+     * A sidebar link. $group "own" puts it in the plugin's own menu (one link: a single item; more: a sub menu
+     * named and drawn with the plugin's title and icon; module.json "menu.place" says where that menu goes).
+     * "users", "tools" or "settings" add it to that core group (for example the plugin's settings page);
+     * another key needs menuGroup().
+     */
     protected function menu(string $group, string $label, string $url, string $icon, string $can, int $order = 50): void
     {
         $this->modules()->add('menu', $this->name(), compact('group', 'label', 'url', 'icon', 'can', 'order'));
     }
 
-    protected function menuGroup(string $key, string $label, int $order = 50): void { $this->modules()->add('groups', $this->name(), compact('key', 'label', 'order')); }
+    protected function menuGroup(string $key, string $label, int $order = 50, string $icon = 'category'): void { $this->modules()->add('groups', $this->name(), compact('key', 'label', 'order', 'icon')); }
 
     /** Dashboard number tile. $value returns [value, new in last 30 days or null, note]. */
     protected function kpi(string $label, string $icon, string $url, string $can, \Closure $value, int $order = 50): void
@@ -54,10 +59,15 @@ abstract class ModuleServiceProvider extends ServiceProvider
         $this->modules()->add('kpis', $this->name(), compact('label', 'icon', 'url', 'can', 'value', 'order'));
     }
 
-    /** Dashboard card: a view of the plugin, in the main column or the side column. */
-    protected function card(string $view, string $can, \Closure $data, string $column = 'main', int $order = 50): void
+    /**
+     * Dashboard card: a view of the plugin, in the main column or the side column (where it starts; each person can move or hide it).
+     * $title names the card in "Customize the dashboard".
+     */
+    protected function card(string $view, string $can, \Closure $data, string $column = 'main', int $order = 50, ?string $title = null): void
     {
-        $this->modules()->add('cards', $this->name(), compact('view', 'can', 'data', 'column', 'order'));
+        $id = $view;
+        $title ??= \Illuminate\Support\Str::headline(\Illuminate\Support\Str::afterLast($view, '.'));
+        $this->modules()->add('cards', $this->name(), compact('id', 'title', 'view', 'can', 'data', 'column', 'order'));
     }
 
     /** "Get set up" step on the dashboard. */

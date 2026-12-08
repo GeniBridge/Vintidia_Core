@@ -12,7 +12,7 @@ class User extends Authenticatable
 {
     protected function casts(): array
     {
-        return ['password' => 'hashed', 'is_active' => 'boolean', 'must_change_password' => 'boolean', 'last_login_at' => 'datetime', 'notifications_seen_at' => 'datetime'];
+        return ['password' => 'hashed', 'is_active' => 'boolean', 'must_change_password' => 'boolean', 'last_login_at' => 'datetime', 'notifications_seen_at' => 'datetime', 'dashboard' => 'array'];
     }
 
     public function roles() { return $this->belongsToMany(Role::class); }

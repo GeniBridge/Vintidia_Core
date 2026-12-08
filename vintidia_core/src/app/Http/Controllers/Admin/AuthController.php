@@ -35,7 +35,7 @@ class AuthController extends Controller
     /** Header switch: changes the language now and keeps it as the user's default. */
     public function language(Request $r)
     {
-        $d = $r->validate(['locale' => ['required', \Illuminate\Validation\Rule::in(array_keys(\App\Support\Languages::LIST))]]);
+        $d = $r->validate(['locale' => ['required', \Illuminate\Validation\Rule::in(array_keys(\App\Support\Languages::all()))]]);
         $r->user()?->forceFill(['locale' => $d['locale']])->saveQuietly();
         Cookie::queue('vx_lang', $d['locale'], 60 * 24 * 365);
         app()->setLocale($d['locale']);
@@ -44,7 +44,7 @@ class AuthController extends Controller
 
     public function logout(Request $r)
     {
-        Cookie::queue('vx_lang', $r->user()?->locale ?? 'en', 60 * 24 * 365);
+        Cookie::queue('vx_lang', $r->user()?->locale ?? \App\Support\Languages::default(), 60 * 24 * 365);
         Auth::logout();
         $r->session()->invalidate();
         $r->session()->regenerateToken();
@@ -59,7 +59,7 @@ class AuthController extends Controller
         $data = $r->validate([
             'name' => ['required', 'string', 'max:80'], 'email' => ['required', 'email', 'max:255', 'unique:users,email,'.$u->id],
             'password' => ['nullable', 'confirmed', Password::min(10)], 'current_password' => ['required', 'string'],
-            'locale' => ['nullable', \Illuminate\Validation\Rule::in(array_keys(\App\Support\Languages::LIST))],
+            'locale' => ['nullable', \Illuminate\Validation\Rule::in(array_keys(\App\Support\Languages::all()))],
         ]);
         if (! Hash::check($data['current_password'], $u->password)) throw ValidationException::withMessages(['current_password' => __('The current password is not correct.')]);
         $u->fill(['name' => $data['name'], 'email' => $data['email'], 'locale' => $data['locale'] ?? $u->locale]);

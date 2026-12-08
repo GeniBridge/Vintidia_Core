@@ -11,7 +11,7 @@ class Perms
         $groups = [];
         foreach (app(\App\Modules\Modules::class)->on('permissions') as $g) $groups[$g['area']] = ($groups[$g['area']] ?? []) + $g['rows'];
         return $groups + [
-            'System' => ['Settings' => ['settings.edit' => 'Edit'], 'Users' => ['users.view' => 'View', 'users.manage' => 'Manage'], 'Roles' => ['roles.manage' => 'Manage'], 'Activity log' => ['activity.view' => 'View']],
+            'System' => ['Settings' => ['settings.edit' => 'Edit'], 'Users' => ['users.view' => 'View', 'users.manage' => 'Manage'], 'Roles' => ['roles.manage' => 'Manage'], 'Languages' => ['languages.manage' => 'Manage'], 'Activity log' => ['activity.view' => 'View']],
         ];
     }
 

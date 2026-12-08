@@ -30,6 +30,20 @@ src/modules/Projects/
 Commands run inside the container: `docker exec -u www-data vintidia_core php artisan module:list`.
 Backups made before update and uninstall: `data/backups/`.
 
+## Languages
+
+English, Arabic and Italian come with the code. Any other language is added per installation from **System → Languages** (permission `languages.manage`), with no code change:
+
+1. Choose a language from the list (French, Spanish, German; the list is `Languages::CATALOGUE`) and add it. It starts **off**.
+2. Translate by hand in the editor (tabs *Not translated* / *All texts*, search, 40 texts per page). Texts not translated yet appear in English. There is no automatic translation (founder decision, 7 Dec 2026).
+3. Switch it on: everyone can choose it in the language menu.
+
+- Only languages that are **on** are offered in the language menus. English, Arabic and Italian can be switched off too.
+- One **default** language (English at first, *Make default* to change): always on, used before sign-in, for new users and for anyone whose language is switched off. It cannot be switched off or removed.
+- Texts of the core and of every plugin are included; a new plugin's texts show up as "Not translated".
+- Translations are saved in `data/storage/app/lang/<code>.json` (kept outside the code, so updates do not overwrite them).
+- A translation that loses a placeholder (`:name`) or a plural part (`a|b`) is refused.
+
 ## Run
 
 - Deploy: back up `data/database.sqlite`, then `docker compose up -d --build`.

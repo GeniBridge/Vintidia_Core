@@ -221,13 +221,13 @@ class AdminTest extends TestCase
         $u = $this->user();
         $p = $this->project(); $p->update(['name' => 'Shop', 'status' => 'live']);
         AdminLog::add('Signed in');
-        foreach (['ar' => ['مساحة العمل', 'منشور', 'سجّل الدخول'], 'it' => ['Area di lavoro', 'Online', 'Accesso eseguito']] as $l => $words) {
+        foreach (['ar' => [['كل المشاريع', 'الأدوات', 'الإعدادات'], 'منشور', 'سجّل الدخول'], 'it' => [['Tutti i progetti', 'Strumenti', 'Impostazioni'], 'Online', 'Accesso eseguito']] as $l => $words) {
             $u->forceFill(['locale' => $l])->save();
             $this->actingAs($u->fresh());
             foreach (['/', '/projects', "/projects/{$p->id}", '/users', '/users/new', '/roles', '/roles/new', '/activity', '/settings', '/account', '/search?q=Sh'] as $url) {
                 $this->get($url)->assertOk()->assertDontSee('{{', false);
             }
-            $this->get('/projects')->assertSee($words[0]);
+            $this->get('/projects')->assertSeeInOrder($words[0]);
             $this->get('/')->assertSee($words[1])->assertSee($words[2]);
         }
     }

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\LanguageController;
 use App\Http\Controllers\Admin\ModuleController;
 use App\Http\Controllers\Admin\PanelController;
 use App\Http\Controllers\Admin\UserController;
@@ -16,6 +17,8 @@ Route::middleware('guest')->group(function () {
 });
 Route::middleware(['auth', 'auth.session', AdminAccount::class])->group(function () {
     Route::get('/', [PanelController::class, 'dashboard']);
+    Route::put('dashboard/layout', [PanelController::class, 'saveLayout'])->middleware('throttle:60,1');
+    Route::delete('dashboard/layout', [PanelController::class, 'resetLayout']);
     Route::post('logout', [AuthController::class, 'logout']);
     Route::get('account', [AuthController::class, 'profile']);
     Route::put('account', [AuthController::class, 'updateProfile']);
@@ -37,6 +40,17 @@ Route::middleware(['auth', 'auth.session', AdminAccount::class])->group(function
         Route::put('roles/{id}', 'updateRole')->whereNumber('id')->can('roles.manage');
         Route::delete('roles/{id}', 'destroyRole')->whereNumber('id')->can('roles.manage');
         Route::get('activity', 'activity')->can('activity.view');
+    });
+    // languages added per installation (System → Languages)
+    Route::controller(LanguageController::class)->middleware('can:languages.manage')->group(function () {
+        Route::get('languages', 'index');
+        Route::post('languages', 'store');
+        $code = '[a-z]{2,3}';
+        Route::get('languages/{code}', 'edit')->where('code', $code);
+        Route::put('languages/{code}', 'update')->where('code', $code);
+        Route::delete('languages/{code}', 'destroy')->where('code', $code);
+        Route::put('languages/{code}/texts', 'saveTexts')->where('code', $code);
+        Route::put('languages/{code}/default', 'makeDefault')->where('code', $code);
     });
     // plugins (only Super admin): install, switch on/off, update, uninstall
     Route::controller(ModuleController::class)->middleware('can:modules.manage')->group(function () {

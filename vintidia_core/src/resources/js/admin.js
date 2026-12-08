@@ -40,6 +40,29 @@ $$('[data-order]').forEach((list) => {
     });
 });
 
+// dashboard: each person moves and hides their own cards
+const grid = $('[data-layout]');
+if (grid) {
+    const panel = $('#vx-customize'), btn = $('[data-customize]'), cols = $$('[data-col]', grid);
+    const open = (on) => { panel.hidden = !on; grid.classList.toggle('editing', on); btn.setAttribute('aria-expanded', String(on)); if (on) panel.scrollIntoView({ block: 'nearest' }); };
+    btn.addEventListener('click', () => open(panel.hidden));
+    $('[data-customize-done]').addEventListener('click', () => { open(false); btn.focus(); });
+    const layout = () => ({ ...Object.fromEntries(cols.map((c) => [c.dataset.col, $$(':scope > [data-card]', c).map((x) => x.dataset.card)])), hidden: $$('[data-show-card]', panel).filter((i) => !i.checked).map((i) => i.value) });
+    const save = async (reload = false) => { try { await send(grid.dataset.layout, 'PUT', layout()); if (reload) location.reload(); else toast(t('Saved.')); } catch { toast(t('Could not save. Reload the page and try again.'), true); } };
+    cols.forEach((c) => Sortable.create(c, { group: 'dash', handle: '.grip', draggable: '[data-card]', animation: 150, onEnd: (e) => (e.from !== e.to || e.oldIndex !== e.newIndex) && save() }));
+    grid.addEventListener('keydown', (e) => {
+        const g = e.target.closest('.grip'); if (!g || !['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+        e.preventDefault(); const slot = g.closest('[data-card]');
+        if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { const sib = e.key === 'ArrowUp' ? slot.previousElementSibling : slot.nextElementSibling; if (!sib) return; e.key === 'ArrowUp' ? sib.before(slot) : sib.after(slot); }
+        else { const other = cols.find((c) => c !== slot.parentElement); if (!other) return; other.prepend(slot); }
+        g.focus(); save();
+    });
+    // hide from the card's bar, or tick / untick in the panel (a card shown again is read from the server)
+    const drop = (slot) => slot?.parentNode?.removeChild(slot);
+    grid.addEventListener('click', (e) => { const b = e.target.closest('[data-hide-card]'); if (!b) return; const slot = b.closest('[data-card]'), box = $$('[data-show-card]', panel).find((i) => i.value === slot.dataset.card); if (box) box.checked = false; drop(slot); save(); });
+    $$('[data-show-card]', panel).forEach((i) => i.addEventListener('change', () => { const slot = $$('[data-card]', grid).find((x) => x.dataset.card === i.value); if (i.checked) save(!slot); else { drop(slot); save(); } }));
+}
+
 // delete confirmation
 const del = $('#del');
 if (del) del.addEventListener('show.bs.modal', (e) => { const b = e.relatedTarget; $('form', del).action = b.dataset.url; $('[data-name]', del).textContent = b.dataset.name; });

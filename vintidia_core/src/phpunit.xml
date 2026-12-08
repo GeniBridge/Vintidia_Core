@@ -24,6 +24,7 @@
         <env name="APP_ENV" value="testing"/>
         <env name="APP_KEY" value="base64:Tr/+r40F0WpEWRKTRCGO0m7KJRgp9RDWu3VShqq4NVQ="/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
+        <env name="CORE_LANG_PATH" value="/tmp/vx-core-lang-tests"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="BROADCAST_CONNECTION" value="null"/>
         <env name="CACHE_STORE" value="array"/>

@@ -8,5 +8,6 @@
   "conflicts": [],
   "industries": ["all"],
   "provider": "Modules\\Projects\\ProjectsServiceProvider",
-  "icon": "stack-2"
+  "icon": "stack-2",
+  "menu": { "place": "top", "order": 10 }
 }

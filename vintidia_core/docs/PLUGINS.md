@@ -85,10 +85,12 @@ class CrmServiceProvider extends ModuleServiceProvider   // App\Modules\ModuleSe
 
         $this->permissions('Workspace', ['Customers' => ['crm.view' => 'View', 'crm.edit' => 'Edit', 'crm.create' => 'Add', 'crm.delete' => 'Delete']]);
         $this->roleDefaults(['Manager' => ['crm.view', 'crm.edit', 'crm.create'], 'Viewer' => ['crm.view']]);
-        $this->menu('workspace', 'Customers', '/crm', 'users', 'crm.view', order: 20);
+        $this->menu('own', 'All customers', '/crm', 'users', 'crm.view', 10);       // the plugin's own menu
+        $this->menu('own', 'New customer', '/crm/new', 'plus', 'crm.create', 20);   // 2+ links: a sub menu
+        $this->menu('settings', 'Customers', '/crm/settings', 'users', 'crm.settings'); // under Settings
         $this->action('New customer', '/crm/new', 'plus', 'crm.create');
         $this->kpi('Customers', 'users', '/crm', 'crm.view', fn () => [Customer::count(), Customer::where('created_at', '>=', now()->subDays(30))->count(), '']);
-        $this->card('crm::dashboard.recent', 'crm.view', fn () => ['rows' => Customer::latest()->take(6)->get()], 'main');
+        $this->card('crm::dashboard.recent', 'crm.view', fn () => ['rows' => Customer::latest()->take(6)->get()], 'main', 50, 'Customers');
         $this->step('First customer', 'Add someone you work with', fn () => Customer::exists(), '/crm/new', 'crm.create');
         $this->search('Customers', 'users', 'crm.view', fn ($like) => Customer::where('name', 'like', $like)->take(12)->get()->map(fn ($c) => ['title' => $c->name, 'sub' => $c->email, 'url' => "/crm/{$c->id}"]));
     }
@@ -101,8 +103,8 @@ The working example is `src/modules/Projects/ProjectsServiceProvider.php`.
 |---|---|---|---|
 | `permissions()` | Permission groups and rows | Roles page, permission checks | ✅ |
 | `roleDefaults()` | Permissions given to existing roles (Manager, Viewer…) at install | Install | ✅ |
-| `menu()`, `menuGroup()` | Links in a sidebar group (`workspace` or a new group) | Sidebar | ✅ |
-| `kpi()`, `card()`, `step()`, `action()` | Number tiles, cards (main or side column), setup steps, top buttons; each checks its permission and shows real data only | Dashboard | ✅ |
+| `menu()`, `menuGroup()` | `own`: the plugin's own menu (title and icon from module.json; one link = single item, more = sub menu; `"menu": {"place": "top" \| "users" \| "tools" \| "settings", "order": 10}` in module.json says where it goes). `users`, `tools`, `settings`: a link in that core group. Another key: a new group | Sidebar | ✅ |
+| `kpi()`, `card()`, `step()`, `action()` | Number tiles, cards (start column main or side, and a title; each person can move or hide a card), setup steps, top buttons; each checks its permission and shows real data only | Dashboard | ✅ |
 | `search()` | A result group for the header search | Search page | ✅ |
 | Settings pages | A settings page for the plugin | Settings | ⬜ |
 | Notifications | Notification types (bell, e-mail) | Bell, e-mail | ⬜ |
