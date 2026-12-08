@@ -37,4 +37,6 @@ return [
 
 
 
+    // automatic translation of added languages (System → Languages); interface texts only
+
 ];

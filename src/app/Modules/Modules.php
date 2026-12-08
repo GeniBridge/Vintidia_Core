@@ -79,19 +79,68 @@ class Modules
         return collect($this->of('permissions', $module))->flatMap(fn ($g) => collect($g['rows'])->flatMap(fn ($p) => array_keys($p)))->values()->all();
     }
 
-    /** Sidebar groups with their links, sorted; only groups with at least one link. */
-    public function menu(): array
+    /** The core's own sidebar groups and links: group => [label, order, links [label, url, icon, permission, order], icon]. */
+    public const CORE_MENU = [
+        'users' => ['Users', 900, [['Users', '/users', 'users', 'users.view', 10], ['Roles & permissions', '/roles', 'shield-lock', 'roles.manage', 20]], 'users'],
+        'tools' => ['Tools', 910, [['Activity log', '/activity', 'history', 'activity.view', 10], ['Plugins', '/modules', 'puzzle', 'modules.manage', 20]], 'tool'],
+        'settings' => ['Settings', 920, [['General', '/settings', 'settings', 'settings.edit', 10], ['Languages', '/languages', 'language', 'languages.manage', 20]], 'settings'],
+    ];
+
+    /**
+     * The sidebar for one person: ['top' => items, 'groups' => [key, label, items]], only what they may open.
+     * An item is a link ['type' => 'link', label, url, icon, active] or a plugin's sub menu ['type' => 'sub', key, label, icon, links, active].
+     * $path is the current page (without the first slash): the link whose address matches it best is active.
+     */
+    public function menu(\Illuminate\Contracts\Auth\Access\Authorizable $user, string $path = ''): array
     {
-        $labels = ['workspace' => ['Workspace', 10]];
-        foreach ($this->on('groups') as $g) $labels[$g['key']] ??= [$g['label'], $g['order']];
+        $link = fn (array $l) => ['type' => 'link', 'label' => $l['label'], 'url' => $l['url'], 'icon' => $l['icon'], 'order' => $l['order'], 'active' => false];
         $groups = [];
-        foreach ($this->on('menu') as $l) $groups[$l['group']][] = $l;
-        $out = [];
-        foreach ($groups as $key => $links) {
-            usort($links, fn ($a, $b) => $a['order'] <=> $b['order']);
-            $out[$key] = ['key' => $key, 'label' => $labels[$key][0] ?? ucfirst($key), 'order' => $labels[$key][1] ?? 50, 'links' => $links];
+        foreach (self::CORE_MENU as $key => [$label, $order, $links, $icon]) {
+            $groups[$key] = ['key' => $key, 'label' => $label, 'icon' => $icon, 'order' => $order, 'items' => []];
+            foreach ($links as [$l, $u, $i, $can, $o]) if ($user->can($can)) $groups[$key]['items'][] = $link(['label' => $l, 'url' => $u, 'icon' => $i, 'order' => $o]);
         }
-        uasort($out, fn ($a, $b) => $a['order'] <=> $b['order']);
-        return $out;
+        foreach ($this->points['groups'] as $e) if ($this->enabled($e['module'])) $groups[$e['item']['key']] ??= ['key' => $e['item']['key'], 'label' => $e['item']['label'], 'icon' => $e['item']['icon'], 'order' => $e['item']['order'], 'items' => []];
+
+        // each plugin's own menu, and its links in other groups
+        $own = [];
+        foreach ($this->points['menu'] as $e) {
+            $l = $e['item'];
+            if (! $this->enabled($e['module']) || ! $user->can($l['can'])) continue;
+            if (in_array($l['group'], ['own', 'workspace'], true) || ! isset($groups[$l['group']])) $own[$e['module']][] = $l;
+            else $groups[$l['group']]['items'][] = $link($l);
+        }
+        $top = [];
+        foreach ($own as $module => $links) {
+            usort($links, fn ($a, $b) => $a['order'] <=> $b['order']);
+            $m = $this->get($module);
+            $place = in_array($m->menu['place'] ?? 'top', ['users', 'tools', 'settings'], true) ? $m->menu['place'] : 'top';
+            $order = (int) ($m->menu['order'] ?? ($place === 'top' ? 50 : 100));
+            $item = count($links) === 1
+                ? ['type' => 'link', 'label' => $m->title, 'url' => $links[0]['url'], 'icon' => $m->icon, 'order' => $order, 'active' => false]
+                : ['type' => 'sub', 'key' => $module, 'label' => $m->title, 'icon' => $m->icon, 'order' => $order, 'active' => false, 'links' => array_map($link, $links)];
+            if ($place === 'top') $top[] = $item; else $groups[$place]['items'][] = $item;
+        }
+
+        // the active link: the longest address that is the page or a parent of it
+        $here = '/'.trim($path, '/');
+        $best = '';
+        $walk = function (array $items) use (&$walk, &$best, $here) {
+            foreach ($items as $it) {
+                if ($it['type'] === 'sub') { $walk($it['links']); continue; }
+                if (($here === $it['url'] || str_starts_with($here, rtrim($it['url'], '/').'/')) && strlen($it['url']) > strlen($best)) $best = $it['url'];
+            }
+        };
+        $walk($top); foreach ($groups as $g) $walk($g['items']);
+        $mark = function (array $items) use (&$mark, $best) {
+            foreach ($items as &$it) {
+                if ($it['type'] === 'sub') { $it['links'] = $mark($it['links']); $it['active'] = in_array(true, array_column($it['links'], 'active'), true); }
+                else $it['active'] = $best !== '' && $it['url'] === $best;
+            }
+            usort($items, fn ($a, $b) => $a['order'] <=> $b['order']);
+            return $items;
+        };
+        $groups = array_filter(array_map(fn ($g) => ['items' => $mark($g['items'])] + $g, $groups), fn ($g) => $g['items'] !== []);
+        uasort($groups, fn ($a, $b) => $a['order'] <=> $b['order']);
+        return ['top' => $mark($top), 'groups' => array_values($groups)];
     }
 }

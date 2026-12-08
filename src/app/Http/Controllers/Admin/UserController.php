@@ -50,6 +50,7 @@ class UserController extends Controller
         if ($u->id === $me->id && ! $active) throw ValidationException::withMessages(['is_active' => __('You cannot switch off your own account.')]);
         DB::transaction(function () use ($u, $d, $active, $roles, $new, $me) {
             $u->fill(['name' => $d['name'], 'email' => $d['email'], 'is_active' => $active]);
+            if ($new) $u->locale = \App\Support\Languages::default();
             if (filled($d['password'] ?? null)) { $u->password = $d['password']; $u->must_change_password = $u->id !== $me->id; $u->setRememberToken(\Illuminate\Support\Str::random(60)); }
             $u->save();
             $u->roles()->sync($roles->modelKeys());
