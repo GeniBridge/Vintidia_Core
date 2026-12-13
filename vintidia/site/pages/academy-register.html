@@ -1,0 +1,17 @@
+title: [[Register | Vintidia Academy for Developers||التسجيل | أكاديمية فينتيديا للمطورين]]
+desc: [[Create a developer account to learn how to build Vintidia plugins.||أنشئ حساب مطوّر لتتعلم بناء إضافات فينتيديا.]]
+---
+<section class="lx"><div class="lx-c rg"><div class="lx-p"><img class="lx-l" src="{{base}}assets/{{logo}}-white.svg" alt="[[Vintidia||فينتيديا]]"><h1>[[Academy <span>for Developers</span>||أكاديمية <span>المطورين</span>]]</h1><p>[[Build your first plugin, step by step.||ابنِ إضافتك الأولى خطوة بخطوة.]]</p><figure class="lx-v cw" dir="ltr" aria-hidden="true"><figcaption><i></i><i></i><i></i><span>module.json</span></figcaption><pre>&#123;
+  <b>"name"</b>: "bookings",
+  <b>"title"</b>: "Bookings",
+  <b>"version"</b>: "0.1.0",
+  <b>"core"</b>: ">=1.0 &lt;2.0",
+  <b>"icon"</b>: "calendar",
+  <b>"menu"</b>: &#123; <b>"place"</b>: "top" &#125;
+&#125;</pre></figure></div><form class="af" data-acc="register" data-home="{{home}}" novalidate data-req="[[Required||مطلوب]]" data-email="[[Not a valid email||بريد غير صحيح]]" data-pass="[[Too weak||ضعيفة]]" data-wrong="[[The email or password is not right.||البريد أو كلمة المرور غير صحيحة.]]" data-limit="[[Too many tries. Wait a few minutes and try again.||محاولات كثيرة. انتظر بضع دقائق ثم حاول مجددًا.]]" data-exists="[[This email already has an account. Log in, or use its password here to add developer access.||لهذا البريد حساب بالفعل. سجّل الدخول، أو اكتب كلمة مروره هنا لإضافة حساب المطوّر.]]" data-down="[[We cannot reach the server. Try again.||تعذّر الاتصال بالخادم. حاول مجددًا.]]">
+<h2>[[Create your account||أنشئ حسابك]]</h2><p class="sb">[[Create your developer account.||أنشئ حساب المطوّر الخاص بك.]]</p><div class="g2">
+<div class="f "><label for="f-first">[[Name||الاسم]]</label><p class="er" id="e-first" hidden></p><input id="f-first" name="first" autocomplete="given-name" maxlength="80" required></div><div class="f "><label for="f-last">[[Last name||اسم العائلة]]</label><p class="er" id="e-last" hidden></p><input id="f-last" name="last" autocomplete="family-name" maxlength="80" required></div>
+<div class="f"><label for="f-country">[[Country||البلد]]</label><p class="er" id="e-country" hidden></p><div class="sl"><select id="f-country" name="country" autocomplete="country" required><option value="">[[Choose||اختر]]</option>{{>country-options}}</select>{{i:chevron-down}}</div></div>
+<div class="f "><label for="f-city">[[City||المدينة]]</label><p class="er" id="e-city" hidden></p><input id="f-city" name="city" autocomplete="address-level2" maxlength="80" required></div><div class="f w2"><label for="f-email">[[Email||البريد الإلكتروني]]</label><p class="er" id="e-email" hidden></p><input id="f-email" name="email" type="email" autocomplete="username" dir="ltr" maxlength="200" required></div>
+<div class="f w2"><label for="f-password">[[Password||كلمة المرور]]</label><p class="er" id="e-password" hidden></p><div class="ad us"><input dir="ltr" id="f-password" name="password" type="password" autocomplete="new-password" maxlength="200" required><button type="button" data-eye data-on="[[Hide||إخفاء]]" data-off="[[Show||إظهار]]" aria-pressed="false">[[Show||إظهار]]</button></div><p class="hn">[[10+ characters with a letter and a number.||10 أحرف أو أكثر، منها حرف ورقم.]]</p></div></div>
+<p class="al" role="alert" hidden></p><div class="lx-f"><p>[[Have an account?||لديك حساب؟]] <a href="{{home}}academy/login/?for=build">[[Log in||سجّل الدخول]]</a></p><button class="btn" type="submit">[[Create account||إنشاء الحساب]]</button></div></form></div></section>

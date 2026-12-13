@@ -1,0 +1,6 @@
+data/
+api.env
+*.sqlite
+backup/
+public/preview/
+__pycache__/

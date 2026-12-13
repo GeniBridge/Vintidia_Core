@@ -6,7 +6,28 @@ services:
     restart: unless-stopped
     volumes:
       - ./public:/usr/share/nginx/html:ro
-    networks: [srv_frontend]
+      - ./web.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [srv_frontend, inside]
+  # Real-time check of the project address and business name on the sign-up page
+  api:
+    image: python:3.12-alpine
+    container_name: vintidia_api
+    restart: unless-stopped
+    command: python /app/app.py
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    environment: { PYTHONDONTWRITEBYTECODE: "1" }
+    volumes:
+      - ./api:/app:ro
+      - ./data:/data
+    env_file: [{ path: ./api.env, required: false }]
+    networks: [inside, out]
 networks:
   srv_frontend:
     external: true
+  inside:
+    internal: true
+  out: {}  # lets the service reach the mail server and Twilio

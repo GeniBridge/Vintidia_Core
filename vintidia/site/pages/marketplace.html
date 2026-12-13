@@ -1,0 +1,20 @@
+title: [[Marketplace: plugins for the Vintidia platform||المتجر: إضافات منصة فينتيديا]]
+desc: [[Browse plugins for the Vintidia platform by industry: point of sale, stock, invoices, customers, bookings, courses and more.||تصفّح إضافات منصة فينتيديا حسب مجالك: نقاط البيع والمخزون والفواتير والعملاء والحجوزات والدورات وغيرها.]]
+---
+<section class="band"><div class="wrap"><h1>[[Marketplace||المتجر]]</h1><p>[[Find the plugins your business needs. They all run on the same platform.||اختر الإضافات التي يحتاجها نشاطك. كلها تعمل على نفس المنصة.]]</p></div></section>
+<section class="wrap shop">
+  <form class="side" id="filter" role="search">
+    <label class="fq">{{i:search}}<input type="search" name="q" autocomplete="off" placeholder="[[Search plugins||ابحث عن إضافة]]" aria-label="[[Search plugins||ابحث عن إضافة]]"></label>
+    <details open><summary>[[Filters||التصفية]]{{i:chevron-down}}</summary>
+    <fieldset><legend>[[Industry||المجال]]</legend>{{>filter-ind}}</fieldset>
+    <fieldset><legend>[[Category||القسم]]</legend>{{>filter-job}}</fieldset>
+    <fieldset><legend>[[Availability||الحالة]]</legend>{{>filter-state}}</fieldset></details>
+  </form>
+  <div class="res">
+    <div class="res-h"><h2 role="status" data-t="[[Showing # of 15 plugins||عرض # من 15 إضافة]]">[[Showing 15 of 15 plugins||عرض 15 من 15 إضافة]]</h2><button type="button" class="clr" hidden>{{i:x}}[[Clear filters||مسح التصفية]]</button></div>
+    {{>plugins-list}}
+    <div class="none" hidden><h3>[[No plugin matches these filters||لا توجد إضافة بهذه التصفية]]</h3><p>[[Clear the filters, or <a href="#custom">ask us to build it</a>.||امسح التصفية، أو <a href="#custom">اطلب منا بناءها</a>.]]</p></div>
+    <div class="own2" id="custom"><div><h2>[[Not in the marketplace? We build it.||غير موجود في المتجر؟ نبنيه لك.]]</h2><p>[[We design a plugin around your own rules. It runs on the same platform, next to all the others.||نصمم إضافة تناسب قواعد عملك، وتعمل على نفس المنصة بجانب باقي الإضافات.]]</p></div><div class="acts"><a class="btn" href="mailto:{{contact}}?subject=Custom%20plugin">[[Describe what you need||اكتب لنا ما تحتاجه]]</a><a class="btn ghost" href="{{home}}developers/">[[Build it yourself||ابنِها بنفسك]]</a></div></div>
+  </div>
+</section>
+{{>end}}

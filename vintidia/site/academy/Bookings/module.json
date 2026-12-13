@@ -1,0 +1,13 @@
+{
+  "name": "bookings",
+  "title": "Bookings",
+  "description": "Appointments and who they are for",
+  "version": "0.1.0",
+  "core": ">=1.0 <2.0",
+  "requires": {},
+  "conflicts": [],
+  "industries": ["clinic", "salon"],
+  "provider": "Modules\\Bookings\\BookingsServiceProvider",
+  "icon": "calendar",
+  "menu": { "place": "top", "order": 20 }
+}
