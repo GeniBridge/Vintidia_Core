@@ -55,6 +55,10 @@ Route::middleware(['auth', 'auth.session', AdminAccount::class])->group(function
     // plugins (only Super admin): install, switch on/off, update, uninstall
     Route::controller(ModuleController::class)->middleware('can:modules.manage')->group(function () {
         Route::get('modules', 'index');
+        Route::post('plugin-upload', 'upload')->middleware('throttle:10,1');
+        Route::post('plugin-upload/install', 'installUpload')->middleware('throttle:10,1');
+        Route::post('plugin-upload/discard', 'discardUpload');
+        Route::delete('modules/{name}/files', 'deleteFiles')->where('name', '[a-z][a-z0-9_]{1,39}')->middleware('throttle:30,1');
         Route::post('modules/{name}/{action}', 'act')->where(['name' => '[a-z][a-z0-9_]{1,39}', 'action' => 'install|enable|disable|update'])->middleware('throttle:30,1');
         Route::delete('modules/{name}', 'uninstall')->where('name', '[a-z][a-z0-9_]{1,39}')->middleware('throttle:30,1');
     });

@@ -67,4 +67,26 @@ class NavMenuTest extends TestCase
         $this->assertMatchesRegularExpression('#href="/projects/new"\s+aria-current="page"#', $html);
         $this->assertStringContainsString('data-group="sub-projects" aria-expanded="true"', $html);
     }
+
+    public function test_error_pages_use_the_design(): void
+    {
+        $this->get('/no-such-page')->assertNotFound()->assertSee('Page not found')->assertSee('vx-error', false)->assertSee('Back to the dashboard');
+        $this->actingAs($this->user('Viewer'))->get('/users/new')->assertForbidden()->assertSee('You do not have access to this page');
+        $this->withUnencryptedCookie('vx_lang', 'ar')->get('/no-such-page')->assertNotFound()->assertSee('الصفحة غير موجودة')->assertSee('dir="rtl"', false);
+    }
+
+    public function test_only_one_menu_is_open(): void
+    {
+        $this->actingAs($this->user('Super admin'));
+        $open = fn (string $html) => preg_match_all('#vx-group-btn[^>]+aria-expanded="true"#', $html);
+
+        // the menu holding the page is open, every other one is closed
+        $html = $this->withUnencryptedCookie('vx_nav', 'users')->get('/projects/new')->getContent();
+        $this->assertSame(1, $open($html));
+        $this->assertStringContainsString('data-group="sub-projects" aria-expanded="true"', $html);
+        $this->assertStringContainsString('data-group="users" aria-expanded="false"', $html);
+
+        // on the dashboard every menu is closed, whatever was opened before
+        $this->assertSame(0, $open($this->withUnencryptedCookie('vx_nav', 'tools')->get('/')->getContent()));
+    }
 }

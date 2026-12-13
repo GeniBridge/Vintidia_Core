@@ -20,17 +20,45 @@ class Modules
     /** Connection points, each entry tagged with its plugin. */
     private array $points = ['permissions' => [], 'menu' => [], 'groups' => [], 'kpis' => [], 'cards' => [], 'steps' => [], 'search' => [], 'actions' => [], 'roles' => []];
 
-    /** @return array<string, Manifest> name => manifest, sorted by title */
+    /**
+     * Plugins found: those that come with the code (modules/) and those uploaded as .zip (config core.plugins_path).
+     * A plugin that comes with the code wins over an uploaded one with the same name.
+     * @return array<string, Manifest> name => manifest, sorted by title
+     */
     public function all(): array
     {
         if ($this->found === null) {
             $this->found = [];
-            foreach (glob(base_path('modules/*/module.json')) ?: [] as $f) {
-                if ($m = Manifest::read(dirname($f))) $this->found[$m->name] = $m;
+            foreach ([base_path('modules'), self::uploadsDir()] as $i => $dir) {
+                foreach (glob($dir.'/*/module.json') ?: [] as $f) {
+                    if (($m = Manifest::read(dirname($f))) && ! isset($this->found[$m->name])) {
+                        if ($i === 1) self::autoload(basename(dirname($f)), dirname($f));
+                        $this->found[$m->name] = $m;
+                    }
+                }
             }
             uasort($this->found, fn ($a, $b) => strcasecmp($a->title, $b->title));
         }
         return $this->found;
+    }
+
+    /** Folder of the plugins uploaded as .zip. */
+    public static function uploadsDir(): string { return rtrim((string) config('core.plugins_path'), '/'); }
+
+    /** True when the plugin was uploaded (its files can be deleted from System → Plugins). */
+    public function uploaded(string $name): bool
+    {
+        $m = $this->get($name);
+        return $m !== null && str_starts_with($m->path.'/', self::uploadsDir().'/');
+    }
+
+    /** Find the plugins again (after an upload). */
+    public function forgetFound(): void { $this->found = null; }
+
+    /** Classes Modules\<Folder>\… of an uploaded plugin are loaded from its folder. */
+    public static function autoload(string $folder, string $dir): void
+    {
+        foreach (\Composer\Autoload\ClassLoader::getRegisteredLoaders() as $loader) { $loader->addPsr4("Modules\\$folder\\", $dir.'/'); return; }
     }
 
     public function get(string $name): ?Manifest { return $this->all()[$name] ?? null; }

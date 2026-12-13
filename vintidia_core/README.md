@@ -27,6 +27,8 @@ src/modules/Projects/
 | Uninstall (typed name, backup, tables and permissions removed) | bin icon | `module:uninstall projects` |
 | New plugin from the Projects template | — | `module:make Customers` (in the source, then rebuild) |
 
+**Upload a zip** on the same page: the plugin is checked first (format, missing files, code safety, viruses with ClamAV, compatibility). Any problem blocks the install and deletes the upload. Details: [docs/PLUGINS.md §11](docs/PLUGINS.md). ClamAV runs as container `clamav` (`docker/clamav/docker-compose.yml`).
+
 Commands run inside the container: `docker exec -u www-data vintidia_core php artisan module:list`.
 Backups made before update and uninstall: `data/backups/`.
 

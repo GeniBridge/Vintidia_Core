@@ -1,6 +1,6 @@
 @extends('admin.base')
 @php
-    $path = trim(request()->path(), '/'); $here = explode('/', $path)[0] ?? ''; $site = setting('general.website'); $closed = explode(',', (string) request()->cookie('vx_nav'));
+    $path = trim(request()->path(), '/'); $here = explode('/', $path)[0] ?? ''; $site = setting('general.website');
     $link = fn ($k, $icon, $label) => ['k' => $k, 'icon' => $icon, 'label' => $label];
 @endphp
 @section('body')
@@ -12,9 +12,15 @@
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#side" aria-controls="side" aria-expanded="false" aria-label="{{ __('Menu') }}"><x-ti name="menu-2" /></button>
             <div class="collapse navbar-collapse" id="side"><nav class="navbar-nav" aria-label="{{ __('Main') }}">
                 <a @class(['nav-link', 'active' => $here === '']) href="/" @if ($here === '') aria-current="page" @endif><x-ti name="home" />{{ __('Dashboard') }}</a>
-                @php $nav = app(\App\Modules\Modules::class)->menu(auth()->user(), $path); @endphp
-                @foreach ($nav['top'] as $it)@include('admin.nav-item', ['it' => $it, 'closed' => $closed])@endforeach
-                @foreach ($nav['groups'] as $g)@include('admin.nav-item', ['it' => ['type' => 'sub', 'key' => $g['key'], 'id' => $g['key'], 'label' => $g['label'], 'icon' => $g['icon'], 'active' => in_array(true, array_column($g['items'], 'active'), true), 'links' => $g['items']], 'closed' => $closed])@endforeach
+                @php
+                    $nav = app(\App\Modules\Modules::class)->menu(auth()->user(), $path);
+                    // one menu open at a time: only the one holding this page (none on the dashboard)
+                    $openGroup = collect($nav['top'])->first(fn ($it) => $it['type'] !== 'link' && $it['active']);
+                    $openGroup = $openGroup ? ($openGroup['id'] ?? 'sub-'.$openGroup['key'])
+                        : (collect($nav['groups'])->first(fn ($g) => in_array(true, array_column($g['items'], 'active'), true))['key'] ?? '');
+                @endphp
+                @foreach ($nav['top'] as $it)@include('admin.nav-item', ['it' => $it, 'openGroup' => $openGroup])@endforeach
+                @foreach ($nav['groups'] as $g)@include('admin.nav-item', ['it' => ['type' => 'sub', 'key' => $g['key'], 'id' => $g['key'], 'label' => $g['label'], 'icon' => $g['icon'], 'active' => in_array(true, array_column($g['items'], 'active'), true), 'links' => $g['items']], 'openGroup' => $openGroup])@endforeach
             </nav>
             <div class="vx-me"><span class="vx-avatar">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span><span class="grow"><strong>{{ auth()->user()->name }}</strong><small>{{ __(auth()->user()->roles->pluck('name')->first() ?? 'No role') }}</small></span><form method="post" action="/logout">@csrf<button class="btn btn-icon quiet" type="submit" aria-label="{{ __('Sign out') }}" title="{{ __('Sign out') }}"><x-ti name="logout" /></button></form></div>
             </div>

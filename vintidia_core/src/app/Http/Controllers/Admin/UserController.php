@@ -41,20 +41,21 @@ class UserController extends Controller
     {
         $me = $r->user();
         $new = ! $u->exists;
-        $d = $r->validate(['name' => ['required', 'string', 'max:80'], 'email' => ['required', 'email', 'max:255', Rule::unique('users')->ignore($u->id)], 'password' => [$new ? 'required' : 'nullable', 'string', 'max:255', Password::min(10)], 'roles' => ['required', 'array', 'min:1'], 'roles.*' => ['integer', 'distinct', 'exists:roles,id']], ['roles.required' => 'Choose at least one role.']);
-        $roles = Role::whereKey($d['roles'])->get();
+        $d = $r->validate([...\App\Support\PersonForm::rules($u), 'password' => [$new ? 'required' : 'nullable', 'string', 'max:255', Password::min(10)], 'role' => ['required', 'integer', 'exists:roles,id']], ['role.required' => __('Choose a role.'), ...\App\Support\PersonForm::messages()]);
+        $roles = Role::whereKey([$d['role']])->get(); // one role per person
         $had = $u->exists ? $u->roles->modelKeys() : [];
-        foreach ($roles as $x) if (! in_array($x->id, $had) && ! $this->mayGive($me, $x)) throw ValidationException::withMessages(['roles' => __('You cannot give the role :role.', ['role' => $x->name])]);
+        foreach ($roles as $x) if (! in_array($x->id, $had) && ! $this->mayGive($me, $x)) throw ValidationException::withMessages(['role' => __('You cannot give the role :role.', ['role' => $x->name])]);
         $active = $r->boolean('is_active');
-        if (! $new && $u->isSuper() && (! $active || ! $roles->contains('is_super', true)) && $this->lastSuper($u)) throw ValidationException::withMessages(['roles' => __('This is the last super admin. Make another one first.')]);
+        if (! $new && $u->isSuper() && (! $active || ! $roles->contains('is_super', true)) && $this->lastSuper($u)) throw ValidationException::withMessages(['role' => __('This is the last super admin. Make another one first.')]);
         if ($u->id === $me->id && ! $active) throw ValidationException::withMessages(['is_active' => __('You cannot switch off your own account.')]);
+        \App\Support\PersonForm::fill($u, $d); // name, email, phone, WhatsApp, address (phones checked for their country)
         DB::transaction(function () use ($u, $d, $active, $roles, $new, $me) {
-            $u->fill(['name' => $d['name'], 'email' => $d['email'], 'is_active' => $active]);
+            $u->fill(['is_active' => $active]);
             if ($new) $u->locale = \App\Support\Languages::default();
             if (filled($d['password'] ?? null)) { $u->password = $d['password']; $u->must_change_password = $u->id !== $me->id; $u->setRememberToken(\Illuminate\Support\Str::random(60)); }
             $u->save();
             $u->roles()->sync($roles->modelKeys());
-            AdminLog::add($new ? 'Added user' : 'Changed user', $u->name, 'Roles: '.$roles->pluck('name')->join(', ').($active ? '' : ' · switched off').(filled($d['password'] ?? null) && ! $new ? ' · new password' : ''));
+            AdminLog::add($new ? 'Added user' : 'Changed user', $u->name, 'Role: '.$roles->pluck('name')->join(', ').($active ? '' : ' · switched off').(filled($d['password'] ?? null) && ! $new ? ' · new password' : ''));
         });
         return redirect("/users")->with('ok', $new ? __('User added. They must choose their own password at the first sign-in.') : __('User saved.'));
     }

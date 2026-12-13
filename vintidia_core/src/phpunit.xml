@@ -25,6 +25,9 @@
         <env name="APP_KEY" value="base64:Tr/+r40F0WpEWRKTRCGO0m7KJRgp9RDWu3VShqq4NVQ="/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="CORE_LANG_PATH" value="/tmp/vx-core-lang-tests"/>
+        <env name="CORE_PLUGINS_PATH" value="/tmp/vx-core-plugins-tests"/>
+        <env name="CORE_PLUGIN_UPLOADS_PATH" value="/tmp/vx-core-plugin-uploads-tests"/>
+        <env name="CLAMAV_HOST" value=""/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="BROADCAST_CONNECTION" value="null"/>
         <env name="CACHE_STORE" value="array"/>
