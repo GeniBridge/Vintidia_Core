@@ -5,7 +5,7 @@
 
   // Header: current page, line under it once the page moves
   const top = $('.top'), burger = $('.burger'), drawer = $('#drawer'), scrim = $('.scrim');
-  const down = () => top.classList.toggle('down', scrollY > 4 || !!$('.lx')); addEventListener('scroll', down, { passive: true }); down();
+  const down = () => top.classList.toggle('down', scrollY > 4 || !!$('.lx,.x-hero')); addEventListener('scroll', down, { passive: true }); down();
   $$('[data-n]').forEach(a => a.dataset.n === document.body.dataset.page && (a.classList.add('cur'), a.setAttribute('aria-current', 'page')));
 
   // Menu: opens under the header with the mouse, with Enter, or with a tap. A mouse click still goes to the page.
@@ -29,44 +29,6 @@
   burger.onclick = () => phone(drawer.hidden); drawer.onclick = e => e.target.closest('a') && phone(false);
   matchMedia('(min-width:1061px)').addEventListener('change', e => e.matches ? phone(false) : hide());
   addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (open) hide(true); else if (!drawer.hidden) { phone(false); burger.focus(); } });
-
-  // Home: the window changes between kinds of business, and in each one a payment moves the first number
-  const sys = $('#systems');
-  if (sys) {
-    const hs = $('.hs'), dots = $$('button:not(.hs-p)', hs), play = $('.hs-p', hs), wins = $$('.hsl', sys), fmt = n => n.toLocaleString('en-US'); let at = 0, on = !still, over = false, seen = true, x0 = 0, age = 0;
-    const money = w => $('[data-from]', w), fresh = w => { const m = money(w); w.classList.remove('ok'); m.textContent = fmt(+m.dataset.from); m.closest('dd').classList.remove('flash'); age = 0; };
-    const go = n => { at = (n + wins.length) % wins.length; fresh(wins[at]); press(dots, dots[at]); wins.forEach((w, i) => w.classList.toggle('at', i === at)); $('b', hs).textContent = wins[at].dataset.name; };
-    const paid = w => { const m = money(w), a = +m.dataset.from, d = +m.dataset.add, t0 = performance.now(); w.classList.add('ok'); m.closest('dd').classList.add('flash'); (function f(t) { if (!w.classList.contains('ok')) return; const q = still ? 1 : Math.min(1, Math.max(0, (t - t0) / 600)); m.textContent = fmt(Math.round(a + d * (1 - (1 - q) ** 3))); if (q < 1) requestAnimationFrame(f); })(t0); };
-    const set = v => { on = v; hs.classList.toggle('off', !on); play.setAttribute('aria-label', on ? play.dataset.pause : play.dataset.play); };
-    dots.forEach((t, i) => t.onclick = () => { set(false); go(i); }); play.onclick = () => { set(!on); if (on) go(at + 1); };
-    sys.addEventListener('pointerenter', e => over = e.pointerType === 'mouse'); sys.addEventListener('pointerleave', () => over = false);
-    sys.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
-    sys.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 45) { set(false); go(at + ((d < 0) === (root.dir !== 'rtl') ? 1 : -1)); } });
-    new IntersectionObserver(([e]) => seen = e.isIntersecting, { threshold: .25 }).observe(sys);
-    set(on); setInterval(() => { if (!seen || document.hidden || root.classList.contains('ld-on')) return; age += 100; if (age === 1500 && !still) paid(wins[at]); if (age >= 4200 && on && !over) go(at + 1); }, 100);
-  }
-
-  // Home: the small screens settle when they come into view
-  const minis = $$('.mi'); if (minis.length) { root.classList.add('js'); const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .45 }); minis.forEach(x => io.observe(x)); }
-
-  // Home: take a payment. It plays once on its own, then the button does it again with the next bill
-  const py = $('#pay');
-  if (py) {
-    const sec = $('#paid'), btn = $('.pay', py), bills = $$('.py-o', py), tiles = $$('.py-r>div', py), says = $$(':scope>div>ul>li', sec), ol = $('ol', py), say = $('[role=status]', py), V = { sales: 12385, milk: 6.4, bread: 14 }, rest = ms => new Promise(r => setTimeout(r, still ? 0 : ms)); let at = 0, no = 1041, busy = false;
-    const put = (k, v, dec = 0) => { V[k] = v; const e = $(`[data-k=${k}]`, py); e.textContent = dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US'); return e; };
-    const climb = (from, to) => { const t0 = performance.now(); if (still) return put('sales', to); (function f(t) { const q = Math.min(1, Math.max(0, (t - t0) / 600)); put('sales', from + (to - from) * (1 - (1 - q) ** 3)); if (q < 1) requestAnimationFrame(f); })(t0); };
-    const step = i => { sec.classList.toggle('run', i >= 0); [tiles, says].forEach(l => l.forEach((x, n) => x.classList.toggle('on', n === i))); };
-    const take = async () => {
-      if (busy) return; busy = true; const b = bills[at], d = b.dataset; btn.classList.add('ok'); await rest(400);
-      $('.py-n em bdi', py).textContent = d.total; step(0); climb(V.sales, V.sales + +d.total); await rest(1300);
-      step(1); if (V.milk - d.milk < 1) { V.milk = 10; V.bread = 20; }  // a new delivery
-      put('milk', V.milk - d.milk, 1).closest('li').lastElementChild.style.setProperty('--w', V.milk * 10 + '%'); put('bread', V.bread - d.bread).closest('li').lastElementChild.style.setProperty('--w', V.bread * 5 + '%'); await rest(1300);
-      step(2); const li = ol.firstElementChild.cloneNode(true); li.children[0].textContent = 'INV-' + ++no; li.children[1].textContent = $('h3', b).textContent; li.children[2].textContent = d.total; li.className = 'new'; ol.prepend(li); ol.lastElementChild.remove(); await rest(1500);
-      say.textContent = say.dataset.said; step(-1); b.hidden = true; at = (at + 1) % bills.length; bills[at].hidden = false; btn.classList.remove('ok'); busy = false;
-    };
-    btn.onclick = () => { say.textContent = ''; take(); };
-    if (!still) { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); setTimeout(take, 700); } }, { threshold: .6 }); io.observe(py); }
-  }
 
   // Marketplace: filters on the side. The choice is kept in the address, so a filtered page can be shared.
   const filt = $('#filter');

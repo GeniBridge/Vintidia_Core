@@ -14,5 +14,6 @@ Static site in English and Arabic. Brand: /srv/Vintidia-Brand-Kit_last.
 - `content.py`: plugins, industries, menus. Change a name there and every page follows.
 - `render/`: Blender scenes for the 3D images (Docker image built from `render/Dockerfile`); `pack.sh` turns them into `assets/3d/*.webp`.
 - `python3 build.py --out DIR` builds a private copy for testing.
-- `systems.py`: the business systems in the home hero window (example data, labelled on the page). Add one to `SYSTEMS` and it joins the dots.
+- `systems.py`: the business systems in the home hero window (example data, labelled on the page). Add one to `SYSTEMS` with a short name in `SHORT`, and it joins the switch above the window.
   Also `MINI` (the six industry cards) and `BILLS` (the payment demo) on the home page. The drawings in `assets/ind` are now used only on the industries and membership pages.
+- `assets/home.css`, `assets/home.js`: loaded on the home page only; every class starts with `x-`. The founder wants no developer code on the home page.

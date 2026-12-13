@@ -24,7 +24,7 @@ for v, name in (('light', 'logo-ar'), ('dark', 'logo-ar-white')):
     s = re.sub(r'viewBox="[^"]*" width="[^"]*" height="[^"]*"', 'viewBox="56 22 464 116" width="464" height="116"', s, count=1)
     s = s.replace('translate(347.38 -54.40)', 'translate(347.38 -88.40)')  # centre the mark on the word
     (A / f'{name}.svg').write_text(s)
-ver = hashlib.md5(b''.join((here / 'assets' / f).read_bytes() for f in ('site.css', 'new.css', 'site.js')) + b''.join(x.read_bytes() for x in sorted((here / 'assets/ind').glob('*.svg')))).hexdigest()[:8]
+ver = hashlib.md5(b''.join((here / 'assets' / f).read_bytes() for f in ('site.css', 'new.css', 'site.js', 'home.css', 'home.js')) + b''.join(x.read_bytes() for x in sorted((here / 'assets/ind').glob('*.svg')))).hexdigest()[:8]
 SIGNUP_CONNECTED = False  # True once sign-up creates real accounts; until then the form must not ask visitors for a password on the live site
 assert not live or SIGNUP_CONNECTED, 'sign-up is not connected to an account system yet'
 layout = (here / 'layout.html').read_text(); layout2 = (here / 'layout2.html').read_text()
@@ -52,6 +52,7 @@ def sources():  # (name, path, meta, body) of every page: pages/*.html, then the
 for name, page, meta, body in sources():
     for i, lang in enumerate(('en', 'ar')):
         h = (layout2 if name in NEW else layout).replace('{{title}}', meta['title']).replace('{{desc}}', meta['desc']).replace('{{body}}', body).replace('{{cta}}', '' if name in NEW | {'signup', 'login'} else '{{>cta}}')
+        if name == 'home': h = h.replace('<script>/* Loader', '<link rel="stylesheet" href="{{base}}assets/home.css?v={{ver}}">\n<script>/* Loader').replace('</head>', '<script src="{{base}}assets/home.js?v={{ver}}" defer></script>\n</head>').replace('<header class="top">', '<header class="top down">')
         h = re.sub(r'\{\{>([\w-]+)\}\}', inc, h)
         h = re.sub(r'\{\{photo:(\w+)(?:\|([^}]*))?\}\}', photo, h)
         h = re.sub(r'\[\[(.*?)\|\|(.*?)\]\]', lambda m: m.group(i + 1).strip(), h, flags=re.S)
