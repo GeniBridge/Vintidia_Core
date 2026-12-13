@@ -94,3 +94,6 @@ def country_options():
     return '[[' + o('en') + '||' + o('ar') + ']]'
 GEN = {f.__name__.replace('_', '-'): f for f in (mega_market, mega_ind, ind_links, job_links, plugins_home, plugins_all, ind_filter, ind_home, ind_all, plan_pick, plan_body, join_ind, join_plug, join_pics, mega_market_n, mega_ind_n, plugins_n, ind_row, ind_photos, filter_ind, filter_job, filter_state, plugins_list, su_ind, su_plug, ind_nav, ind_rows, plan_pick_n, plan_body_n, country_options)}
 from systems import systems, systems_nav, mini, pay_demo; GEN['pay-demo'] = pay_demo; GEN['systems'] = systems; GEN['systems-nav'] = systems_nav
+def plugin_icons(): return '<ul class="x-ic">' + ''.join(f'<li{" class=now" if k in READY else ""}><span class="sr">{T(p[0])}</span>{ic(ICON[k])}</li>' for k, p in PLUGINS.items()) + '</ul>'
+def ind_cards(): return '<ul class="x-row">' + ''.join(f'<li><a href="{{{{home}}}}industries/#{k}"><h3>{T(v[0])}</h3><p>{T(v[1])}</p>{mini(k)}</a></li>' for k, v in INDUSTRIES.items()) + '</ul>'
+GEN |= {'plugin-icons': plugin_icons, 'ind-cards': ind_cards}

@@ -42,27 +42,26 @@ SYSTEMS = [
 
 def chart(title, v, labels, kind):
     if kind == 'cols':
-        pic = '<div class="cl">' + ''.join(f'<i style="--h:{x / 1.5:.0f}%"></i>' for x in v) + '</div>'
+        pic = '<div class="cl">' + ''.join(f'<i style="--h:{x / 1.5:.0f}%;--n:{i}"></i>' for i, x in enumerate(v)) + '</div>'
     else:
         p = [(i * 560 / (len(v) - 1), 168 - x) for i, x in enumerate(v)]
         d = f'M{p[0][0]:g} {p[0][1]}' + ''.join(f'C{(a[0] + b[0]) / 2:g} {a[1]} {(a[0] + b[0]) / 2:g} {b[1]} {b[0]:g} {b[1]}' for a, b in zip(p, p[1:]))
         pic = f'<svg viewBox="0 0 560 170" preserveAspectRatio="none"><g class="gl"><path d="M0 34.5H560M0 79.5H560M0 124.5H560M0 169.5H560"/></g><path class="ar" d="{d}V170H0Z"/><path class="ln" d="{d}"/></svg><i class="pt" style="left:100%;top:{p[-1][1] / 1.7:.1f}%"></i>'
     return f'<div class="d-c chart"><h4>{T(title)}</h4><div class="cv">{pic}</div><div class="d-x {kind}">' + ''.join(f'<bdi>{l if isinstance(l, str) else T(l)}</bdi>' for l in labels) + '</div></div>'
 
+SHORT = [('Repairs', 'صيانة'), ('Property', 'عقارات'), ('Sports', 'رياضة'), ('Café', 'كافيه'), ('Clinic', 'عيادة'), ('Shop', 'محل'), ('Car rental', 'تأجير سيارات')]
+def bill(title, lines, total): return f'<h3>{T(title)}</h3><ul>' + ''.join(f'<li><span>{T(a)}</span><bdi>{v:,}</bdi></li>' for a, v in lines) + f'</ul><p class="x-sum"><span>[[Total||الإجمالي]]</span><b><bdi>{total:,}</bdi> <small>{T(EGP)}</small></b></p>'
 def one(n, s):
-    val = lambda v: v if isinstance(v, str) else T(v)
     total = sum(x[1] for x in s['card'][1]); before, after = s['card'][2]
     menu = ''.join(f'<span>{I(i)}{T(t)}</span>' for i, t in s['menu'])
     nums = f'<div><dt>{T(s["money"][0])}</dt><dd><bdi data-from="{s["money"][1]}" data-add="{total}">{s["money"][1]:,}</bdi> <small>{T(EGP)}</small></dd></div>' + ''.join(f'<div><dt>{T(a)}</dt><dd><bdi>{v}</bdi></dd></div>' for a, v in s['nums'])
-    rows = ''.join(f'<li><span>{T(a)}</span><bdi>{val(v)}</bdi><i style="--w:{w}%"></i></li>' for a, v, w in s['list'][1])
-    lines = ''.join(f'<li><span>{T(a)}</span><bdi>{v:,}</bdi></li>' for a, v in s['card'][1])
-    return (f'<div class="hsl{" at" if n == 0 else ""}" data-name="{T(s["name"])}"><div class="dash"><div class="d-s"><div class="d-b"><i>{I(s["icon"])}</i><b>{T(s["name"])}</b></div><span class="on">{I("layout-dashboard")}[[Dashboard||لوحة التحكم]]</span>{menu}<hr><span>{I("apps")}[[Plugins||الإضافات]]</span><span>{I("settings")}[[Settings||الإعدادات]]</span></div>'
-            f'<div class="d-m"><div class="d-t"><span class="d-q">{I("search")}[[Search anything||ابحث عن أي شيء]]</span><span class="d-u"><b>{T(s["who"][0])}</b><small>{T(s["who"][1])}</small></span></div><dl class="d-k">{nums}</dl><div class="d-g">{chart(*s["chart"])}<div class="d-c"><h4>{T(s["list"][0])}</h4><ul class="d-l">{rows}</ul></div></div></div></div>'
-            f'<div class="till"><h3>{T(s["card"][0])}</h3><ul>{lines}</ul><p class="tot"><span>[[Total||الإجمالي]]</span><b><bdi>{total:,}</bdi> <small>{T(EGP)}</small></b></p><div class="pay"><span>{T(before)}</span><span>{I("check")}{T(after)}</span></div></div></div>')
-def systems(): return '<div class="stage" id="systems" aria-hidden="true">' + ''.join(one(n, s) for n, s in enumerate(SYSTEMS)) + '</div>'
-def systems_nav():  # the name of the business on show, a dot for each one, and pause
-    dots = ''.join(f'<button type="button" aria-pressed="{"true" if n == 0 else "false"}" aria-label="{T(s["name"])}"></button>' for n, s in enumerate(SYSTEMS))
-    return f'<div class="hs" role="group" aria-label="[[Example systems||أمثلة للأنظمة]]"><b>{T(SYSTEMS[0]["name"])}</b><div>{dots}<button type="button" class="hs-p" aria-label="[[Pause||إيقاف مؤقت]]" data-play="[[Play||تشغيل]]" data-pause="[[Pause||إيقاف مؤقت]]">{I("player-pause")}{I("player-play")}</button></div></div>'
+    return (f'<div class="x-win{" at" if n == 0 else ""}"><div class="x-side"><b><i>{I(s["icon"])}</i>{T(s["name"])}</b><span class="on">{I("layout-dashboard")}[[Dashboard||لوحة التحكم]]</span>{menu}</div>'
+            f'<div class="x-main"><dl class="x-num">{nums}</dl>{chart(*s["chart"])}</div>'
+            f'<div class="x-bill">{bill(s["card"][0], s["card"][1], total)}<div class="x-pay"><span>{T(before)}</span><span>{I("check")}{T(after)}</span></div></div></div>')
+def systems(): return '<div class="x-wins" aria-hidden="true">' + ''.join(one(n, s) for n, s in enumerate(SYSTEMS)) + '</div>'
+def systems_nav():  # the switch above the window, and pause
+    tabs = ''.join(f'<button type="button" aria-pressed="{"true" if n == 0 else "false"}">{T(x)}</button>' for n, x in enumerate(SHORT))
+    return f'<div class="x-nav"><div class="x-pills" role="group" aria-label="[[Example systems||أمثلة للأنظمة]]">{tabs}</div><button type="button" class="x-pause" aria-label="[[Pause||إيقاف مؤقت]]" data-play="[[Play||تشغيل]]" data-pause="[[Pause||إيقاف مؤقت]]">{I("player-pause")}{I("player-play")}</button></div>'
 
 # Home, "Set up for the work you do": one small screen for each industry, with the thing that just happened on a card in front
 def m_tiles(rows): return '<div class="mi-t">' + ''.join(f'<div class="{c}"><b><bdi>{n}</bdi></b><span>{T(t)}</span></div>' for n, t, c in rows) + '</div>'
@@ -87,9 +86,9 @@ def mini(k):
 BILLS = [(('Table 5', 'طاولة 5'), [(('2 × Flat white', '2 × فلات وايت'), 180), (('1 × Cheese croissant', '1 × كرواسون بالجبن'), 95)], .4, 2, 1), (('Table 8', 'طاولة 8'), [(('3 × Cappuccino', '3 × كابتشينو'), 240), (('2 × Almond croissant', '2 × كرواسون باللوز'), 170)], .6, 3, 2), (('Table 2', 'طاولة 2'), [(('1 × Iced latte', '1 × لاتيه مثلج'), 95), (('1 × Cheese croissant', '1 × كرواسون بالجبن'), 95)], .2, 1, 1)]
 def pay_demo():
     tot = lambda b: sum(x[1] for x in b[1])
-    bills = ''.join(f'<div class="py-o" data-total="{tot(b)}" data-milk="{b[2]}" data-bread="{b[4]}"{"" if n == 0 else " hidden"}><h3>{T(b[0])}</h3><ul>' + ''.join(f'<li><span>{T(a)}</span><bdi>{v}</bdi></li>' for a, v in b[1]) + f'</ul><p class="tot"><span>[[Total||الإجمالي]]</span><b><bdi>{tot(b)}</bdi> <small>{T(EGP)}</small></b></p></div>' for n, b in enumerate(BILLS))
-    return (f'<figure class="py" id="pay"><div class="py-b">{bills}<button type="button" class="pay"><span>[[Take payment||استلم الدفع]]</span><span aria-hidden="true">{I("check")}[[Paid||تم الدفع]]</span></button></div><div class="py-r" aria-hidden="true">'
-            f'<div><h4>[[Sales today||مبيعات اليوم]]</h4><p class="py-n"><bdi data-k="sales">12,385</bdi> <small>{T(EGP)}</small><em>+<bdi>275</bdi></em></p></div>'
+    bills = ''.join(f'<div data-total="{tot(b)}" data-milk="{b[2]}" data-bread="{b[4]}"{"" if n == 0 else " hidden"}>{bill(b[0], b[1], tot(b))}</div>' for n, b in enumerate(BILLS))
+    return (f'<div class="x-py" id="pay"><div class="x-bill">{bills}<button type="button" class="x-pay"><span>[[Take payment||استلم الدفع]]</span><span aria-hidden="true">{I("check")}[[Paid||تم الدفع]]</span></button></div><div class="x-res" aria-hidden="true">'
+            f'<div><h4>[[Sales today||مبيعات اليوم]]</h4><p class="x-now"><bdi data-k="sales">12,385</bdi> <small>{T(EGP)}</small><em>+<bdi>275</bdi></em></p></div>'
             f'<div><h4>[[Stock||المخزون]]</h4><ul><li><span>[[Milk||حليب]]</span><span><bdi data-k="milk">6.4</bdi> [[L||لتر]]</span><i style="--w:64%"></i></li><li><span>[[Croissants||كرواسون]]</span><bdi data-k="bread">14</bdi><i style="--w:70%"></i></li></ul></div>'
             f'<div><h4>[[Invoices||الفواتير]]</h4><ol><li><bdi>INV-1041</bdi><span>[[Table 3||طاولة 3]]</span><bdi>320</bdi></li><li><bdi>INV-1040</bdi><span>[[Counter||الكاونتر]]</span><bdi>85</bdi></li></ol></div></div>'
-            f'<p class="sr" role="status" data-said="[[Payment taken. Sales, stock and invoices are updated.||تم الدفع. وتم تحديث المبيعات والمخزون والفواتير.]]"></p></figure>')
+            f'<p class="sr" role="status" data-said="[[Payment taken. Sales, stock and invoices are updated.||تم الدفع. وتم تحديث المبيعات والمخزون والفواتير.]]"></p></div>')
