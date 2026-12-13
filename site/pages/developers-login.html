@@ -1,0 +1,16 @@
+title: [[Log in | Vintidia Developers||الدخول | مطورو فينتيديا]]
+desc: [[Log in to the Vintidia Developers area.||سجّل الدخول إلى منطقة مطوري فينتيديا.]]
+---
+<section class="lx"><div class="lx-c"><div class="lx-p"><img class="lx-l" src="{{base}}assets/{{logo}}-white.svg" alt="[[Vintidia||فينتيديا]]"><h1>[[Developers <span>area</span>||منطقة <span>المطورين</span>]]</h1><p>[[The guide for building on Vintidia.||دليل البناء على فينتيديا.]]</p><figure class="lx-v cw" dir="ltr" aria-hidden="true"><figcaption><i></i><i></i><i></i><span>Terminal</span></figcaption><pre><b>$</b> php artisan module:make Bookings
+Created modules/Bookings.
+
+<b>$</b> php artisan module:install bookings
+Installed: bookings
+
+<b>$</b> vendor/bin/phpunit
+OK (2 tests, 11 assertions)</pre></figure></div><form class="af" data-acc="login" data-course="build" data-to="developers/" data-home="{{home}}" novalidate data-req="[[Required||مطلوب]]" data-email="[[Not a valid email||بريد غير صحيح]]" data-pass="[[Too weak||ضعيفة]]" data-wrong="[[The email or password is not right.||البريد أو كلمة المرور غير صحيحة.]]" data-limit="[[Too many tries. Wait a few minutes and try again.||محاولات كثيرة. انتظر بضع دقائق ثم حاول مجددًا.]]" data-exists="[[This email already has an account. Log in, or use its password here to add developer access.||لهذا البريد حساب بالفعل. سجّل الدخول، أو اكتب كلمة مروره هنا لإضافة حساب المطوّر.]]" data-down="[[We cannot reach the server. Try again.||تعذّر الاتصال بالخادم. حاول مجددًا.]]">
+<h2>[[Log in||تسجيل الدخول]]</h2><p class="sb">[[Log in with your developer account.||ادخل بحساب المطوّر.]]</p>
+<p class="al in" data-closed="build" hidden>[[You are logged in, but this is not a developer account. <a href="{{home}}developers/register/">Register</a> with the same email and password to add it.||أنت مسجّل الدخول، لكن هذا ليس حساب مطوّر. <a href="{{home}}developers/register/">سجّل</a> بالبريد وكلمة المرور نفسيهما لإضافته.]]</p>
+<div class="f "><label for="f-email">[[Email||البريد الإلكتروني]]</label><p class="er" id="e-email" hidden></p><input id="f-email" name="email" type="email" autocomplete="username" dir="ltr" maxlength="200" required></div><div class="f wide"><label for="f-password">[[Password||كلمة المرور]]</label><p class="er" id="e-password" hidden></p><div class="ad us"><input dir="ltr" id="f-password" name="password" type="password" autocomplete="current-password" maxlength="200" required><button type="button" data-eye data-on="[[Hide||إخفاء]]" data-off="[[Show||إظهار]]" aria-pressed="false">[[Show||إظهار]]</button></div></div>
+<p class="fg"><a href="mailto:{{contact}}?subject=Vintidia%20Developers%20password">[[Forgot your password? Write to us||نسيت كلمة المرور؟ راسلنا]]</a></p>
+<p class="al" role="alert" hidden></p><div class="lx-f"><p>[[New here?||جديد هنا؟]] <a href="{{home}}developers/register/">[[Register||سجّل]]</a></p><button class="btn" type="submit">[[Log in||دخول]]</button></div></form></div></section>

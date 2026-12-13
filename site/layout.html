@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<meta name="robots" content="{{robots}}">
+<meta name="theme-color" content="#ffffff">
+<link rel="alternate" hreflang="en" href="https://vintidia.com{{base}}{{page}}">
+<link rel="alternate" hreflang="ar" href="https://vintidia.com{{base}}ar/{{page}}">
+<link rel="canonical" href="https://vintidia.com{{home}}{{page}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{title}}">
+<meta property="og:image" content="https://vintidia.com{{base}}assets/og-{{lang}}.png">
+<link rel="icon" href="{{base}}assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{base}}assets/apple-touch-icon.png">
+<link rel="preload" href="{{base}}assets/fonts/[[jakarta||alexandria-ar]].woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{base}}assets/site.css?v={{ver}}">
+<script src="{{base}}assets/site.js?v={{ver}}" defer></script>
+</head>
+<body data-page="{{name}}">
+<a class="skip" href="#main">[[Skip to content||انتقل إلى المحتوى]]</a>
+
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="{{home}}"><img src="{{base}}assets/{{logo}}.svg" alt="[[Vintidia||فينتيديا]]"></a>
+  <nav class="nav" aria-label="[[Main||الرئيسية]]">
+    <a href="{{home}}" data-n="home">[[Home||الرئيسية]]</a>
+    <a href="{{home}}marketplace/" data-n="marketplace" data-sheet="market" aria-expanded="false" aria-controls="sheet-market">[[Marketplace||المتجر]]{{i:chevron-down}}</a>
+    <a href="{{home}}industries/" data-n="industries" data-sheet="ind" aria-expanded="false" aria-controls="sheet-ind">[[Industries||المجالات]]{{i:chevron-down}}</a>
+    <a href="{{home}}membership/" data-n="membership">[[Membership||العضوية]]</a>
+    <a href="{{home}}academy/" data-n="academy">[[Academy||الأكاديمية]]</a>
+    <a href="{{home}}developers/" data-n="developers">[[Developers||المطورون]]</a>
+    <a href="{{home}}about/" data-n="about">[[About Vintidia||عن فينتيديا]]</a>
+  </nav>
+  <div class="acc"><a href="{{other}}{{page}}" lang="{{otherlang}}" hreflang="{{otherlang}}" class="lang">[[العربية||English]]</a><a href="{{home}}login/" class="in">[[Log in||دخول]]</a><a class="btn sm" href="{{home}}signup/">[[Sign up||أنشئ حسابك]]</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="[[Menu||القائمة]]"><i></i><i></i></button></div>
+</div>
+<div class="sheet" id="sheet-market" hidden><div class="wrap sheet-in">{{>mega-market}}<a class="sheet-f" href="{{home}}marketplace/"><img src="{{base}}assets/3d/hero-s.webp" width="520" height="423" alt="" loading="lazy"><b>[[Browse the whole marketplace||تصفّح المتجر كاملًا]]</b><small>[[Filter by your industry||اختر حسب مجالك]]</small></a></div></div>
+<div class="sheet" id="sheet-ind" hidden><div class="wrap">{{>mega-ind}}</div></div>
+</header>
+<div class="scrim" hidden></div>
+<div class="drawer" id="drawer" hidden><nav aria-label="[[Menu||القائمة]]">
+  <a href="{{home}}">[[Home||الرئيسية]]</a>
+  <details><summary>[[Marketplace||المتجر]]{{i:chevron-down}}</summary><div><a href="{{home}}marketplace/"><b>[[All plugins||كل الإضافات]]</b></a>{{>job-links}}</div></details>
+  <details><summary>[[Industries||المجالات]]{{i:chevron-down}}</summary><div><a href="{{home}}industries/"><b>[[All industries||كل المجالات]]</b></a>{{>ind-links}}</div></details>
+  <a href="{{home}}membership/">[[Membership||العضوية]]</a><a href="{{home}}academy/">[[Academy||الأكاديمية]]</a><a href="{{home}}developers/">[[Developers||المطورون]]</a><a href="{{home}}about/">[[About Vintidia||عن فينتيديا]]</a></nav>
+  <div class="drawer-b"><a class="btn" href="{{home}}signup/">[[Sign up||أنشئ حسابك]]</a><a class="btn ghost" href="{{home}}login/">[[Log in||دخول]]</a><a class="lang" href="{{other}}{{page}}" lang="{{otherlang}}" hreflang="{{otherlang}}">[[العربية||English]]</a></div>
+</div>
+
+<main id="main">
+{{body}}
+{{cta}}
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div class="ft"><div class="ft-b"><img src="{{base}}assets/{{logo}}.svg" alt="[[Vintidia||فينتيديا]]"><p>[[Smart tech for everything||تقنية ذكية لكل شيء]]</p><a href="mailto:{{contact}}"><bdi>{{contact}}</bdi></a></div>
+  <nav aria-label="[[Product||المنتج]]"><h2>[[Product||المنتج]]</h2><a href="{{home}}marketplace/">[[Marketplace||المتجر]]</a><a href="{{home}}membership/">[[Membership||العضوية]]</a><a href="{{home}}marketplace/#custom">[[Custom plugins||إضافات خاصة]]</a><a href="{{home}}developers/">[[Developers||المطورون]]</a></nav>
+  <nav aria-label="[[Industries||المجالات]]"><h2>[[Industries||المجالات]]</h2>{{>ind-links}}</nav>
+  <nav aria-label="[[Company||الشركة]]"><h2>[[Company||الشركة]]</h2><a href="{{home}}about/">[[About Vintidia||عن فينتيديا]]</a><a href="{{home}}academy/">[[Academy||الأكاديمية]]</a><a href="mailto:{{contact}}">[[Contact||تواصل معنا]]</a></nav>
+  <nav aria-label="[[Account||الحساب]]"><h2>[[Account||الحساب]]</h2><a href="{{home}}signup/">[[Sign up||أنشئ حسابك]]</a><a href="{{home}}login/">[[Log in||تسجيل الدخول]]</a></nav></div>
+  <div class="fb"><small>© 2026 [[Vintidia||فينتيديا]]</small><a href="{{other}}{{page}}" hreflang="{{otherlang}}" lang="{{otherlang}}">[[العربية||English]]</a></div>
+</div></footer>
+</body>
+</html>
