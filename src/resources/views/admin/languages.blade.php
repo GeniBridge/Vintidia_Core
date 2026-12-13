@@ -10,7 +10,7 @@
     <button class="btn btn-primary" type="submit"><x-ti name="plus" />{{ __('Add') }}</button>
 </form></div></section>
 
-<div class="card"><div class="table-responsive"><table class="table mb-0"><thead><tr><th>{{ __('Language') }}</th><th>{{ __('Translated') }}</th><th>{{ __('Status') }}</th><th class="w-act"><span class="visually-hidden">{{ __('Actions') }}</span></th></tr></thead><tbody>
+<div class="card"><div class="table-responsive"><table class="table mb-0 vx-hide-2"><thead><tr><th>{{ __('Language') }}</th><th>{{ __('Translated') }}</th><th>{{ __('Status') }}</th><th class="w-act"><span class="visually-hidden">{{ __('Actions') }}</span></th></tr></thead><tbody>
 @foreach ($rows as $x)@php $c = $x['code']; $name = \App\Support\Languages::name($c); @endphp
 <tr>
     <td><div class="who"><span class="tile fw-bold">{{ strtoupper($c) }}</span><span>@if ($x['builtin'])<strong lang="{{ $c }}">{{ $name }}</strong>@else<a href="/languages/{{ $c }}" lang="{{ $c }}">{{ $name }}</a>@endif<small>{{ __(\App\Support\Languages::englishName($c)) }}</small></span></div></td>

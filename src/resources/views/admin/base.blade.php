@@ -8,7 +8,9 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#FFFFFF">
     <title>@yield('title', __('Dashboard')) · {{ setting('general.name', config('app.name')) }}</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico?v=kit2" sizes="any">
+    <link rel="icon" href="/favicon.svg?v=kit2" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=kit2">
     @vite([$rtl ? 'resources/css/admin-rtl.css' : 'resources/css/admin.css', 'resources/js/admin.js'])
 </head>
 <body data-i18n="{{ json_encode($words) }}">

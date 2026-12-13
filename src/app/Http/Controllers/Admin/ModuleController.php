@@ -6,6 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Modules\Manager;
 use App\Modules\ModuleException;
 use App\Modules\Modules;
+use App\Modules\PluginInspector;
+use App\Modules\PluginInstaller;
+use App\Modules\VirusScanner;
+use App\Models\AdminLog;
 use Illuminate\Http\Request;
 
 /** System → Plugins (only Super admin). */
@@ -20,9 +24,45 @@ class ModuleController extends Controller
             return ['m' => $m, 'have' => $have, 'on' => $this->modules->enabled($m->name),
                 'update' => $have !== null && version_compare($m->version, $have, '>'),
                 'requires' => collect($m->requires)->keys()->map(fn ($n) => $this->modules->get($n)?->title ?? $n)->all(),
-                'neededBy' => $this->manager->neededBy($m->name)];
+                'neededBy' => $this->manager->neededBy($m->name), 'uploaded' => $this->modules->uploaded($m->name)];
         });
-        return view('admin.modules', ['rows' => $rows, 'core' => config('core.version')]);
+        return view('admin.modules', ['rows' => $rows, 'core' => config('core.version'), 'scanner' => app(VirusScanner::class)->available(), 'maxMb' => config('core.plugin_max_mb')]);
+    }
+
+    /** Upload a plugin .zip: every check runs; any failed check stops it and deletes the upload. */
+    public function upload(Request $r, PluginInspector $inspector)
+    {
+        $r->validate(['plugin' => ['required', 'file', 'max:'.(config('core.plugin_max_mb') * 1024)]], ['plugin.max' => __('The file is too big; the limit is :max MB.', ['max' => config('core.plugin_max_mb')])]);
+        $file = $r->file('plugin');
+        $report = $inspector->inspect($file->getRealPath(), $file->getClientOriginalName());
+        @unlink($file->getRealPath());
+        if (! $report['ok']) AdminLog::add('Rejected plugin upload', mb_substr($file->getClientOriginalName(), 0, 120), count(array_filter($report['checks'], fn ($c) => $c['ok'] === false)).' failed checks');
+        return view('admin.module-check', ['report' => $report, 'file' => $file->getClientOriginalName()]);
+    }
+
+    public function installUpload(Request $r, PluginInstaller $installer)
+    {
+        try {
+            $x = $installer->install((string) $r->input('token'));
+            return redirect('/modules')->with('ok', $x['action'] === 'update' ? __(':name updated.', ['name' => $x['title']]) : __(':name installed.', ['name' => $x['title']]));
+        } catch (ModuleException $e) {
+            return redirect('/modules')->withErrors(['module' => $e->getMessage()]);
+        }
+    }
+
+    public function discardUpload(Request $r, PluginInstaller $installer)
+    {
+        $installer->discard((string) $r->input('token'));
+        return redirect('/modules')->with('ok', __('The upload was deleted.'));
+    }
+
+    public function deleteFiles(string $name, PluginInstaller $installer)
+    {
+        try {
+            return redirect('/modules')->with('ok', __('The files of :name were deleted.', ['name' => $installer->deleteFiles($name)]));
+        } catch (ModuleException $e) {
+            return redirect('/modules')->withErrors(['module' => $e->getMessage()]);
+        }
     }
 
     public function act(string $name, string $action)

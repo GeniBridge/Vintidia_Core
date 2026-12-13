@@ -139,7 +139,7 @@ class LanguagesTest extends TestCase
         $this->delete('/languages/fr')->assertSessionHas('bad');
         $this->assertFileDoesNotExist(Languages::file('xx'));
         $this->assertArrayHasKey('fr', Languages::added());
-        $this->post('/users', ['name' => 'New', 'email' => 'new@example.com', 'password' => 'long-password-1', 'roles' => [Role::where('name', 'Viewer')->value('id')], 'is_active' => 1])->assertRedirect('/users');
+        $this->post('/users', ['first_name' => 'New', 'email' => 'new@example.com', 'password' => 'long-password-1', 'role' => Role::where('name', 'Viewer')->value('id'), 'is_active' => 1])->assertRedirect('/users');
         $this->assertSame('fr', User::where('email', 'new@example.com')->value('locale'));
         $this->get('/languages')->assertOk()->assertSeeInOrder(['Français', 'English', 'العربية', 'Italiano']);
     }

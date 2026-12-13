@@ -68,6 +68,17 @@ const del = $('#del');
 if (del) del.addEventListener('show.bs.modal', (e) => { const b = e.relatedTarget; $('form', del).action = b.dataset.url; $('[data-name]', del).textContent = b.dataset.name; });
 
 // password: show / hide
+/* ---------- person form: WhatsApp "Same as phone", and the address country pre-fills empty phone countries ---------- */
+const setField = (id, v) => { const f = document.getElementById(id); if (f && f.value !== v) { f.value = v; f.dispatchEvent(new Event('input', { bubbles: true })); f.dispatchEvent(new Event('change', { bubbles: true })); } };
+$$('[data-copy-phone]').forEach((b) => b.addEventListener('click', () => {
+    setField('whatsapp_country', document.getElementById('phone_country')?.value ?? '');
+    setField('whatsapp', document.getElementById('phone')?.value ?? '');
+    document.getElementById('whatsapp')?.focus();
+}));
+$$('[data-country]').forEach((s) => s.addEventListener('change', () => {
+    ['phone_country', 'whatsapp_country'].forEach((id) => { const f = document.getElementById(id); if (f && !f.value && s.value) setField(id, s.value); });
+}));
+
 $$('[data-reveal]').forEach((b) => b.addEventListener('click', () => { const i = document.getElementById(b.dataset.reveal); i.type = i.type === 'password' ? 'text' : 'password'; b.setAttribute('aria-pressed', String(i.type === 'text')); }));
 
 /* ---------- forms ---------- */
@@ -162,13 +173,21 @@ if (chart) {
     draw(Number(chart.dataset.range));
 }
 
-/* ---------- sidebar groups: open / close, remembered in a cookie (read by the server, so no flicker) ---------- */
-$$('.vx-group-btn').forEach((b) => b.addEventListener('click', () => {
+/* ---------- sidebar menus: one open at a time; on page load the server opens only the menu holding the page ---------- */
+const navBtns = $$('.vx-group-btn');
+// the short opening animation plays only when a person opens a menu, never on page load
+const setOpen = (b, open) => {
+    const list = document.getElementById(b.getAttribute('aria-controls'));
+    const opening = open && list.hidden;
+    b.setAttribute('aria-expanded', String(open)); list.hidden = !open;
+    if (opening) { list.classList.add('vx-opening'); list.addEventListener('animationend', () => list.classList.remove('vx-opening'), { once: true }); }
+};
+navBtns.forEach((b) => b.addEventListener('click', () => {
     const open = b.getAttribute('aria-expanded') !== 'true';
-    b.setAttribute('aria-expanded', String(open)); document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
-    const closed = $$('.vx-group-btn').filter((x) => x.getAttribute('aria-expanded') !== 'true').map((x) => x.dataset.group);
-    document.cookie = `vx_nav=${closed.join(',')}; path=/; max-age=31536000; SameSite=Lax; Secure`;
+    navBtns.forEach((x) => setOpen(x, x === b && open));
 }));
+// the old "remember the last menu" cookie is no longer used: expire it once
+if (document.cookie.includes('vx_nav=')) document.cookie = 'vx_nav=; path=/; max-age=0; SameSite=Lax; Secure';
 
 /* ---------- page loader: thin bar at the top while a page loads ---------- */
 const loader = $('.vx-loader');

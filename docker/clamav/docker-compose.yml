@@ -1,0 +1,15 @@
+# Virus scanner for plugin uploads (ClamAV daemon). One per server; Vintidia Core reaches it as CLAMAV_HOST=clamav, port 3310.
+# Start: docker compose -f docker/clamav/docker-compose.yml up -d   (first start downloads the virus database: a few minutes; ~1.3 GB RAM)
+services:
+  clamav:
+    image: clamav/clamav:stable
+    container_name: clamav
+    restart: unless-stopped
+    volumes: ["clamav-db:/var/lib/clamav"]
+    networks: [srv_frontend]
+    # no ports published: only containers on the internal network can reach it
+volumes:
+  clamav-db:
+networks:
+  srv_frontend:
+    external: true

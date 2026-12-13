@@ -57,12 +57,13 @@ class AuthController extends Controller
     {
         $u = $r->user();
         $data = $r->validate([
-            'name' => ['required', 'string', 'max:80'], 'email' => ['required', 'email', 'max:255', 'unique:users,email,'.$u->id],
+            ...\App\Support\PersonForm::rules($u),
             'password' => ['nullable', 'confirmed', Password::min(10)], 'current_password' => ['required', 'string'],
             'locale' => ['nullable', \Illuminate\Validation\Rule::in(array_keys(\App\Support\Languages::all()))],
-        ]);
+        ], \App\Support\PersonForm::messages());
         if (! Hash::check($data['current_password'], $u->password)) throw ValidationException::withMessages(['current_password' => __('The current password is not correct.')]);
-        $u->fill(['name' => $data['name'], 'email' => $data['email'], 'locale' => $data['locale'] ?? $u->locale]);
+        \App\Support\PersonForm::fill($u, $data); // name, email, phone, WhatsApp, address
+        $u->fill(['locale' => $data['locale'] ?? $u->locale]);
         Cookie::queue('vx_lang', $u->locale, 60 * 24 * 365);
         if ($u->must_change_password && blank($data['password'] ?? null)) throw ValidationException::withMessages(['password' => __('Choose your own password.')]);
         if (filled($data['password'] ?? null)) { $u->password = $data['password']; $u->must_change_password = false; }

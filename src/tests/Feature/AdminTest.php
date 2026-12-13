@@ -83,8 +83,8 @@ class AdminTest extends TestCase
     {
         $u = $this->user('Viewer', ['must_change_password' => true]);
         $this->actingAs($u)->get('/projects')->assertRedirect('/account');
-        $this->put('/account', ['name' => 'A', 'email' => $u->email, 'current_password' => 'long-password-1'])->assertSessionHasErrors('password');
-        $this->put('/account', ['name' => 'A', 'email' => $u->email, 'current_password' => 'long-password-1', 'password' => 'another-pass-1', 'password_confirmation' => 'another-pass-1'])->assertSessionHasNoErrors();
+        $this->put('/account', ['first_name' => 'A', 'email' => $u->email, 'current_password' => 'long-password-1'])->assertSessionHasErrors('password');
+        $this->put('/account', ['first_name' => 'A', 'email' => $u->email, 'current_password' => 'long-password-1', 'password' => 'another-pass-1', 'password_confirmation' => 'another-pass-1'])->assertSessionHasNoErrors();
         $this->assertFalse($u->fresh()->must_change_password);
     }
 
@@ -132,17 +132,17 @@ class AdminTest extends TestCase
         $super = $this->user();
         $mgr = $this->withPerms(['users.view', 'users.manage', 'roles.manage', 'projects.view']);
         $role = fn ($n) => Role::where('name', $n)->value('id');
-        $base = ['name' => 'N', 'email' => 'n@example.com', 'password' => 'long-password-2', 'is_active' => 1];
+        $base = ['first_name' => 'N', 'email' => 'n@example.com', 'password' => 'long-password-2', 'is_active' => 1];
         $this->actingAs($mgr);
-        $this->post('/users', $base + ['roles' => [$role('Super admin')]])->assertSessionHasErrors('roles');
-        $this->post('/users', $base + ['roles' => [$role('Manager')]])->assertSessionHasErrors('roles');
+        $this->post('/users', $base + ['role' => $role('Super admin')])->assertSessionHasErrors('role');
+        $this->post('/users', $base + ['role' => $role('Manager')])->assertSessionHasErrors('role');
         $this->assertNull(User::firstWhere('email', 'n@example.com'));
-        $this->put("/users/{$super->id}", $base + ['roles' => [$mgr->roles[0]->id]])->assertForbidden();
+        $this->put("/users/{$super->id}", $base + ['role' => $mgr->roles[0]->id])->assertForbidden();
         $this->delete("/users/{$super->id}")->assertForbidden();
         $this->post('/roles', ['name' => 'Big', 'permissions' => ['settings.edit']])->assertSessionHasErrors();
         $this->post('/roles', ['name' => 'Small', 'permissions' => ['projects.view'], 'is_super' => 1])->assertSessionHasNoErrors();
         $this->assertFalse(Role::firstWhere('name', 'Small')->is_super);
-        $this->post('/users', $base + ['roles' => [$role('Small')]])->assertSessionHasNoErrors();
+        $this->post('/users', $base + ['role' => $role('Small')])->assertSessionHasNoErrors();
         $this->assertTrue(User::firstWhere('email', 'n@example.com')->must_change_password);
     }
 
@@ -151,7 +151,7 @@ class AdminTest extends TestCase
         $a = $this->user();
         $viewer = Role::where('name', 'Viewer')->value('id');
         $this->actingAs($a);
-        $this->put("/users/{$a->id}", ['name' => 'A', 'email' => $a->email, 'is_active' => 1, 'roles' => [$viewer]])->assertSessionHasErrors('roles');
+        $this->put("/users/{$a->id}", ['first_name' => 'A', 'email' => $a->email, 'is_active' => 1, 'role' => $viewer])->assertSessionHasErrors('role');
         $this->delete("/users/{$a->id}")->assertSessionHas('bad');
         $this->assertTrue($a->fresh()->isSuper());
     }
