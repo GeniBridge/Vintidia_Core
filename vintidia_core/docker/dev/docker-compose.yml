@@ -1,0 +1,9 @@
+# Developer kit: Vintidia Core on your own computer, for writing plugins. Start it with ./start.sh (guide: docs/SDK.md).
+name: vintidia-dev
+services:
+  core:
+    build: { context: ../.., dockerfile: docker/Dockerfile, args: { COMPOSER_DEV: "" } }
+    image: vintidia-core-dev:latest
+    ports: ["127.0.0.1:${DEV_PORT:-8080}:80"]
+    env_file: .env
+    volumes: ["./data:/data", "./plugins:/plugins"]

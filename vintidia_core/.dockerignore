@@ -9,3 +9,6 @@ src/database/*.sqlite
 src/storage/logs/*
 src/storage/framework/views/*
 src/bootstrap/cache/*.php
+docker/dev/data
+docker/dev/plugins
+docker/dev/.env

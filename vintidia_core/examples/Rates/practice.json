@@ -1,0 +1,18 @@
+{
+  "open": {
+    "answers": {
+      "GET /latest/*": {
+        "body": {
+          "result": "success",
+          "rates": { "EGP": 50, "AED": 3.67, "EUR": 0.9 }
+        }
+      }
+    }
+  },
+  "own": {
+    "events": {
+      "Rate changed": { "code": "EGP", "rate": 51.25 },
+      "Wrong data": { "code": "EGP" }
+    }
+  }
+}

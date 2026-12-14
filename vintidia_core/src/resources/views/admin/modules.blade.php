@@ -16,6 +16,7 @@
         </form>
     </div>
     <p class="text-secondary small mb-0 mt-2">{{ __('A .zip file up to :max MB with one plugin folder inside. Installing from the Vintidia marketplace will come later.', ['max' => $maxMb]) }}</p>
+    @if (config('core.dev'))<p class="small mb-0 mt-2">{{ __('Developer mode: a draft may be uploaded without translations, tests or a new version number. Safety and virus checks still apply.') }}</p>@endif
     @unless ($scanner)<div class="alert alert-warning mt-3 mb-0" role="status"><x-ti name="alert-circle" /><div>{{ __('The virus scanner is not set up on this server, so plugins cannot be uploaded. Set CLAMAV_HOST in the .env file of this installation.') }}</div></div>@endunless
 </div></section>
 @if ($rows->isEmpty())
@@ -24,7 +25,7 @@
 <div class="card"><div class="table-responsive"><table class="table mb-0 vx-hide-2"><thead><tr><th>{{ __('Plugin') }}</th><th>{{ __('Version') }}</th><th>{{ __('Status') }}</th><th class="w-act"><span class="visually-hidden">{{ __('Actions') }}</span></th></tr></thead><tbody>
 @foreach ($rows as $x)@php $m = $x['m']; @endphp
 <tr>
-    <td><div class="who"><span class="tile"><x-ti :name="$m->icon" /></span><span><strong>{{ __($m->title) }}</strong>@if ($x['uploaded']) <span class="badge soft">{{ __('Uploaded') }}</span>@endif<small>{{ __($m->description) }}@if ($x['requires']) · {{ __('Requires :list', ['list' => implode(', ', $x['requires'])]) }}@endif</small></span></div></td>
+    <td><div class="who"><span class="tile"><x-ti :name="$m->icon" /></span><span><strong>{{ __($m->title) }}</strong>@if ($x['uploaded']) <span class="badge soft">{{ __('Uploaded') }}</span>@endif @if ($x['draft']) <span class="badge warn">{{ __('Draft') }}</span>@endif<small>{{ __($m->description) }}@if ($x['requires']) · {{ __('Requires :list', ['list' => implode(', ', $x['requires'])]) }}@endif</small></span></div></td>
     <td class="text-nowrap">@if ($x['have']){{ $x['have'] }}@if ($x['update']) <span class="text-secondary">→ {{ $m->version }}</span>@endif @else<span class="text-secondary">{{ $m->version }}</span>@endif</td>
     <td>@if (! $x['have'])<span class="vx-status"><i style="background:var(--vx-line-2)"></i>{{ __('Not installed') }}</span>@elseif ($x['update'])<span class="vx-status"><i style="background:var(--vx-amber)"></i>{{ __('Update available') }}</span>@elseif ($x['on'])<span class="vx-status"><i style="background:var(--vx-green)"></i>{{ __('On') }}</span>@else<span class="vx-status"><i style="background:var(--vx-muted)"></i>{{ __('Off') }}</span>@endif</td>
     <td class="w-act"><div class="d-flex gap-2 justify-content-end">

@@ -116,3 +116,35 @@ This is the SaaS module of the Vintidia OS architecture (`/srv/vintidia_os/docs/
 - Disabling for non-payment never deletes data; deletion only after cancellation and the notice period.
 - Every price, plan and limit is configuration entered by the team, never hard-coded.
 - Arabic and English in every customer-facing screen and e-mail.
+
+## 9. One customer, several projects
+
+Decided by the founder on 14 December 2026. Not built yet; it belongs to roadmap steps 10 to 13.
+
+```
+Customer account (one login)
+ ├─ Project "Nour Café"     café     Professional    nour-cafe.vintidia.me
+ ├─ Project "Nour Books"    shop     Starter         nour-books.vintidia.me
+ └─ Project "Nour Clinic"   clinic   Trial           nour-clinic.vintidia.me
+```
+
+A project is one workspace. Everything that costs money or holds data belongs to the **project**, not to the account:
+
+| Belongs to the account | Belongs to each project |
+|---|---|
+| Name, e-mail, mobile, password | Address, industry and plugins |
+| Company and invoice details (a project may use other details) | Membership: plan, add-ons, limits, trial, renewal date, status |
+| List of projects | Its own database, users, roles and backups |
+| People who may manage payments | Its own connections and API keys (SDK.md) |
+
+Rules:
+
+- Changing, stopping or not paying one project never touches another.
+- One project can move to another account only if both owners confirm.
+- Staff are users of one project. A person who works in two projects has a user in each; the owner opens all from the account page.
+- Cancelling a project offers its data first; the account stays.
+- Prices and limits are counted per project, never added together.
+
+Main tables of the portal: `accounts`, `projects` (account, address, industry, status), `subscriptions` (project, plan, dates, status), `subscription_items` (add-ons), `invoices` (account, project), `account_members` (account, person, owner or payments).
+
+Pages: *My projects*, *New project*, *One project* (membership, add-ons, payments, open), and the account details.

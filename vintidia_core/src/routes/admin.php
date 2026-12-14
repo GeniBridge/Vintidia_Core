@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\ConnectionController;
+use App\Http\Controllers\Admin\DeveloperController;
 use App\Http\Controllers\Admin\LanguageController;
 use App\Http\Controllers\Admin\ModuleController;
 use App\Http\Controllers\Admin\PanelController;
@@ -51,6 +53,28 @@ Route::middleware(['auth', 'auth.session', AdminAccount::class])->group(function
         Route::delete('languages/{code}', 'destroy')->where('code', $code);
         Route::put('languages/{code}/texts', 'saveTexts')->where('code', $code);
         Route::put('languages/{code}/default', 'makeDefault')->where('code', $code);
+    });
+    // connections with other systems and API keys (only Super admin)
+    Route::controller(ConnectionController::class)->middleware('can:connections.manage')->group(function () {
+        $id = ['plugin' => '[a-z][a-z0-9_]{1,39}', 'key' => '[a-z][a-z0-9_]{1,39}'];
+        Route::get('connections', 'index');
+        Route::get('connections/{plugin}/{key}', 'edit')->where($id);
+        Route::put('connections/{plugin}/{key}', 'update')->where($id);
+        Route::post('connections/{plugin}/{key}/test', 'test')->where($id)->middleware('throttle:20,1');
+        Route::post('connections/{plugin}/{key}/secret', 'newSecret')->where($id)->middleware('throttle:20,1');
+        Route::get('api-keys/new', 'createKey');
+        Route::post('api-keys', 'storeKey')->middleware('throttle:20,1');
+        Route::delete('api-keys/{id}', 'revokeKey')->whereNumber('id');
+    });
+    // Developer mode (only with CORE_DEV_MODE in .env)
+    Route::controller(DeveloperController::class)->middleware(['dev', 'can:modules.manage'])->group(function () {
+        $name = ['name' => '[a-z][a-z0-9_]{1,39}'];
+        Route::get('developer', 'index');
+        Route::get('developer/{name}/check', 'check')->where($name)->middleware('throttle:30,1');
+        Route::post('developer/{name}/reload', 'reload')->where($name);
+        Route::post('developer/{name}/again', 'again')->where($name);
+        Route::post('developer/errors/clear', 'clearErrors');
+        Route::post('connections/{plugin}/{key}/event', [ConnectionController::class, 'sendEvent'])->where(['plugin' => '[a-z][a-z0-9_]{1,39}', 'key' => '[a-z][a-z0-9_]{1,39}']);
     });
     // plugins (only Super admin): install, switch on/off, update, uninstall
     Route::controller(ModuleController::class)->middleware('can:modules.manage')->group(function () {

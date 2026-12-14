@@ -48,6 +48,7 @@
             <div class="dropdown"><button class="btn btn-icon border-0 shadow-none p-0" data-bs-toggle="dropdown" aria-label="{{ __('Account') }}"><span class="avatar avatar-ink">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span></button>
                 <div class="dropdown-menu dropdown-menu-end"><div class="dropdown-header">{{ auth()->user()->email }}</div><a class="dropdown-item gap-2" href="/account"><x-ti name="user" />{{ __('Your account') }}</a><form method="post" action="/logout">@csrf<button class="dropdown-item gap-2" type="submit"><x-ti name="logout" />{{ __('Sign out') }}</button></form></div></div>
         </div></header>
+        @if (config('core.dev'))<div class="vx-dev" role="note"><x-ti name="code" />{{ __('Developer mode is on. Do not enter real customer data here.') }}</div>@endif
         <main class="container-xl pb-5" id="main">@yield('main')</main>
     </div>
 </div>

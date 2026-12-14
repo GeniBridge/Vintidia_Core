@@ -42,15 +42,18 @@ class PluginInstaller
             $m = $this->modules->get($name) ?? throw new ModuleException(__('Plugin :name not found.', ['name' => $name]));
 
             if ($report['action'] === 'update' && $this->modules->installed($name)) {
-                $this->manager->update($name);
+                $this->manager->update($name, same: true);
             } else {
                 // its provider was not loaded when this request started
                 if (class_exists($m->provider) && ! app()->getProvider($m->provider)) app()->register((new ($m->provider)(app()))->setManifest($m));
                 $this->manager->install($name);
             }
             if ($old) File::deleteDirectory($old);
+            $drafts = (array) setting('drafts', []);
+            if (! empty($report['draft'])) $drafts[$name] = true; else unset($drafts[$name]);
+            \App\Models\Setting::put('drafts', $drafts);
             $this->refreshRoutes();
-            AdminLog::add('Uploaded plugin', $m->title, 'v'.$m->version);
+            AdminLog::add(! empty($report['draft']) ? 'Uploaded draft plugin' : 'Uploaded plugin', $m->title, 'v'.$m->version);
             return ['name' => $name, 'title' => $m->title, 'action' => $report['action']];
         } catch (\Throwable $e) {
             // put everything back as it was

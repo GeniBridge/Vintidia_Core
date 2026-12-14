@@ -32,6 +32,12 @@ src/modules/Projects/
 Commands run inside the container: `docker exec -u www-data vintidia_core php artisan module:list`.
 Backups made before update and uninstall: `data/backups/`.
 
+## Other systems and Developer mode
+
+Plugins work with other systems only through the connection SDK: **Tools → Connections** holds the sign-in details, the log and the API keys. Guide for developers: [docs/SDK.md](docs/SDK.md). Example plugin: `examples/Rates`.
+
+Developer mode (`CORE_DEV_MODE=true` in `.env`, then recreate the container) adds **Tools → Developer**, draft uploads and practice connections. Never on a system with real customers. On your own computer: `./docker/dev/start.sh`.
+
 ## Languages
 
 English, Arabic and Italian come with the code. Any other language is added per installation from **System → Languages** (permission `languages.manage`), with no code change:
@@ -49,5 +55,5 @@ English, Arabic and Italian come with the code. Any other language is added per 
 ## Run
 
 - Deploy: back up `data/database.sqlite`, then `docker compose up -d --build`.
-- Tests (in-memory database): `docker run --rm -v "$PWD/src":/app -w /app --entrypoint sh intellnix-php:8.4 -c 'composer dump-autoload -q && vendor/bin/phpunit'`
+- Tests (in-memory database): `docker run --rm -v "$PWD/src":/app -v "$PWD/examples":/examples:ro -w /app --entrypoint sh intellnix-php:8.4 -c 'composer dump-autoload -q && vendor/bin/phpunit'`
 - Admin: `administration@vintidia.com`, password in `.admin-pass` (mode 600; never print or commit).

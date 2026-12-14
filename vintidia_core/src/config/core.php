@@ -2,7 +2,12 @@
 
 // Version of the core. Plugins declare which core versions they work with ("core" in module.json).
 return [
-    'version' => '1.0.0',
+    'version' => '1.1.0',
+
+    // Developer mode: for writing plugins, never on a system with real customers. Only in the .env file (docs/SDK.md).
+    // dev_plugins_path: a folder with plugins being written; they are used as they are, without a .zip.
+    'dev' => (bool) env('CORE_DEV_MODE', false),
+    'dev_plugins_path' => env('CORE_DEV_MODE', false) ? env('CORE_DEV_PLUGINS_PATH') : null,
 
     // texts of languages added from System → Languages (kept with the data, outside the code)
     'lang_path' => env('CORE_LANG_PATH', storage_path('app/lang')),

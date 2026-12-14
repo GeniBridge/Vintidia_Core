@@ -1,0 +1,32 @@
+{
+  "name": "rates",
+  "title": "Exchange rates",
+  "description": "Example plugin: reads exchange rates from another system",
+  "version": "1.0.0",
+  "core": ">=1.1 <2.0",
+  "requires": {},
+  "conflicts": [],
+  "industries": ["all"],
+  "provider": "Modules\\Rates\\RatesServiceProvider",
+  "icon": "scale",
+  "menu": { "place": "tools", "order": 60 },
+  "connections": {
+    "open": {
+      "title": "Open exchange rates",
+      "url": "https://open.er-api.com/v6",
+      "auth": "none",
+      "check": "/latest/USD"
+    },
+    "own": {
+      "title": "Your own rates system",
+      "url_editable": true,
+      "auth": "bearer",
+      "webhook": {
+        "type": "hmac",
+        "header": "X-Signature",
+        "prefix": "sha256=",
+        "id_header": "X-Event-Id"
+      }
+    }
+  }
+}

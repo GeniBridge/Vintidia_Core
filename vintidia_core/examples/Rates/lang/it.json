@@ -1,0 +1,16 @@
+{
+    "Exchange rates": "Tassi di cambio",
+    "Example plugin: reads exchange rates from another system": "Plugin di esempio: legge i tassi di cambio da un altro sistema",
+    "Open exchange rates": "Tassi di cambio aperti",
+    "Your own rates system": "Il tuo sistema dei tassi",
+    "The rates could not be read.": "Impossibile leggere i tassi.",
+    "Rates updated.": "Tassi aggiornati.",
+    "For 1 US dollar.": "Per 1 dollaro USA.",
+    "Update rates": "Aggiorna i tassi",
+    "No rates yet": "Ancora nessun tasso",
+    "Press Update rates.": "Premi Aggiorna i tassi.",
+    "Switch on the connection in Tools → Connections first.": "Attiva prima la connessione in Strumenti → Connessioni.",
+    "Currency": "Valuta",
+    "Rate": "Tasso",
+    "Updated": "Aggiornato"
+}

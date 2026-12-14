@@ -35,7 +35,7 @@ Rule: the core holds only what **every** project needs. If one industry could li
 | Password reset by e-mail | ⬜ | v1 |
 | Sign-in history, active sessions, sign out other devices | ⬜ | later |
 | Permissions limited by scope (company, branch, country) | ⬜ | later |
-| API clients and keys, scopes, rate limits | ⬜ | later |
+| API keys with permissions, end date and rate limits (SDK.md §4) | ✅ | — |
 
 ## 3. Organisation
 
@@ -62,7 +62,8 @@ Rule: the core holds only what **every** project needs. If one industry could li
 | Import / export | Excel, CSV for any list; PDF in Arabic and English | ⬜ | later |
 | Numbering | Gap-free numbers per series and year (invoices, orders) | ⬜ | later (first needed by Invoices) |
 | Money | Exact decimal amounts with currency; never float; formatting per language | ⬜ | later (first needed by Invoices) |
-| Webhooks | Signed outgoing and incoming events, retries, history | ⬜ | later |
+| Connections with other systems | Plugins call other systems and receive signed events; secrets encrypted, log, test and practice modes (SDK.md). Sending our own events out: ⬜ | ✅ | — |
+| Developer mode | Drafts, plugin folder, practice answers and events, checks, errors (SDK.md §5) | ✅ | — |
 | Comments / notes | Notes on any record, mentions | ⬜ | later |
 
 ## 5. Languages

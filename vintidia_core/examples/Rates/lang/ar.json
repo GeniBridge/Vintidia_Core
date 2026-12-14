@@ -1,0 +1,16 @@
+{
+    "Exchange rates": "أسعار العملات",
+    "Example plugin: reads exchange rates from another system": "إضافة للتجربة: تقرأ أسعار العملات من نظام آخر",
+    "Open exchange rates": "أسعار العملات المفتوحة",
+    "Your own rates system": "نظام الأسعار الخاص بك",
+    "The rates could not be read.": "تعذّرت قراءة الأسعار.",
+    "Rates updated.": "تم تحديث الأسعار.",
+    "For 1 US dollar.": "مقابل دولار أمريكي واحد.",
+    "Update rates": "تحديث الأسعار",
+    "No rates yet": "لا توجد أسعار بعد",
+    "Press Update rates.": "اضغط «تحديث الأسعار».",
+    "Switch on the connection in Tools → Connections first.": "شغّل الاتصال أولًا من الأدوات ← الاتصالات.",
+    "Currency": "العملة",
+    "Rate": "السعر",
+    "Updated": "آخر تحديث"
+}

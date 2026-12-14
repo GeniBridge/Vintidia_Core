@@ -3,6 +3,7 @@
 namespace App\Modules;
 
 use App\Http\Middleware\AdminAccount;
+use App\Http\Middleware\ApiKeyAuth;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 
@@ -28,6 +29,16 @@ abstract class ModuleServiceProvider extends ServiceProvider
         if ($this->app->routesAreCached()) return;
         Route::middleware(['web', 'auth', 'auth.session', AdminAccount::class, 'module:'.$this->name()])->group($file);
     }
+
+    /** Addresses for other systems, under /api/v1: an API key is needed, and each route names its permission with ->middleware('scope:plugin.permission'). */
+    protected function api(string $file): void
+    {
+        if ($this->app->routesAreCached()) return;
+        Route::prefix('api/v1')->middleware([ApiKeyAuth::class, 'module:'.$this->name()])->group($file);
+    }
+
+    /** Runs when another system sends a message for this connection; its signature is already checked. $do(App\Sdk\Event $event). */
+    protected function webhook(string $key, \Closure $do): void { $this->modules()->add('webhooks', $this->name(), compact('key', 'do')); }
 
     /** Views used as view('projects::index'). */
     protected function views(string $dir): void { $this->loadViewsFrom($dir, $this->name()); }
