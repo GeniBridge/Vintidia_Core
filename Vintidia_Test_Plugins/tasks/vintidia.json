@@ -1,0 +1,14 @@
+{
+  "name": { "en": "Tasks", "ar": "المهام", "it": "Attività" },
+  "description": "What to do, who does it and until when",
+  "pages": [
+    { "key": "home", "title": { "en": "Open tasks", "ar": "المهام المفتوحة", "it": "Da fare" }, "menu": true },
+    { "key": "done", "title": { "en": "Finished tasks", "ar": "المهام المنتهية", "it": "Completate" }, "menu": true },
+    { "key": "task", "title": { "en": "New task", "ar": "مهمة جديدة", "it": "Nuova attività" }, "menu": true }
+  ],
+  "cards": [
+    { "key": "open", "title": { "en": "Open tasks", "ar": "المهام المفتوحة", "it": "Attività da fare" } }
+  ],
+  "permissions": [],
+  "events": []
+}
