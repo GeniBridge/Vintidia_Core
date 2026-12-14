@@ -11,6 +11,7 @@ class ProjectsServiceProvider extends ModuleServiceProvider
     public function boot(): void
     {
         $this->routes(__DIR__.'/routes.php');
+        $this->api(__DIR__.'/api.php');
         $this->views(__DIR__.'/resources/views');
         $this->translations(__DIR__.'/lang');
 

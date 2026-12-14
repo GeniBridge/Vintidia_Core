@@ -518,3 +518,5 @@ a, .vx-link, .vx-notify-all { color: var(--vx-text-strong); } a:hover { color: v
 .vx-label-row { height: 32px; margin-bottom: 8px; }
 .vx-copy-phone { height: 30px; min-height: 0; padding: 0 10px; font-size: 12px; gap: 6px; line-height: 1; }
 .vx-copy-phone .ti { width: 14px; height: 14px; }
+/* Developer mode strip */
+.vx-dev { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 7px 16px; background: #FFF3D6; color: #7A5300; font-size: 13.5px; text-align: center; } .vx-dev .ti { width: 18px; height: 18px; flex: none; }

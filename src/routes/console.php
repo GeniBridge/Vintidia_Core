@@ -6,6 +6,8 @@ use Illuminate\Support\Facades\Artisan;
 use App\Modules\Manager;
 use App\Modules\ModuleException;
 use App\Modules\Modules;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schedule;
 use Illuminate\Support\Str;
 
 Artisan::command('admin:create {email} {--file=}', function (string $email) {
@@ -15,6 +17,11 @@ Artisan::command('admin:create {email} {--file=}', function (string $email) {
     file_put_contents($this->option('file'), $pw."\n");
     $this->info('Admin saved; password written to the file.');
 })->purpose('Create or reset a super administrator');
+
+// the log of calls and handled events is kept 30 days
+Schedule::call(function () {
+    foreach (['connection_calls', 'connection_events'] as $t) DB::table($t)->where('created_at', '<', now()->subDays(30))->delete();
+})->name('connections:clean')->daily();
 
 /* ---------- plugins (docs/PLUGINS.md) ---------- */
 
@@ -65,9 +72,9 @@ Artisan::command('module:uninstall {name} {--force : do not ask (still makes a b
 
 Artisan::command('module:make {name : plural, in PascalCase, e.g. Customers}', function (string $name) {
     if (! preg_match('/^[A-Z][A-Za-z]{2,30}$/', $name)) { $this->error('Use letters only, starting with a capital: Customers'); return 1; }
-    $from = base_path('modules/Projects'); $to = base_path("modules/$name");
+    $from = base_path('modules/Projects'); $to = (Modules::devDir() ?? base_path('modules'))."/$name";
     if (! is_dir($from)) { $this->error('The template plugin modules/Projects is missing'); return 1; }
-    if (file_exists($to)) { $this->error("modules/$name already exists"); return 1; }
+    if (file_exists($to)) { $this->error("$to already exists"); return 1; }
     $one = Str::singular($name);
     $map = ['Projects' => $name, 'projects' => Str::lower($name), 'Project' => $one, 'project' => Str::lower($one)];
     $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($from, FilesystemIterator::SKIP_DOTS));
@@ -83,6 +90,22 @@ Artisan::command('module:make {name : plural, in PascalCase, e.g. Customers}', f
     $json = json_decode(file_get_contents("$to/module.json"), true);
     file_put_contents("$to/module.json", json_encode(['version' => '0.1.0', 'description' => ''] + $json, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)."\n");
     file_put_contents("$to/CHANGELOG.md", "# $name plugin\n\n## 0.1.0\n- Created from the Projects template.\n");
-    $this->info("Created modules/$name. Next: composer dump-autoload, edit module.json, the migration, model, views and translations, then php artisan module:install ".Str::lower($name));
+    $this->info("Created $to. Next: ".(Modules::devDir() ? '' : 'composer dump-autoload, ')."edit module.json, the migration, model, views and translations, then php artisan module:install ".Str::lower($name));
     return 0;
 })->purpose('Create a new plugin from the Projects template');
+
+Artisan::command('module:check {name}', function (string $name) {
+    $m = app(Modules::class)->get($name);
+    if (! $m) { $this->error("$name not found"); return 1; }
+    $report = app(\App\Modules\PluginInspector::class)->inspectFolder($m->path);
+    foreach ($report['checks'] as $c) {
+        $line = ($c['ok'] === true ? '  ok    ' : ($c['ok'] === false ? '  FIX   ' : '  skip  ')).$c['label'].($c['ok'] !== true && $c['detail'] !== '' ? ": {$c['detail']}" : '');
+        $c['ok'] === false ? $this->error($line) : $this->line($line);
+    }
+    $this->line($report['ok'] ? 'Ready to publish.' : 'Not ready to publish.');
+    return $report['ok'] ? 0 : 1;
+})->purpose('Run every publishing check on a plugin folder; nothing is installed or changed');
+
+Artisan::command('module:again {name}', function (string $name) use ($plugin) {
+    return $plugin->call($this, fn ($mgr) => [$mgr->startAgain($name), $this->info("$name installed again with empty tables")]);
+})->purpose('Developer mode: delete the data of a plugin and install it again (backup first)');

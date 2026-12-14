@@ -1,6 +1,6 @@
 # Decisions
 
-Last updated: 7 December 2026. Only the founder moves a line from "Proposed" or "Open" to "Decided".
+Last updated: 14 December 2026. Only the founder moves a line from "Proposed" or "Open" to "Decided".
 
 ## Decided by the founder
 
@@ -9,6 +9,10 @@ Last updated: 7 December 2026. Only the founder moves a line from "Proposed" or 
 | Design | The Vintidia Center design is the base for all next dashboard projects | 7 Dec 2026 |
 | Direction | One core for every industry, features as plugins that can be installed and uninstalled, customers kept separate | 7 Dec 2026 |
 | Self-service | Customers sign up, choose their industry, see compatible plugins; plugins are included in the membership or bought as paid add-ons | 7 Dec 2026 |
+| First industry | Shops in Egypt first (answers O12). The pilot and the requirements are in [shop/REQUIREMENTS.md](shop/REQUIREMENTS.md); its questions S1–S6 are still open | 14 Dec 2026 |
+| Connection SDK | Any plugin can connect to other systems through an API. Built in Core 1.1.0 ([SDK.md](SDK.md)) | 14 Dec 2026 |
+| Developer mode | Developers can test their plugins while writing them ([SDK.md §5](SDK.md)) | 14 Dec 2026 |
+| Several projects | One customer can have several projects on the SaaS, each with its own membership (answers O11; [SAAS.md §9](SAAS.md)) | 14 Dec 2026 |
 
 ## Proposed (needs approval)
 
@@ -37,5 +41,8 @@ Last updated: 7 December 2026. Only the founder moves a line from "Proposed" or 
 | O8 | Plan names, prices per currency (EGP, AED, USD), limits and trial length | Entered as configuration before launch |
 | O9 | Payment providers for Egypt first (and later UAE/USA) | Checkout and renewals; only providers with a contract |
 | O10 | Grace period after failed payment, and how long data is kept after cancellation | Billing life cycle (SAAS.md §6) |
-| O11 | Can one customer have several workspaces (for example two branches or two businesses)? | Portal account model |
-| O12 | Which industry launches first in the SaaS? | First edition and first business plugins |
+| O11 | ~~Can one customer have several workspaces?~~ Answered 14 Dec 2026: yes, each with its own membership | Portal account model |
+| O12 | ~~Which industry launches first in the SaaS?~~ Answered 14 Dec 2026: shops | First edition and first business plugins |
+| O13 | Free trial: one for each customer, or one for each project? | Recommendation: one for each customer, so a trial cannot be repeated with new projects |
+| O14 | Several projects of one customer: separate payments, or one monthly invoice? | Recommendation: separate payments first; one invoice later |
+| O15 | May outside developers receive the developer kit, which contains the Core code? | The kit is ready. Until this is decided, they can upload drafts on a test system run by Vintidia |

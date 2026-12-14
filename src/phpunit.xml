@@ -21,24 +21,46 @@
         </include>
     </source>
     <php>
-        <env name="APP_ENV" value="testing"/>
-        <env name="APP_KEY" value="base64:Tr/+r40F0WpEWRKTRCGO0m7KJRgp9RDWu3VShqq4NVQ="/>
-        <env name="APP_MAINTENANCE_DRIVER" value="file"/>
-        <env name="CORE_LANG_PATH" value="/tmp/vx-core-lang-tests"/>
-        <env name="CORE_PLUGINS_PATH" value="/tmp/vx-core-plugins-tests"/>
-        <env name="CORE_PLUGIN_UPLOADS_PATH" value="/tmp/vx-core-plugin-uploads-tests"/>
-        <env name="CLAMAV_HOST" value=""/>
-        <env name="BCRYPT_ROUNDS" value="4"/>
-        <env name="BROADCAST_CONNECTION" value="null"/>
-        <env name="CACHE_STORE" value="array"/>
-        <env name="DB_CONNECTION" value="sqlite"/>
-        <env name="DB_DATABASE" value=":memory:"/>
-        <env name="DB_URL" value=""/>
-        <env name="MAIL_MAILER" value="array"/>
-        <env name="QUEUE_CONNECTION" value="sync"/>
-        <env name="SESSION_DRIVER" value="array"/>
-        <env name="PULSE_ENABLED" value="false"/>
-        <env name="TELESCOPE_ENABLED" value="false"/>
-        <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <env name="APP_ENV" value="testing" force="true"/>
+        <env name="APP_KEY" value="base64:Tr/+r40F0WpEWRKTRCGO0m7KJRgp9RDWu3VShqq4NVQ=" force="true"/>
+        <env name="APP_MAINTENANCE_DRIVER" value="file" force="true"/>
+        <env name="CORE_LANG_PATH" value="/tmp/vx-core-lang-tests" force="true"/>
+        <env name="CORE_PLUGINS_PATH" value="/tmp/vx-core-plugins-tests" force="true"/>
+        <env name="CORE_PLUGIN_UPLOADS_PATH" value="/tmp/vx-core-plugin-uploads-tests" force="true"/>
+        <env name="CLAMAV_HOST" value="" force="true"/>
+        <env name="BCRYPT_ROUNDS" value="4" force="true"/>
+        <env name="BROADCAST_CONNECTION" value="null" force="true"/>
+        <env name="CACHE_STORE" value="array" force="true"/>
+        <env name="DB_CONNECTION" value="sqlite" force="true"/>
+        <env name="DB_DATABASE" value=":memory:" force="true"/>
+        <env name="DB_URL" value="" force="true"/>
+        <env name="MAIL_MAILER" value="array" force="true"/>
+        <env name="QUEUE_CONNECTION" value="sync" force="true"/>
+        <env name="SESSION_DRIVER" value="array" force="true"/>
+        <env name="PULSE_ENABLED" value="false" force="true"/>
+        <env name="TELESCOPE_ENABLED" value="false" force="true"/>
+        <env name="NIGHTWATCH_ENABLED" value="false" force="true"/>
+        <!-- the same again for $_SERVER, which Laravel reads first: in the developer kit the container has its own settings, and tests must never use its database -->
+        <server name="APP_ENV" value="testing"/>
+        <server name="APP_KEY" value="base64:Tr/+r40F0WpEWRKTRCGO0m7KJRgp9RDWu3VShqq4NVQ="/>
+        <server name="APP_MAINTENANCE_DRIVER" value="file"/>
+        <server name="CORE_LANG_PATH" value="/tmp/vx-core-lang-tests"/>
+        <server name="CORE_PLUGINS_PATH" value="/tmp/vx-core-plugins-tests"/>
+        <server name="CORE_PLUGIN_UPLOADS_PATH" value="/tmp/vx-core-plugin-uploads-tests"/>
+        <server name="CLAMAV_HOST" value=""/>
+        <server name="BCRYPT_ROUNDS" value="4"/>
+        <server name="BROADCAST_CONNECTION" value="null"/>
+        <server name="CACHE_STORE" value="array"/>
+        <server name="DB_CONNECTION" value="sqlite"/>
+        <server name="DB_DATABASE" value=":memory:"/>
+        <server name="DB_URL" value=""/>
+        <server name="MAIL_MAILER" value="array"/>
+        <server name="QUEUE_CONNECTION" value="sync"/>
+        <server name="SESSION_DRIVER" value="array"/>
+        <server name="PULSE_ENABLED" value="false"/>
+        <server name="TELESCOPE_ENABLED" value="false"/>
+        <server name="NIGHTWATCH_ENABLED" value="false"/>
+        <env name="SESSION_SECURE_COOKIE" value="false" force="true"/>
+        <server name="SESSION_SECURE_COOKIE" value="false"/>
     </php>
 </phpunit>

@@ -108,6 +108,7 @@ The working example is `src/modules/Projects/ProjectsServiceProvider.php`.
 | `search()` | A result group for the header search | Search page | ✅ |
 | Settings pages | A settings page for the plugin | Settings | ⬜ |
 | Notifications | Notification types (bell, e-mail) | Bell, e-mail | ⬜ |
+| `webhook()`, `api()`, `Connect::to()` | Work with other systems: events in, API addresses, calls out ([SDK.md](SDK.md)) | `/hooks`, `/api/v1`, Tools → Connections | ✅ |
 | Events | Listeners for core or other plugins' events (plain Laravel events for now) | Event bus | 🔶 |
 
 ## 5. How plugins talk to each other
@@ -176,11 +177,11 @@ The zip holds **one** plugin folder (e.g. `Notes/`) at the top, at most 8 MB. Ev
 | File format | `.zip` name and real zip content, size, archive opens |
 | Archive safety | ≤ 1000 files, ≤ 50 MB unpacked, no zip bomb, no passwords, safe names, no links |
 | Files | one PascalCase folder; `module.json` complete (name = folder in lower case, provider `Modules\<Folder>\…ServiceProvider` exists, icon exists); routes.php, lang/ar.json, lang/it.json, CHANGELOG.md, tests/*Test.php present; ar and it have the same keys; every text the plugin shows (title, description, menu links, search, card titles, `__()` in code and pages) has a non-empty Arabic and Italian translation in the plugin or the core; only php json md txt svg png jpg jpeg gif webp css js csv; content matches the extension; no file over 2 MB; no scripts in SVGs |
-| Code safety | PHP and Blade parse; classes in `Modules\<Folder>`; no system commands, eval, file access, raw request/server variables, outside includes, hidden or obfuscated code, outside network calls, raw SQL; tables only `<name>` or `<name>_…` |
+| Code safety | PHP and Blade parse; classes in `Modules\<Folder>`; no system commands, eval, file access, raw request/server variables, outside includes, hidden or obfuscated code, outside network calls other than through the [SDK](SDK.md), raw SQL; tables only `<name>` or `<name>_…` |
 | Viruses and malware | ClamAV (container `clamav`, `CLAMAV_HOST`/`CLAMAV_PORT`); if the scanner cannot be reached the check fails |
 | Compatibility | not a bundled plugin; folder free; core version; required plugins present; no conflicts; an update must have a higher version |
 
-**Any failed check blocks the install and deletes the upload.** There are no warnings. When everything passes, the plugin waits (1 hour at most) for **Install** or **Update**; Cancel deletes it.
+**Any failed check blocks the install and deletes the upload.** There are no warnings. (Developer mode accepts unfinished drafts: [SDK.md §5](SDK.md).) When everything passes, the plugin waits (1 hour at most) for **Install** or **Update**; Cancel deletes it.
 
 Uploaded plugins live in `config('core.plugins_path')` (default `storage/app/plugins`, persistent). A bundled plugin in `src/modules` always wins over an upload with the same name. An uploaded plugin that is not installed can have its files deleted from the list. On update the old files are kept until the new version is installed, and come back if it fails.
 

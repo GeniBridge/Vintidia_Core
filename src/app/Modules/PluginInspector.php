@@ -35,17 +35,23 @@ class PluginInspector
 
     private const IGNORED = ['__MACOSX/', '.DS_Store', 'Thumbs.db'];
 
+    /** In Developer mode a draft may still miss these; they are listed as "before publishing". Safety, code and virus checks always count. */
+    private const DRAFT_MAY = ['No required file is missing', 'Translations are complete (Arabic and Italian)', 'Every text the plugin shows has Arabic and Italian', 'Newer than the installed version'];
+
     private array $checks = [];
+    private bool $strict = true;
+    private bool $inPlace = false;
 
     public function __construct(private Modules $modules, private VirusScanner $scanner) {}
 
     public static function stagingDir(): string { return rtrim((string) config('core.plugin_uploads_path'), '/'); }
 
     /**
-     * @return array{ok: bool, checks: array<int, array{group: string, label: string, ok: bool|null, detail: string}>, manifest: ?array, folder: ?string, action: ?string, token: ?string}
+     * @return array{ok: bool, checks: array<int, array{group: string, label: string, ok: bool|string|null, detail: string}>, manifest: ?array, folder: ?string, action: ?string, token: ?string}
      */
     public function inspect(string $zip, string $originalName): array
     {
+        $this->strict = $this->inPlace || ! config('core.dev');
         $this->checks = [];
         $this->cleanOld();
         $token = Str::random(40);
@@ -114,26 +120,45 @@ class PluginInspector
 
             // 4. Code safety
             $this->checkCode($dir, $folder, $manifest['name']);
+            $this->checkConnections($dir, $manifest);
 
             // 5. Viruses and malware
             try {
                 $found = $this->scanner->scan($zip);
                 $this->add('Virus', 'No virus or malware found (ClamAV)', $found === null, $found ? __('Found: :name', ['name' => $found]) : '');
             } catch (\Throwable $e) {
-                $this->add('Virus', 'No virus or malware found (ClamAV)', false, __('The virus scan could not be done: :error', ['error' => $e->getMessage()]));
+                if ($this->inPlace) $this->checks[] = ['group' => 'Virus', 'label' => 'No virus or malware found (ClamAV)', 'ok' => null, 'detail' => __('There is no virus scanner here; the plugin is scanned when it is uploaded.')];
+                else $this->add('Virus', 'No virus or malware found (ClamAV)', false, __('The virus scan could not be done: :error', ['error' => $e->getMessage()]));
             }
 
             // 6. Compatibility with this system
             $action = $this->checkCompatibility($manifest, $folder);
 
             if (! $this->passed()) return $this->result(false);
-            file_put_contents("$stage/report.json", json_encode(['folder' => $folder, 'name' => $manifest['name'], 'version' => $manifest['version'], 'action' => $action, 'at' => time()]));
+            file_put_contents("$stage/report.json", json_encode(['folder' => $folder, 'name' => $manifest['name'], 'version' => $manifest['version'], 'action' => $action, 'draft' => $this->draft(), 'at' => time()]));
             return $this->result(true, $manifest, $folder, $action, $token);
         } finally {
             if (! empty($zOpen)) $z->close();
             if (! $this->passed()) File::deleteDirectory($stage); // any issue: nothing is kept
         }
     }
+
+    /** Every check a published plugin must pass, for a plugin folder that is being written. Nothing is installed. */
+    public function inspectFolder(string $dir): array
+    {
+        $zip = tempnam(sys_get_temp_dir(), 'vxp');
+        $z = new \ZipArchive; $z->open($zip, \ZipArchive::OVERWRITE);
+        foreach (File::allFiles($dir, true) as $f) $z->addFile($f->getPathname(), basename($dir).'/'.$f->getRelativePathname());
+        $z->close();
+        $this->inPlace = true;
+        try {
+            $report = $this->inspect($zip, basename($dir).'.zip');
+            if ($report['token']) File::deleteDirectory(self::stagingDir()."/{$report['token']}");
+            return ['token' => null] + $report;
+        } finally { $this->inPlace = false; @unlink($zip); }
+    }
+
+    private function draft(): bool { return in_array('later', array_column($this->checks, 'ok'), true); }
 
     /* ---------- checks ---------- */
 
@@ -150,6 +175,7 @@ class PluginInspector
         if (isset($j['requires']) && (! is_array($j['requires']) || array_is_list($j['requires']) && $j['requires'] !== [])) $problems[] = __('"requires" must be an object: {"plugin": ">=1.0"}');
         if (isset($j['conflicts']) && (! is_array($j['conflicts']) || ! array_is_list($j['conflicts']))) $problems[] = __('"conflicts" must be a list');
         if (isset($j['menu']['place']) && ! in_array($j['menu']['place'], ['top', 'users', 'tools', 'settings'], true)) $problems[] = __('"menu.place" must be top, users, tools or settings');
+        if (isset($j['connections'])) foreach (\App\Sdk\Spec::problems($j['connections']) as $x) $problems[] = str_starts_with($x, '"') ? $x : __('":field" is missing or wrong (docs/SDK.md)', ['field' => $x]);
         if (is_string($j['icon'] ?? null) && ! is_file(resource_path('svg/'.basename($j['icon']).'.svg'))) $problems[] = __('icon ":icon" does not exist in the core', ['icon' => $j['icon']]);
         if (is_string($j['provider'] ?? null) && ! preg_match('/^Modules\\\\'.$folder.'\\\\([A-Z][A-Za-z0-9]*ServiceProvider)$/', $j['provider'], $pm)) $problems[] = __('"provider" must be Modules\\:folder\\…ServiceProvider', ['folder' => $folder]);
         elseif (isset($pm[1]) && ! is_file("$dir/{$pm[1]}.php")) $problems[] = __('the provider file :file is missing', ['file' => "{$pm[1]}.php"]);
@@ -162,6 +188,7 @@ class PluginInspector
         $missing = [];
         foreach (['routes.php', 'lang/ar.json', 'lang/it.json', 'CHANGELOG.md'] as $f) if (! is_file("$dir/$f")) $missing[] = $f;
         if (! glob("$dir/tests/*Test.php")) $missing[] = 'tests/…Test.php';
+        $this->add('Files', 'routes.php is present', ! in_array('routes.php', $missing, true));
         $this->add('Files', 'No required file is missing', ! $missing, $missing ? __('Missing: :list', ['list' => implode(', ', $missing)]) : 'routes.php, lang/ar.json, lang/it.json, CHANGELOG.md, tests/');
 
         $ar = is_file("$dir/lang/ar.json") ? json_decode((string) file_get_contents("$dir/lang/ar.json"), true) : null;
@@ -261,7 +288,7 @@ class PluginInspector
 
             foreach (explode("\n", $code) as $n => $line) if (strlen($line) > 2000) { $hidden[] = "$rel:".($n + 1); break; }
             if (preg_match('/(\\\\x[0-9a-f]{2}){8,}|(\\\\[0-7]{3}){8,}/i', $code)) $hidden[] = $rel;
-            if (preg_match('/\bHttp::|GuzzleHttp|Illuminate\\\\Http\\\\Client|Symfony\\\\Component\\\\HttpClient/', $code)) $net[] = $rel;
+            if (preg_match('/\bHttp::|Facades\\\\Http\b|GuzzleHttp|Illuminate\\\\Http\\\\Client|Symfony\\\\Component\\\\HttpClient/', $code)) $net[] = $rel;
             if (preg_match('/<script[^>]+src\s*=\s*["\']?\s*(https?:)?\/\//i', $code) || preg_match('/(import|fetch|XMLHttpRequest)\s*\(?\s*["\']https?:/i', $code)) $external[] = $rel;
             if (preg_match('/\bDB::(unprepared|statement)\s*\(/', $code)) $calls[] = "$rel: DB::unprepared/statement";
             if (preg_match_all('/Schema::(?:create|table|drop|dropIfExists|rename)\(\s*[\'"]([^\'"]+)[\'"]/', $code, $sm)) {
@@ -309,18 +336,34 @@ class PluginInspector
         $this->add('Code', 'No direct use of request data or server variables', ! $globals, $globals ? $this->list($globals) : '');
         $this->add('Code', 'Only its own files are included', ! $includes, $includes ? $this->list($includes) : '');
         $this->add('Code', 'No hidden or scrambled code', ! $hidden, $hidden ? $this->list($hidden) : '');
-        $this->add('Code', 'Does not contact other servers', ! $net && ! $external, ($net || $external) ? $this->list([...$net, ...$external]) : '');
+        $this->add('Code', 'Contacts other servers only through the connection SDK', ! $net && ! $external, ($net || $external) ? $this->list([...$net, ...$external]) : '');
         $this->add('Code', 'Touches only its own tables', ! $tables, $tables ? __('Tables must be named :name or :name_…: :list', ['name' => $name, 'list' => $this->list($tables)]) : '');
+    }
+
+    /** A plugin uses only the connections in its own module.json, and never reads the stored secrets or keys. */
+    private function checkConnections(string $dir, array $m): void
+    {
+        $bad = [];
+        foreach (File::allFiles($dir) as $f) {
+            if (strtolower($f->getExtension()) !== 'php') continue;
+            $rel = $f->getRelativePathname();
+            $code = preg_replace('#/\*.*?\*/#s', '', (string) file_get_contents($f->getPathname()));
+            if (! str_starts_with($rel, 'tests/') && preg_match('/App\\\\+Sdk\\\\+(?:\{|Connection\b|ApiKey\b|Client\b|Guard\b|Spec\b|Call\b)|[\'"](?:connections|connection_calls|connection_events|api_keys)[\'"]|\bCrypt::|Facades\\\\+Crypt\b|\bdecrypt(?:String)?\s*\(/', $code, $x)) $bad[] = "$rel: {$x[0]}";
+            if (preg_match('/Sdk\\\\+Connect\s+as\b/', $code)) $bad[] = "$rel: Connect as …";
+            preg_match_all('/\bConnect::(?:to|ready)\s*\(\s*([^\s,)]*)/', $code, $all);
+            foreach ($all[1] as $arg) if (! preg_match('/^([\'"])'.preg_quote($m['name'], '/').'\.([a-z0-9_]+)\1$/', $arg, $a) || ! isset($m['connections'][$a[2]])) $bad[] = "$rel: Connect::to($arg)";
+        }
+        $this->add('Code', 'Uses only its own connections', ! $bad, $bad ? $this->list($bad) : implode(', ', array_keys($m['connections'] ?? [])));
     }
 
     /** @return string install | update */
     private function checkCompatibility(array $m, string $folder): string
     {
-        $existing = $this->modules->get($m['name']);
+        $existing = $this->inPlace ? null : $this->modules->get($m['name']);
         $bundled = $existing && ! $this->modules->uploaded($m['name']);
         $this->add('Compatibility', 'Does not replace a plugin that comes with the system', ! $bundled, $bundled ? __(':name comes with the system and cannot be replaced by an upload.', ['name' => $existing->title]) : '');
         $folderTaken = ! $existing && is_dir(Modules::uploadsDir()."/$folder") || is_dir(base_path("modules/$folder"));
-        if (! $bundled) $this->add('Compatibility', 'The folder name is free', ! $folderTaken, $folderTaken ? __('A plugin folder named :folder already exists.', ['folder' => $folder]) : '');
+        if (! $bundled && ! $this->inPlace) $this->add('Compatibility', 'The folder name is free', ! $folderTaken, $folderTaken ? __('A plugin folder named :folder already exists.', ['folder' => $folder]) : '');
 
         $core = config('core.version');
         $fits = Manifest::satisfies($core, (string) $m['core']);
@@ -340,7 +383,7 @@ class PluginInspector
         $this->add('Compatibility', 'No conflict with installed plugins', ! $clash && ! $against, ($clash || $against) ? __('Cannot be installed together with: :list', ['list' => implode(', ', [...$clash, ...$against])]) : '');
 
         $have = $this->modules->installedVersion($m['name']);
-        if ($have !== null && ! $bundled) {
+        if ($have !== null && ! $bundled && ! $this->inPlace) {
             $newer = version_compare($m['version'], $have, '>');
             $this->add('Compatibility', 'Newer than the installed version', $newer, __('Installed: :have; uploaded: :new.', ['have' => $have, 'new' => $m['version']]));
             return 'update';
@@ -352,7 +395,8 @@ class PluginInspector
 
     private function add(string $group, string $label, bool $ok, string $detail = ''): void
     {
-        $this->checks[] = ['group' => $group, 'label' => $label, 'ok' => $ok, 'detail' => $detail];
+        $later = ! $ok && ! $this->strict && in_array($label, self::DRAFT_MAY, true);
+        $this->checks[] = ['group' => $group, 'label' => $label, 'ok' => $later ? 'later' : $ok, 'detail' => $detail];
     }
 
     private function passed(): bool { return ! in_array(false, array_column($this->checks, 'ok'), true); }

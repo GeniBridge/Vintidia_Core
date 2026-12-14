@@ -24,7 +24,7 @@ class ModuleController extends Controller
             return ['m' => $m, 'have' => $have, 'on' => $this->modules->enabled($m->name),
                 'update' => $have !== null && version_compare($m->version, $have, '>'),
                 'requires' => collect($m->requires)->keys()->map(fn ($n) => $this->modules->get($n)?->title ?? $n)->all(),
-                'neededBy' => $this->manager->neededBy($m->name), 'uploaded' => $this->modules->uploaded($m->name)];
+                'neededBy' => $this->manager->neededBy($m->name), 'uploaded' => $this->modules->uploaded($m->name), 'draft' => ! empty(setting('drafts', [])[$m->name]), 'dev' => Modules::devDir() && str_starts_with($m->path.'/', Modules::devDir().'/')];
         });
         return view('admin.modules', ['rows' => $rows, 'core' => config('core.version'), 'scanner' => app(VirusScanner::class)->available(), 'maxMb' => config('core.plugin_max_mb')]);
     }

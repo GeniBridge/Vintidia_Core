@@ -65,12 +65,12 @@ class Manager
         AdminLog::add('Switched off plugin', $m->title);
     }
 
-    /** Run the new migrations of a plugin whose files are newer than the installed version (backup first). False when already up to date. */
-    public function update(string $name): bool
+    /** Run the new migrations of a plugin whose files are newer than the installed version (backup first). False when already up to date. $same: also when the version is the same (Developer mode). */
+    public function update(string $name, bool $same = false): bool
     {
         $m = $this->manifest($name);
         $have = $this->modules->installedVersion($name) ?? throw new ModuleException(__(':name is not installed.', ['name' => $m->title]));
-        if (! version_compare($m->version, $have, '>')) return false;
+        if (! version_compare($m->version, $have, '>') && ! ($same && config('core.dev'))) return false;
         if (! Manifest::satisfies(config('core.version'), $m->core)) throw new ModuleException(__(':name needs core :need; this is core :have.', ['name' => $m->title, 'need' => $m->core, 'have' => config('core.version')]));
         $this->backup("update-$name");
         $this->migrate($m);
@@ -93,9 +93,20 @@ class Manager
         $perms = $this->modules->permissionsOf($name);
         foreach (Role::all() as $r) if (array_intersect($r->permissions ?? [], $perms)) $r->forceFill(['permissions' => array_values(array_diff($r->permissions, $perms))])->save();
         DB::table('modules')->where('name', $name)->delete();
+        foreach (['connections', 'connection_calls', 'connection_events'] as $t) DB::table($t)->where('plugin', $name)->delete();
         $this->modules->forget();
         AdminLog::add('Uninstalled plugin', $m->title, $backup ? 'backup '.basename($backup) : '');
         return $backup;
+    }
+
+    /** Developer mode: deletes the plugin's data and installs it again; its connection settings are kept. */
+    public function startAgain(string $name): void
+    {
+        if (! config('core.dev')) throw new ModuleException(__('Only in Developer mode.'));
+        $keep = DB::table('connections')->where('plugin', $name)->get();
+        $this->uninstall($name, $name);
+        $this->install($name);
+        foreach ($keep as $c) DB::table('connections')->insert((array) $c);
     }
 
     /** Titles of installed plugins that require this one. @return string[] */

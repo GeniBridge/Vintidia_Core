@@ -18,7 +18,7 @@ class Modules
     private ?array $state = null;
 
     /** Connection points, each entry tagged with its plugin. */
-    private array $points = ['permissions' => [], 'menu' => [], 'groups' => [], 'kpis' => [], 'cards' => [], 'steps' => [], 'search' => [], 'actions' => [], 'roles' => []];
+    private array $points = ['permissions' => [], 'menu' => [], 'groups' => [], 'kpis' => [], 'cards' => [], 'steps' => [], 'search' => [], 'actions' => [], 'roles' => [], 'webhooks' => []];
 
     /**
      * Plugins found: those that come with the code (modules/) and those uploaded as .zip (config core.plugins_path).
@@ -29,10 +29,10 @@ class Modules
     {
         if ($this->found === null) {
             $this->found = [];
-            foreach ([base_path('modules'), self::uploadsDir()] as $i => $dir) {
+            foreach (array_filter([base_path('modules'), self::devDir(), self::uploadsDir()]) as $i => $dir) {
                 foreach (glob($dir.'/*/module.json') ?: [] as $f) {
                     if (($m = Manifest::read(dirname($f))) && ! isset($this->found[$m->name])) {
-                        if ($i === 1) self::autoload(basename(dirname($f)), dirname($f));
+                        if ($i > 0) self::autoload(basename(dirname($f)), dirname($f));
                         $this->found[$m->name] = $m;
                     }
                 }
@@ -41,6 +41,9 @@ class Modules
         }
         return $this->found;
     }
+
+    /** Folder of plugins being written (Developer mode only). */
+    public static function devDir(): ?string { return config('core.dev') && config('core.dev_plugins_path') ? rtrim((string) config('core.dev_plugins_path'), '/') : null; }
 
     /** Folder of the plugins uploaded as .zip. */
     public static function uploadsDir(): string { return rtrim((string) config('core.plugins_path'), '/'); }
@@ -110,7 +113,7 @@ class Modules
     /** The core's own sidebar groups and links: group => [label, order, links [label, url, icon, permission, order], icon]. */
     public const CORE_MENU = [
         'users' => ['Users', 900, [['Users', '/users', 'users', 'users.view', 10], ['Roles & permissions', '/roles', 'shield-lock', 'roles.manage', 20]], 'users'],
-        'tools' => ['Tools', 910, [['Activity log', '/activity', 'history', 'activity.view', 10], ['Plugins', '/modules', 'puzzle', 'modules.manage', 20]], 'tool'],
+        'tools' => ['Tools', 910, [['Activity log', '/activity', 'history', 'activity.view', 10], ['Plugins', '/modules', 'puzzle', 'modules.manage', 20], ['Connections', '/connections', 'plug-connected', 'connections.manage', 30], ['Developer', '/developer', 'code', 'modules.manage', 40]], 'tool'],
         'settings' => ['Settings', 920, [['General', '/settings', 'settings', 'settings.edit', 10], ['Languages', '/languages', 'language', 'languages.manage', 20]], 'settings'],
     ];
 
@@ -125,7 +128,7 @@ class Modules
         $groups = [];
         foreach (self::CORE_MENU as $key => [$label, $order, $links, $icon]) {
             $groups[$key] = ['key' => $key, 'label' => $label, 'icon' => $icon, 'order' => $order, 'items' => []];
-            foreach ($links as [$l, $u, $i, $can, $o]) if ($user->can($can)) $groups[$key]['items'][] = $link(['label' => $l, 'url' => $u, 'icon' => $i, 'order' => $o]);
+            foreach ($links as [$l, $u, $i, $can, $o]) if ($user->can($can) && ($u !== '/developer' || config('core.dev'))) $groups[$key]['items'][] = $link(['label' => $l, 'url' => $u, 'icon' => $i, 'order' => $o]);
         }
         foreach ($this->points['groups'] as $e) if ($this->enabled($e['module'])) $groups[$e['item']['key']] ??= ['key' => $e['item']['key'], 'label' => $e['item']['label'], 'icon' => $e['item']['icon'], 'order' => $e['item']['order'], 'items' => []];
 

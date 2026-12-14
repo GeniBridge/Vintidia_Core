@@ -10,16 +10,20 @@ use Illuminate\Support\Facades\Route;
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(commands: __DIR__.'/../routes/console.php', health: '/up', then: function () {
         Route::middleware('web')->group(base_path('routes/admin.php'));
+        // messages from other systems (docs/SDK.md): no session, the signature is checked in the controller
+        Route::post('hooks/{plugin}/{key}', \App\Http\Controllers\HookController::class)->where(['plugin' => '[a-z][a-z0-9_]{1,39}', 'key' => '[a-z][a-z0-9_]{1,39}'])->middleware('throttle:300,1');
     })
     ->withMiddleware(function (Middleware $middleware): void {
         // Only the scheme is taken from the proxy header; the visitor IP comes from nginx (X-Real-IP), never from X-Forwarded-For.
         $middleware->redirectGuestsTo('/login');
-        $middleware->alias(['module' => \App\Http\Middleware\EnsureModuleOn::class]);
+        $middleware->alias(['module' => \App\Http\Middleware\EnsureModuleOn::class, 'scope' => \App\Http\Middleware\ApiScope::class, 'dev' => \App\Http\Middleware\DevMode::class]);
         $middleware->redirectUsersTo('/');
         $middleware->trustProxies(at: '*', headers: Request::HEADER_X_FORWARDED_PROTO);
         $middleware->appendToGroup('web', \App\Http\Middleware\SetLocale::class);
         $middleware->encryptCookies(except: ['vx_lang', 'vx_nav']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        $exceptions->shouldRenderJsonWhen(fn (Request $request) => $request->expectsJson());
+        $exceptions->dontFlash(['v', 'own']); // sign-in details of connections
+        $exceptions->report(fn (\Throwable $e) => \App\Support\DevErrors::add($e));
+        $exceptions->shouldRenderJsonWhen(fn (Request $request) => $request->expectsJson() || $request->is('api/*', 'hooks/*'));
     })->create();

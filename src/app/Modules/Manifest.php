@@ -22,6 +22,8 @@ final class Manifest
         public readonly string $path,
         /** Where the plugin's own menu goes: {"place": "top" | "users" | "tools" | "settings", "order": 50} */
         public readonly array $menu = [],
+        /** Other systems this plugin talks to (docs/SDK.md) */
+        public readonly array $connections = [],
     ) {}
 
     public static function read(string $dir): ?self
@@ -29,7 +31,7 @@ final class Manifest
         $j = json_decode((string) @file_get_contents("$dir/module.json"), true);
         if (! is_array($j) || ! preg_match('/^[a-z][a-z0-9_]{1,39}$/', $j['name'] ?? '') || empty($j['provider']) || empty($j['version'])) return null;
         return new self($j['name'], $j['title'] ?? $j['name'], $j['description'] ?? '', $j['version'], $j['core'] ?? '*',
-            (array) ($j['requires'] ?? []), (array) ($j['conflicts'] ?? []), (array) ($j['industries'] ?? ['all']), $j['provider'], $j['icon'] ?? 'puzzle', $dir, (array) ($j['menu'] ?? []));
+            (array) ($j['requires'] ?? []), (array) ($j['conflicts'] ?? []), (array) ($j['industries'] ?? ['all']), $j['provider'], $j['icon'] ?? 'puzzle', $dir, (array) ($j['menu'] ?? []), is_array($j['connections'] ?? null) ? $j['connections'] : []);
     }
 
     public function migrations(): string { return $this->path.'/database/migrations'; }
