@@ -1,14 +1,12 @@
 title: [[Vintidia Academy: learn the system you work with||أكاديمية فينتيديا: تعلّم النظام الذي تعمل به]]
 desc: [[Lessons: how to use Vintidia at work, and how to build a plugin for it.||دروس: كيف تستخدم فينتيديا في عملك، وكيف تبني إضافة لها.]]
 ---
-<section class="ac hub"><div class="h-bg" aria-hidden="true"></div><div class="wrap ac-in"><div><h1>[[Learn Vintidia. <span>Or build on it.</span>||تعلّم فينتيديا. <span>أو ابنِ عليها.</span>]]</h1><p>[[Short lessons. Your team learns to work in Vintidia. Developers learn to build a plugin and connect it to other systems.||دروس قصيرة. يتعلم فريقك العمل على فينتيديا، ويتعلم المطورون بناء إضافة وربطها بأنظمة أخرى.]]</p></div>
+<section class="ac hub"><div class="h-bg" aria-hidden="true"></div><div class="wrap ac-in"><div><h1>[[Learn Vintidia. <span>Or build on it.</span>||تعلّم فينتيديا. <span>أو ابنِ عليها.</span>]]</h1><p>[[Short lessons. Your team learns to work in Vintidia. Developers learn to build a plugin with our SDK.||دروس قصيرة. يتعلم فريقك العمل على فينتيديا، ويتعلم المطورون بناء إضافة بالـ SDK الخاص بنا.]]</p></div>
 <figure>{{photo:team|[[A man and a woman in white Vintidia T-shirts, smiling behind a desk with a laptop||رجل وامرأة بقميصين أبيضين عليهما شعار فينتيديا، يبتسمان خلف مكتب عليه حاسوب]]}}</figure></div></section>
-<section class="wrap ccs"><article class="cc dk" data-card="build"><div class="cc-t"><h2>[[Academy <span>for Developers</span>||أكاديمية <span>المطورين</span>]]</h2><p>[[Build your own plugin, then connect it to other systems. 19 lessons.||ابنِ إضافتك الخاصة، ثم اربطها بأنظمة أخرى. 19 درسًا.]]</p><p class="wh">[[Opens with a developer account.||تُفتح بحساب مطوّر.]]</p><div class="acts" data-out><a class="btn" href="{{home}}academy/register/">[[Register||سجّل الآن]]</a><a class="btn ghost" href="{{home}}academy/login/?for=build">[[Log in||دخول]]</a></div><div class="acts" data-in hidden><a class="btn" href="{{home}}academy/build/">[[Open the lessons||افتح الدروس]]</a></div></div><figure class="cc-v cw" dir="ltr" aria-hidden="true"><figcaption><i></i><i></i><i></i><span>module.json</span></figcaption><pre>&#123;
-  <b>"name"</b>: "bookings",
-  <b>"title"</b>: "Bookings",
-  <b>"version"</b>: "0.1.0",
-  <b>"core"</b>: ">=1.0 &lt;2.0",
-  <b>"icon"</b>: "calendar",
-  <b>"menu"</b>: &#123; <b>"place"</b>: "top" &#125;
-&#125;</pre></figure></article>
+<section class="wrap ccs"><article class="cc dk" data-card="build"><div class="cc-t"><h2>[[Academy <span>for Developers</span>||أكاديمية <span>المطورين</span>]]</h2><p>[[Build your own plugin with our SDK, on your own computer. 12 lessons.||ابنِ إضافتك بالـ SDK الخاص بنا وعلى جهازك. 12 درسًا.]]</p><p class="wh">[[Opens with a developer account.||تُفتح بحساب مطوّر.]]</p><div class="acts" data-out><a class="btn" href="{{home}}academy/register/">[[Register||سجّل الآن]]</a><a class="btn ghost" href="{{home}}academy/login/?for=build">[[Log in||دخول]]</a></div><div class="acts" data-in hidden><a class="btn" href="{{home}}academy/build/">[[Open the lessons||افتح الدروس]]</a></div></div><figure class="cc-v cw" dir="ltr" aria-hidden="true"><figcaption><i></i><i></i><i></i><span>app.php</span></figcaption><pre>$app-&gt;<b>page</b>('home',
+  fn ($r) =&gt; Page::<b>make</b>('Bookings')
+    -&gt;<b>button</b>('New', to: 'edit')
+    -&gt;<b>table</b>($columns,
+        $r-&gt;records('bookings')
+          -&gt;all()));</pre></figure></article>
 <article class="cc" data-card="use"><div class="cc-t"><h2>[[Academy <span>for Customers</span>||أكاديمية <span>العملاء</span>]]</h2><p>[[Learn to use Vintidia in your daily work, screen by screen.||تعلّم استخدام فينتيديا في عملك اليومي، شاشة بعد شاشة.]]</p><p class="wh">[[Opens with your Vintidia account and an active project.||تُفتح بحسابك في فينتيديا ومشروع نشط.]]</p><div class="acts" data-out><a class="btn" href="{{home}}academy/login/?for=use">[[Log in||دخول]]</a><a class="btn ghost" href="{{home}}signup/">[[Create a project||أنشئ مشروعًا]]</a></div><div class="acts" data-in hidden><a class="btn" href="{{home}}academy/use/">[[Open the lessons||افتح الدروس]]</a></div></div><figure class="cc-v sv" aria-hidden="true"><img src="{{base}}assets/academy/dashboard-{{lang}}.webp" width="1400" height="800" alt=""></figure></article></section>

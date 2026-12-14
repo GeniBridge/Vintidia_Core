@@ -1,14 +1,14 @@
 title: [[Register | Vintidia Developers||التسجيل | مطورو فينتيديا]]
 desc: [[Create a developer account to open the Vintidia Developers area.||أنشئ حساب مطوّر لفتح منطقة مطوري فينتيديا.]]
 ---
-<section class="lx"><div class="lx-c rg"><div class="lx-p"><img class="lx-l" src="{{base}}assets/{{logo}}-white.svg" alt="[[Vintidia||فينتيديا]]"><h1>[[Developers <span>area</span>||منطقة <span>المطورين</span>]]</h1><p>[[The guide for building on Vintidia.||دليل البناء على فينتيديا.]]</p><figure class="lx-v cw" dir="ltr" aria-hidden="true"><figcaption><i></i><i></i><i></i><span>Terminal</span></figcaption><pre><b>$</b> php artisan module:make Bookings
-Created modules/Bookings.
+<section class="lx"><div class="lx-c rg"><div class="lx-p"><img class="lx-l" src="{{base}}assets/{{logo}}-white.svg" alt="[[Vintidia||فينتيديا]]"><h1>[[Developers <span>area</span>||منطقة <span>المطورين</span>]]</h1><p>[[The guide for building on Vintidia.||دليل البناء على فينتيديا.]]</p><figure class="lx-v cw" dir="ltr" aria-hidden="true"><figcaption><i></i><i></i><i></i><span>Terminal</span></figcaption><pre><b>$</b> php vintidia dev
+Connected.
 
-<b>$</b> php artisan module:install bookings
-Installed: bookings
+09:30:12  home         96 ms
+09:30:20  edit → save  82 ms
 
-<b>$</b> vendor/bin/phpunit
-OK (2 tests, 11 assertions)</pre></figure></div><form class="af" data-acc="register" data-to="developers/" data-home="{{home}}" novalidate data-req="[[Required||مطلوب]]" data-email="[[Not a valid email||بريد غير صحيح]]" data-pass="[[Too weak||ضعيفة]]" data-wrong="[[The email or password is not right.||البريد أو كلمة المرور غير صحيحة.]]" data-limit="[[Too many tries. Wait a few minutes and try again.||محاولات كثيرة. انتظر بضع دقائق ثم حاول مجددًا.]]" data-exists="[[This email already has an account. Log in, or use its password here to add developer access.||لهذا البريد حساب بالفعل. سجّل الدخول، أو اكتب كلمة مروره هنا لإضافة حساب المطوّر.]]" data-down="[[We cannot reach the server. Try again.||تعذّر الاتصال بالخادم. حاول مجددًا.]]">
+<b>$</b> php vintidia test
+OK: 6 tests, 9 checks.</pre></figure></div><form class="af" data-acc="register" data-to="developers/" data-home="{{home}}" novalidate data-req="[[Required||مطلوب]]" data-email="[[Not a valid email||بريد غير صحيح]]" data-pass="[[Too weak||ضعيفة]]" data-wrong="[[The email or password is not right.||البريد أو كلمة المرور غير صحيحة.]]" data-limit="[[Too many tries. Wait a few minutes and try again.||محاولات كثيرة. انتظر بضع دقائق ثم حاول مجددًا.]]" data-exists="[[This email already has an account. Log in, or use its password here to add developer access.||لهذا البريد حساب بالفعل. سجّل الدخول، أو اكتب كلمة مروره هنا لإضافة حساب المطوّر.]]" data-down="[[We cannot reach the server. Try again.||تعذّر الاتصال بالخادم. حاول مجددًا.]]">
 <h2>[[Create your account||أنشئ حسابك]]</h2><p class="sb">[[Create your developer account.||أنشئ حساب المطوّر الخاص بك.]]</p><div class="g2">
 <div class="f "><label for="f-first">[[Name||الاسم]]</label><p class="er" id="e-first" hidden></p><input id="f-first" name="first" autocomplete="given-name" maxlength="80" required></div><div class="f "><label for="f-last">[[Last name||اسم العائلة]]</label><p class="er" id="e-last" hidden></p><input id="f-last" name="last" autocomplete="family-name" maxlength="80" required></div>
 <div class="f"><label for="f-country">[[Country||البلد]]</label><p class="er" id="e-country" hidden></p><div class="sl"><select id="f-country" name="country" autocomplete="country" required><option value="">[[Choose||اختر]]</option>{{>country-options}}</select>{{i:chevron-down}}</div></div>

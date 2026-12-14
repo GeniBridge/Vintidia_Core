@@ -1,15 +1,12 @@
 <div class="dev-b">
-    <div class="ide" dir="ltr"><div class="ide-h">BookingsServiceProvider.php</div><div class="code"><code class="dim">public function boot(): void
-{</code><button type="button" data-x="menu" aria-pressed="true"><code>$this-&gt;<b>menu</b>(<q>'own'</q>, <q>'All bookings'</q>,
-  <q>'/bookings'</q>, <q>'calendar'</q>, <q>'bookings.view'</q>);</code></button><button type="button" data-x="action" aria-pressed="false"><code>$this-&gt;<b>action</b>(<q>'New booking'</q>,
-  <q>'/bookings/new'</q>, <q>'plus'</q>, <q>'bookings.create'</q>);</code></button><button type="button" data-x="kpi" aria-pressed="false"><code>$this-&gt;<b>kpi</b>(<q>'Bookings'</q>, <q>'calendar'</q>, <q>'/bookings'</q>,
-  <q>'bookings.view'</q>, fn () =&gt; [Booking::count(), null, <q>''</q>]);</code></button><button type="button" data-x="card" aria-pressed="false"><code>$this-&gt;<b>card</b>(<q>'bookings::today'</q>, <q>'bookings.view'</q>,
-  fn () =&gt; [<q>'rows'</q> =&gt; Booking::today()-&gt;get()]);</code></button><button type="button" data-x="search" aria-pressed="false"><code>$this-&gt;<b>search</b>(<q>'Bookings'</q>, <q>'calendar'</q>,
-  <q>'bookings.view'</q>, fn ($like) =&gt; Booking::matching($like));</code></button><code class="dim">}</code></div></div>
-    <div class="see" data-x="menu" aria-hidden="true">
+    <div class="ide" dir="ltr"><div class="ide-h">app.php</div><div class="code"><code class="dim">$app-&gt;page(<q>'home'</q>, function (Request $r) {
+  return Page::make(<q>'Bookings'</q>)</code><button type="button" data-x="action" aria-pressed="true"><code>    -&gt;<b>button</b>(<q>'New booking'</q>, to: <q>'edit'</q>)</code></button><button type="button" data-x="kpi" aria-pressed="false"><code>    -&gt;<b>stats</b>([<q>'All bookings'</q> =&gt;
+        $r-&gt;records(<q>'bookings'</q>)-&gt;count()])</code></button><button type="button" data-x="card" aria-pressed="false"><code>    -&gt;<b>table</b>([<q>'customer'</q> =&gt; <q>'Customer'</q>, <q>'time'</q> =&gt; <q>'Time'</q>],
+        $r-&gt;records(<q>'bookings'</q>)-&gt;all());</code></button><code class="dim">});</code><div class="ide-h">vintidia.json</div><button type="button" data-x="menu" aria-pressed="false"><code>{ <q>"key"</q>: <q>"home"</q>, <q>"title"</q>: <q>"Bookings"</q>, <b>"menu"</b>: true }</code></button></div></div>
+    <div class="see" data-x="action" aria-hidden="true">
       <ul><li>[[Dashboard||لوحة التحكم]]</li><li data-y="menu">{{i:calendar-event}}[[Bookings||الحجوزات]]</li><li>[[Users||المستخدمون]]</li><li>[[Settings||الإعدادات]]</li></ul>
-      <div><div class="see-h"><span data-y="search">[[Search bookings||ابحث في الحجوزات]]</span><span data-y="action">[[New booking||حجز جديد]]</span></div>
-      <div class="see-k"><span data-y="kpi"><small>[[Bookings||الحجوزات]]</small><b>128</b></span><span><small>[[Users||المستخدمون]]</small><b>6</b></span></div>
-      <div class="see-c" data-y="card"><b>[[Today||اليوم]]</b><p><span>[[Mona A.||منى أ.]]</span><bdi>9:00</bdi></p><p><span>[[Karim S.||كريم س.]]</span><bdi>9:30</bdi></p><p><span>[[Salma H.||سلمى هـ.]]</span><bdi>10:30</bdi></p></div></div>
+      <div><div class="see-h"><span class="pl">[[Bookings||الحجوزات]]</span><span data-y="action">[[New booking||حجز جديد]]</span></div>
+      <div class="see-k"><span data-y="kpi"><small>[[All bookings||كل الحجوزات]]</small><b>3</b></span></div>
+      <div class="see-c" data-y="card"><b>[[Customer||العميل]]</b><p><span>[[Mona A.||منى أ.]]</span><bdi>9:00</bdi></p><p><span>[[Karim S.||كريم س.]]</span><bdi>9:30</bdi></p><p><span>[[Salma H.||سلمى هـ.]]</span><bdi>10:30</bdi></p></div></div>
     </div>
   </div>

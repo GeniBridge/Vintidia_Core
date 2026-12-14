@@ -60,11 +60,11 @@ def may(c, row, course):
 
 
 def who(c, cookies):
-    """The signed-in account: (id, first, last, developer), or None."""
+    """The signed-in account: (id, first, last, developer, email), or None."""
     try: token = SimpleCookie(cookies or '').get(COOKIE)
     except CookieError: return None
     if not token: return None
-    return c.execute('SELECT a.id, a.first, a.last, a.developer FROM sessions s JOIN accounts a ON a.id = s.account WHERE s.hash = ? AND s.until > ? AND a.active = 1', (digest(token.value), time.time())).fetchone()
+    return c.execute('SELECT a.id, a.first, a.last, a.developer, a.email FROM sessions s JOIN accounts a ON a.id = s.account WHERE s.hash = ? AND s.until > ? AND a.active = 1', (digest(token.value), time.time())).fetchone()
 
 
 def jar(token, age): return f'{COOKIE}={token}; Path=/; Max-Age={age}; HttpOnly; Secure; SameSite=Lax'
@@ -80,7 +80,7 @@ def enter(c, account):
 
 def me(c, cookies):
     row = who(c, cookies)
-    return {'name': f'{row[1]} {row[2]}', 'use': may(c, row, 'use'), 'build': may(c, row, 'build')} if row else {}
+    return {'name': f'{row[1]} {row[2]}', 'email': row[4], 'use': may(c, row, 'use'), 'build': may(c, row, 'build')} if row else {}
 
 
 def register(c, d, visitor):

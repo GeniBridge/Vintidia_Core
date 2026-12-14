@@ -210,3 +210,18 @@ html.ld-on{scroll-behavior:auto}.ld-go .ld{animation:ldi .14s ease both}@keyfram
 .sdk .pts dt code{overflow-wrap:anywhere}
 .sdk .ck{margin-top:14px}
 @media(max-width:600px){.n .sdk .pts>div{grid-template-columns:minmax(0,1fr);gap:2px}}
+[lang=ar] .cp{font-family:AlexandriaV,var(--latin)}
+/* Signed-in person in the header */
+.usr,.drawer-u{display:none}.me-in .usr{display:block;position:relative}.me-in .acc>:is(.in,.btn),.me-in .drawer-b>.btn{display:none}
+.usr summary{list-style:none;display:flex;align-items:center;gap:9px;height:44px;padding:0 6px;border-radius:99px;cursor:pointer;color:var(--navy);font-size:15px;transition:background .2s}.usr summary::-webkit-details-marker{display:none}.usr summary b{font-weight:500;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.usr summary>.i{width:16px;height:16px;transition:transform .2s}.usr[open] summary>.i{transform:rotate(180deg)}.usr summary:hover{background:rgba(23,71,194,.07)}
+.n .top:not(.down) .usr summary{color:#fff}.n .top:not(.down) .usr summary:hover{background:rgba(255,255,255,.14)}.n .top:not(.down) .usr summary .av{background:#fff;color:var(--blue)}
+.av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font:500 13.5px/1 var(--latin);font-style:normal}[lang=ar] .av{font-family:AlexandriaV,var(--latin)}
+.usr-p{position:absolute;inset-inline-end:0;top:calc(100% + 10px);width:290px;background:#fff;border-radius:16px;padding:8px;box-shadow:0 0 0 1px rgba(15,46,128,.07),0 30px 70px -16px rgba(11,34,95,.4);z-index:60}
+.usr-h{display:flex;gap:13px;align-items:center;padding:12px 12px 14px;margin-bottom:6px;border-bottom:1px solid var(--line)}.usr-h .av{width:44px;height:44px;font-size:16px}.usr-h>div{min-width:0}.usr-h b{display:block;font-weight:500;color:var(--navy);font-size:16px;line-height:1.35;overflow-wrap:anywhere}.usr-h span{display:block;font-size:13.5px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere;text-align:start}[dir=rtl] .usr-h span{text-align:end}.usr-h em{display:inline-block;font-style:normal;font-size:13px;line-height:1.4;background:#E8F0FE;color:var(--blue);border-radius:99px;padding:2px 10px;margin-top:6px}
+:is(.usr-p,.drawer-u)>:is(a,button){display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font:inherit;font-size:15.5px;font-weight:500;color:var(--navy);cursor:pointer;text-align:start}:is(.usr-p,.drawer-u)>:is(a,button):hover{background:var(--tint);color:var(--blue)}:is(.usr-p,.drawer-u)>:is(a,button) .i{width:20px;height:20px;color:var(--blue)}:is(.usr-p,.drawer-u) [hidden]{display:none}
+.me-in .drawer-u{display:block;background:var(--tint);border-radius:16px;padding:6px;margin-top:16px}.usr summary:focus-visible,:is(.usr-p,.drawer-u)>:is(a,button):focus-visible{outline:2px solid var(--azure);outline-offset:2px}
+@media(max-width:1280px){.usr summary b,.usr summary>.i{display:none}}
+/* Signed in: no log in, register or sign up anywhere. "Create a project" on the customer card stays, it is not an account. */
+.me-in .foot a:is([href$="/signup/"],[href$="/login/"]),.me-in main .btn[href*="/login/"],.me-in main .btn[href*="/register/"],.me-in main .btn[href$="/signup/"]:not(.cc .btn){display:none}
+.f-out{display:none}.me-in .f-out{display:block;border:0;background:none;padding:5px 0;font:inherit;color:var(--muted);cursor:pointer;text-align:start}.f-out:hover{color:var(--blue)}
+.see-h .pl{border:0!important;box-shadow:none!important;background:none!important;padding-inline:0!important;color:var(--navy);font-weight:500}

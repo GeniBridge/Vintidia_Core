@@ -5,7 +5,7 @@
 
   // Header: current page, line under it once the page moves
   const top = $('.top'), burger = $('.burger'), drawer = $('#drawer'), scrim = $('.scrim');
-  const down = () => top.classList.toggle('down', scrollY > 4 || !!$('.lx,.x-hero')); addEventListener('scroll', down, { passive: true }); down();
+  const down = () => top.classList.toggle('down', scrollY > 4 || !!$('.lx,.x-hero,.cr')); addEventListener('scroll', down, { passive: true }); down();
   $$('[data-n]').forEach(a => a.dataset.n === document.body.dataset.page && (a.classList.add('cur'), a.setAttribute('aria-current', 'page')));
 
   // Menu: opens under the header with the mouse, with Enter, or with a tap. A mouse click still goes to the page.
@@ -168,12 +168,15 @@
   // Copy buttons on code
   $$('.cp').forEach(b => { const first = b.textContent; b.onclick = async () => { const c = $('code', b.closest('figure')); try { await navigator.clipboard.writeText(c.textContent); b.textContent = b.dataset.ok; setTimeout(() => b.textContent = first, 1800); } catch { getSelection().selectAllChildren(c); } }; });
 
+  const csw = $('.cr-sw'), cur = $('.cr-sw [aria-current]'); if (cur) csw.scrollLeft += cur.getBoundingClientRect().left - csw.getBoundingClientRect().left - (csw.clientWidth - cur.offsetWidth) / 2;
+
   // Academy: finished lessons are remembered in this browser, in both languages
-  const ll = $$('.ll');
+  const ll = $$('.ll,.cr-l');
   if (ll.length) {
     const KEY = 'vintidia-academy', read = () => { try { const d = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(d) ? d : []; } catch { return []; } };
     const draw = () => { const d = read(); ll.forEach(l => { const a = $$('a', l), t = l.dataset.t, left = a.filter(x => !d.includes(x.dataset.l)); a.forEach(x => x.classList.toggle('ok', d.includes(x.dataset.l)));
       const p = $(`.pg[data-t=${t}]`), n = a.length - left.length; if (p && n) p.textContent = p.dataset.x.replace('#', n).replace('%', a.length); if (p) $('.br i').style.width = n / a.length * 100 + '%';
+      const go = $(`[data-go=${t}]`); if (go && n && left.length) { go.href = left[0].href; go.textContent = go.dataset.again.trim() + ' ' + $('strong', left[0]).textContent; }
 }); };
     draw(); addEventListener('pageshow', draw); const les = $('[data-done]'), side = $('.les details'); if (side && innerWidth <= 900) side.open = false;
     if (les) $('[data-next]', les).addEventListener('click', () => { try { localStorage.setItem(KEY, JSON.stringify([...new Set([...read(), les.dataset.done])])); } catch {} });
@@ -197,9 +200,15 @@
       if (a.state === 'closed') return closed(); if (a.state === 'invalid') return a.fields.forEach(n => err(n, n === 'password' ? D.pass : n === 'email' ? D.email : D.req));
       alertBox.textContent = D[a.state] || D.down; alertBox.hidden = false; };
   }
-  const cards = $$('[data-card]'), line = $('.me');
-  if (cards.length || line) fetch('/api/account/me').then(a => a.ok ? a.json() : {}).then(m => { if (!m.name) return; cards.forEach(x => { if (m[x.dataset.card]) { $('[data-out]', x).hidden = true; $('[data-in]', x).hidden = false; } });
-    if (line) { $('b', line).textContent = m.name; line.hidden = false; $('[data-out]', line).onclick = async () => { if ((await send('logout')).state === 'ok') ldShow(8000), location.assign($('.lh a').href); }; } }).catch(() => {});
+  // The signed-in person in the header, on every page. This tab remembers the name, so the header does not jump; the server's answer decides.
+  const cards = $$('[data-card]'), usr = $('.usr'), ME = 'vintidia-me', home = $('.logo').href;
+  const paint = m => { const on = !!m.name; root.classList.toggle('me-in', on); if (!on) return; $$('[data-name]').forEach(x => x.textContent = m.name); $$('[data-email]').forEach(x => x.textContent = m.email || '');
+    $$('[data-av]').forEach(x => x.textContent = m.name.split(' ').slice(0, 2).map(w => [...w][0]).join(root.lang === 'ar' && /[\u0600-\u06FF]/.test(m.name) ? '\u200c' : '').toUpperCase()); $$('[data-may]').forEach(x => x.hidden = !m[x.dataset.may]); };
+  try { paint(JSON.parse(sessionStorage.getItem(ME)) || {}); } catch {}
+  $$('[data-logout]').forEach(b => b.onclick = async () => { if ((await send('logout')).state !== 'ok') return; try { sessionStorage.removeItem(ME); } catch {} ldShow(8000); location.assign(home); });
+  document.addEventListener('click', e => { if (usr.open && !usr.contains(e.target)) usr.open = false; }); addEventListener('keydown', e => { if (e.key === 'Escape' && usr.open) { usr.open = false; $('summary', usr).focus(); } });
+  fetch('/api/account/me').then(a => a.ok ? a.json() : null).then(m => { if (!m) return; paint(m); try { m.name ? sessionStorage.setItem(ME, JSON.stringify(m)) : sessionStorage.removeItem(ME); } catch {}
+    cards.forEach(x => { if (m[x.dataset.card]) { $('[data-out]', x).hidden = true; $('[data-in]', x).hidden = false; } }); }).catch(() => {});
 
   // Loader: leaves when the fonts are ready and stays about half a second, so it does not blink
   const wait = ms => new Promise(r => setTimeout(r, ms)); let off;
