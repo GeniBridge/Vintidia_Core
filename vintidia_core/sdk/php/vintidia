@@ -1,0 +1,4 @@
+<?php
+// php vintidia dev | check | test
+if (PHP_VERSION_ID < 80100) { echo "PHP 8.1 or newer is needed.\n"; exit(1); }
+require __DIR__."/sdk/cli.php";

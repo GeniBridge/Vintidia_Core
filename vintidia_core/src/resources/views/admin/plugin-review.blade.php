@@ -1,0 +1,1 @@
+@php [$rc, $rl] = ['draft' => ['soft', __('Draft')], 'sent' => ['warn', __('Waiting for review')], 'returned' => ['warn', __('Sent back')], 'approved' => ['ok', __('Approved')]][$a->review] ?? ['soft', '']; @endphp<span class="badge {{ $rc }}">{{ $rl }}</span>

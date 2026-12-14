@@ -18,7 +18,7 @@ class Modules
     private ?array $state = null;
 
     /** Connection points, each entry tagged with its plugin. */
-    private array $points = ['permissions' => [], 'menu' => [], 'groups' => [], 'kpis' => [], 'cards' => [], 'steps' => [], 'search' => [], 'actions' => [], 'roles' => [], 'webhooks' => []];
+    private array $points = ['permissions' => [], 'menu' => [], 'groups' => [], 'kpis' => [], 'cards' => [], 'steps' => [], 'search' => [], 'actions' => [], 'roles' => [], 'webhooks' => [], 'events' => []];
 
     /**
      * Plugins found: those that come with the code (modules/) and those uploaded as .zip (config core.plugins_path).
@@ -113,7 +113,7 @@ class Modules
     /** The core's own sidebar groups and links: group => [label, order, links [label, url, icon, permission, order], icon]. */
     public const CORE_MENU = [
         'users' => ['Users', 900, [['Users', '/users', 'users', 'users.view', 10], ['Roles & permissions', '/roles', 'shield-lock', 'roles.manage', 20]], 'users'],
-        'tools' => ['Tools', 910, [['Activity log', '/activity', 'history', 'activity.view', 10], ['Plugins', '/modules', 'puzzle', 'modules.manage', 20], ['Connections', '/connections', 'plug-connected', 'connections.manage', 30], ['Developer', '/developer', 'code', 'modules.manage', 40]], 'tool'],
+        'tools' => ['Tools', 910, [['Activity log', '/activity', 'history', 'activity.view', 10], ['Plugins', '/modules', 'puzzle', 'modules.manage', 20], ['Connected plugins', '/plugins', 'code', 'apps.develop', 25], ['Connections', '/connections', 'plug-connected', 'connections.manage', 30], ['Developer', '/developer', 'code', 'modules.manage', 40]], 'tool'],
         'settings' => ['Settings', 920, [['General', '/settings', 'settings', 'settings.edit', 10], ['Languages', '/languages', 'language', 'languages.manage', 20]], 'settings'],
     ];
 
@@ -150,6 +150,14 @@ class Modules
                 ? ['type' => 'link', 'label' => $m->title, 'url' => $links[0]['url'], 'icon' => $m->icon, 'order' => $order, 'active' => false]
                 : ['type' => 'sub', 'key' => $module, 'label' => $m->title, 'icon' => $m->icon, 'order' => $order, 'active' => false, 'links' => array_map($link, $links)];
             if ($place === 'top') $top[] = $item; else $groups[$place]['items'][] = $item;
+        }
+
+        // connected plugins: one item each, with the pages they put in the menu
+        if ($user instanceof \App\Models\User && Schema::hasTable('apps')) foreach (\App\Apps\ConnectedPlugin::where('enabled', true)->whereNotNull('manifest')->orderBy('name')->get() as $a) {
+            if (! $a->canUse($user) || ! ($pages = $a->menuPages())) continue;
+            $name = \App\Apps\ConnectedPlugin::text($a->manifest['name'] ?? $a->name, 40);
+            $links = array_map(fn ($p, $i) => $link(['label' => $p['title'], 'url' => "/apps/{$a->handle}/{$p['key']}", 'icon' => 'code', 'order' => $i]), $pages, array_keys($pages));
+            $top[] = count($links) === 1 ? ['label' => $name, 'order' => 60] + $links[0] : ['type' => 'sub', 'key' => 'app-'.$a->handle, 'label' => $name, 'icon' => 'code', 'order' => 60, 'active' => false, 'links' => $links];
         }
 
         // the active link: the longest address that is the page or a parent of it

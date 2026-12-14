@@ -160,8 +160,8 @@ class PluginsTest extends TestCase
         app(Manager::class)->install('projects');
         DB::table('modules')->where('name', 'projects')->update(['version' => '0.9.0']);
         $this->mods()->forget();
-        $this->artisan('module:update')->expectsOutputToContain('projects updated to 1.1.0')->assertSuccessful();
-        $this->assertSame('1.1.0', $this->mods()->installedVersion('projects'));
+        $this->artisan('module:update')->expectsOutputToContain('projects updated to 1.2.0')->assertSuccessful();
+        $this->assertSame('1.2.0', $this->mods()->installedVersion('projects'));
         $this->artisan('module:update projects')->expectsOutputToContain('up to date');
     }
 

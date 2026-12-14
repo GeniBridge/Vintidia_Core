@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\ConnectedPluginController;
 use App\Http\Controllers\Admin\ConnectionController;
 use App\Http\Controllers\Admin\DeveloperController;
 use App\Http\Controllers\Admin\LanguageController;
@@ -53,6 +54,17 @@ Route::middleware(['auth', 'auth.session', AdminAccount::class])->group(function
         Route::delete('languages/{code}', 'destroy')->where('code', $code);
         Route::put('languages/{code}/texts', 'saveTexts')->where('code', $code);
         Route::put('languages/{code}/default', 'makeDefault')->where('code', $code);
+    });
+    // connected plugins: the controller checks who may manage or open each one
+    Route::controller(ConnectedPluginController::class)->group(function () {
+        $key = '[a-z][a-z0-9-]{0,39}';
+        Route::get('plugins', 'index'); Route::post('plugins', 'store')->middleware('throttle:20,1');
+        Route::get('plugins/{id}', 'show')->whereNumber('id'); Route::put('plugins/{id}', 'update')->whereNumber('id'); Route::delete('plugins/{id}', 'destroy')->whereNumber('id');
+        Route::post('plugins/{id}/send', 'send')->whereNumber('id')->middleware('throttle:10,1'); Route::post('plugins/{id}/review', 'review')->whereNumber('id');
+        Route::get('apps/{handle}/cards/{key}', 'card')->where(['handle' => $key, 'key' => $key])->middleware('throttle:120,1');
+        Route::post('plugins/{id}/approve', 'approve')->whereNumber('id'); Route::post('plugins/{id}/secret', 'secret')->whereNumber('id')->middleware('throttle:20,1');
+        Route::get('apps/{handle}/{page}', 'page')->where(['handle' => $key, 'page' => $key]);
+        Route::post('apps/{handle}/{page}/{action}', 'action')->where(['handle' => $key, 'page' => $key, 'action' => $key])->middleware('throttle:120,1');
     });
     // connections with other systems and API keys (only Super admin)
     Route::controller(ConnectionController::class)->middleware('can:connections.manage')->group(function () {

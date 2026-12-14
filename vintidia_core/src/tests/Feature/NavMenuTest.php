@@ -42,7 +42,7 @@ class NavMenuTest extends TestCase
         $this->assertSame([
             'top' => [['Projects' => ['All projects', 'New project']]],
             'Users' => ['Users', 'Roles & permissions'],
-            'Tools' => ['Activity log', 'Plugins', 'Connections'],
+            'Tools' => ['Activity log', 'Plugins', 'Connected plugins', 'Connections'],
             'Settings' => ['General', 'Languages'],
         ], $this->tree($this->user('Super admin')));
 

@@ -1,0 +1,9 @@
+{
+  "name": "My plugin",
+  "description": "My first plugin",
+  "pages": [
+    { "key": "home", "title": "My plugin", "menu": true }
+  ],
+  "permissions": [],
+  "events": []
+}

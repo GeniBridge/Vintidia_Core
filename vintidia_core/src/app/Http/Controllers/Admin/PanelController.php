@@ -59,7 +59,12 @@ class PanelController extends Controller
             ['id' => 'core.setup', 'title' => 'Get set up', 'view' => 'admin.dashboard.setup', 'can' => null, 'column' => 'side', 'order' => 0, 'data' => fn () => ['steps' => $this->core['steps'], 'done' => $this->core['done']]],
             ['id' => 'core.team', 'title' => 'Team', 'view' => 'admin.dashboard.team', 'can' => 'users.view', 'column' => 'side', 'order' => 90, 'data' => fn () => ['team' => User::with('roles')->orderByDesc('last_login_at')->take(5)->get()]],
         ];
-        return collect([...$core, ...$modules->on('cards')])->filter(fn ($c) => $c['can'] === null || $me->can($c['can']))->sortBy('order')->keyBy('id')->all();
+        // connected plugins: the card is empty at first and asks its plugin after the page is open, so a slow plugin never holds up the dashboard
+        $apps = [];
+        if (\Illuminate\Support\Facades\Schema::hasTable('apps')) foreach (\App\Apps\ConnectedPlugin::where('enabled', true)->whereNotNull('manifest')->orderBy('name')->get() as $a) if ($a->canUse($me)) foreach ($a->cards() as $c) {
+            $apps[] = ['id' => "app.{$a->handle}.{$c['key']}", 'title' => $c['title'], 'view' => 'admin.plugin-card', 'can' => null, 'column' => $c['place'], 'order' => 60, 'data' => fn () => ['a' => $a, 'card' => $c]];
+        }
+        return collect([...$core, ...$modules->on('cards'), ...$apps])->filter(fn ($c) => $c['can'] === null || $me->can($c['can']))->sortBy('order')->keyBy('id')->all();
     }
 
     /**

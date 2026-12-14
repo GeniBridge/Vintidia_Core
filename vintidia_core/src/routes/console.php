@@ -23,6 +23,9 @@ Schedule::call(function () {
     foreach (['connection_calls', 'connection_events'] as $t) DB::table($t)->where('created_at', '<', now()->subDays(30))->delete();
 })->name('connections:clean')->daily();
 
+// events for live connected plugins (docs/APPS.md)
+Schedule::call(fn () => \App\Apps\Events::send(app(\App\Apps\Bridge::class)))->name('connected:events')->everyMinute()->withoutOverlapping(5);
+
 /* ---------- plugins (docs/PLUGINS.md) ---------- */
 
 $plugin = function (callable $do) {
