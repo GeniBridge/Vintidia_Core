@@ -4,3 +4,4 @@ api.env
 backup/
 public/preview/
 __pycache__/
+.users-pass
