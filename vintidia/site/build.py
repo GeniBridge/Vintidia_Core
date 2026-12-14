@@ -4,7 +4,7 @@
    python3 build.py --out DIR  -> DIR/preview, to test before replacing the preview
    python3 build.py --live     -> ../public (backs up index.html first)"""
 import re, shutil, subprocess, sys, time, hashlib, pathlib, zipfile
-here = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(here)); from content import GEN; import lessons, sdkdocs
+here = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(here)); from content import GEN; import lessons, plugindocs
 live = '--live' in sys.argv
 out = here.parent / 'public' / ('' if live else 'preview')
 if '--out' in sys.argv: out = pathlib.Path(sys.argv[sys.argv.index('--out') + 1]) / 'preview'
@@ -24,11 +24,15 @@ for v, name in (('light', 'logo-ar'), ('dark', 'logo-ar-white')):
     s = re.sub(r'viewBox="[^"]*" width="[^"]*" height="[^"]*"', 'viewBox="56 22 464 116" width="464" height="116"', s, count=1)
     s = s.replace('translate(347.38 -54.40)', 'translate(347.38 -88.40)')  # centre the mark on the word
     (A / f'{name}.svg').write_text(s)
-# Rates.zip: the SDK example, always the tested files of Vintidia Core
-with zipfile.ZipFile(A / 'academy/Rates.zip', 'w', zipfile.ZIP_DEFLATED) as z:
-    for p in sorted(lessons.RATES.rglob('*')):
-        if p.is_file(): z.writestr(zipfile.ZipInfo('Rates/' + str(p.relative_to(lessons.RATES)), (2026, 12, 14, 0, 0, 0)), p.read_bytes(), zipfile.ZIP_DEFLATED)
-ver = hashlib.md5(b''.join((here / 'assets' / f).read_bytes() for f in ('site.css', 'new.css', 'site.js', 'home.css', 'home.js')) + b''.join(x.read_bytes() for x in sorted((here / 'assets/ind').glob('*.svg')))).hexdigest()[:8]
+# the SDK and the finished example, always the tested files of Vintidia Core
+def pack(name, top, *folders):
+    files = {}
+    for d in folders: files |= {str(p.relative_to(d)): p for p in sorted(d.rglob('*')) if p.is_file() and p.name != '.env'}
+    with zipfile.ZipFile(A / 'academy' / name, 'w', zipfile.ZIP_DEFLATED) as z:
+        for n, p in sorted(files.items()): z.writestr(zipfile.ZipInfo(f'{top}/{n}', (2026, 12, 15, 0, 0, 0)), p.read_bytes(), zipfile.ZIP_DEFLATED)
+pack('vintidia-sdk.zip', 'vintidia-sdk', plugindocs.SDK / 'php')
+pack('bookings-plugin.zip', 'bookings', plugindocs.SDK / 'php', plugindocs.BOOK)
+ver = hashlib.md5(b''.join((here / 'assets' / f).read_bytes() for f in ('site.css', 'new.css', 'site.js', 'home.css', 'home.js', 'course.css')) + b''.join(x.read_bytes() for x in sorted((here / 'assets/ind').glob('*.svg')))).hexdigest()[:8]
 SIGNUP_CONNECTED = False  # True once sign-up creates real accounts; until then the form must not ask visitors for a password on the live site
 assert not live or SIGNUP_CONNECTED, 'sign-up is not connected to an account system yet'
 layout = (here / 'layout.html').read_text(); layout2 = (here / 'layout2.html').read_text()
@@ -52,12 +56,13 @@ def sources():  # (name, path, meta, body) of every page: pages/*.html, then the
     for name in PAGES:
         top, body = (here / 'pages' / f'{name}.html').read_text().split('\n---\n', 1)
         yield name, '' if name == 'home' else name.replace('-', '/') + '/', dict(l.split(': ', 1) for l in top.splitlines()), body
-    yield 'developers', *sdkdocs.reference()
+    yield 'developers', *plugindocs.reference()
     for path, title, desc, body in lessons.pages(): yield 'academy', path, {'title': title, 'desc': desc}, body
 for name, page, meta, body in sources():
     for i, lang in enumerate(('en', 'ar')):
         h = (layout2 if name in NEW else layout).replace('{{title}}', meta['title']).replace('{{desc}}', meta['desc']).replace('{{body}}', body).replace('{{cta}}', '' if name in NEW | {'signup', 'login'} else '{{>cta}}')
         if name == 'home': h = h.replace('<script>/* Loader', '<link rel="stylesheet" href="{{base}}assets/home.css?v={{ver}}">\n<script>/* Loader').replace('</head>', '<script src="{{base}}assets/home.js?v={{ver}}" defer></script>\n</head>').replace('<header class="top">', '<header class="top down">')
+        if '<div class="cr">' in h: h = h.replace('<script>/* Loader', '<link rel="stylesheet" href="{{base}}assets/course.css?v={{ver}}">\n<script>/* Loader').replace('<header class="top">', '<header class="top down">')
         h = re.sub(r'\{\{>([\w-]+)\}\}', inc, h)
         h = re.sub(r'\{\{photo:(\w+)(?:\|([^}]*))?\}\}', photo, h)
         h = re.sub(r'\[\[(.*?)\|\|(.*?)\]\]', lambda m: m.group(i + 1).strip(), h, flags=re.S)
@@ -69,4 +74,10 @@ for name, page, meta, body in sources():
         h = re.sub(r'\{\{(\w+)\}\}', lambda m: vals[m.group(1)], h)
         assert '[[' not in h and '{{' not in h
         d = out / ('ar' if lang == 'ar' else '') / page; d.mkdir(parents=True, exist_ok=True); (d / 'index.html').write_text(h)
+# addresses of the earlier courses lead to the new one
+for old in ['sdk', *('sdk/' + x for x in ('start', 'developer-mode', 'describe', 'call', 'practice', 'events', 'api', 'test', 'go-live')), 'set-up', 'create', 'manifest', 'table', 'screens', 'translate']:
+    for l in ('', 'ar/'):
+        d = out / l / 'academy/build' / old; d.mkdir(parents=True, exist_ok=True)
+        (d / 'index.html').write_text(f'<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Vintidia</title><meta http-equiv="refresh" content="0;url={base}{l}academy/build/"><a href="{base}{l}academy/build/">Vintidia Academy</a>')
+for old in ('Bookings.zip', 'Rates.zip'): shutil.copy(A / 'academy/bookings-plugin.zip', A / 'academy' / old)
 print('built', out)

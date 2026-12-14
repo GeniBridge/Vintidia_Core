@@ -1,13 +1,10 @@
-"""Academy lessons, English and Arabic. Courses: "use" (customers), "build" and "sdk" (developers).
+"""Academy courses and lessons, English and Arabic: "use" (customers, here) and "build" (developers, plugindocs.py).
 
 Screens: assets/academy/NAME-en.webp and NAME-ar.webp, taken from a real Vintidia Core with example names.
-Code: read from academy/Bookings/, a plugin that is tested and passes every upload check. Change it there, run its tests, then build.
-The sdk course and the reference page (sdkdocs.py) read the code of /srv/vintidia_core/examples/Rates, which the Core tests check.
 """
 import html, pathlib, re
 
-HERE = pathlib.Path(__file__).parent / 'academy' / 'Bookings'
-RATES = pathlib.Path(__file__).resolve().parents[2] / 'vintidia_core/examples/Rates'
+HERE = None  # code is read by plugindocs.py
 T = lambda en, ar: f'[[{en}||{ar}]]'
 P = lambda en, ar: f'<p>{T(en, ar)}</p>'
 H = lambda en, ar: f'<h2>{T(en, ar)}</h2>'
@@ -22,7 +19,7 @@ def FILE(path, start=None, end=None, at=None):
     if start: a = s.index(start); b = s.index(end, a) if end else len(s); s = s[a:b].rstrip()
     ls = s.split('\n'); pad = min((len(l) - len(l.lstrip()) for l in ls[1:] if l.strip()), default=0) if start else 0
     if start: a0 = f.read_text().index(start); pad = a0 - f.read_text().rfind('\n', 0, a0) - 1; s = '\n'.join([ls[0]] + [l[pad:] if l[:pad].strip() == '' else l for l in ls[1:]])
-    return CODE(('modules/Bookings/' if at == HERE else 'Rates/') + re.sub(r'\d{4}_\d\d_\d\d_\d{6}', '…', str(f.relative_to(at))), s)
+    return CODE('' + re.sub(r'\d{4}_\d\d_\d\d_\d{6}', '…', str(f.relative_to(at))), s)
 
 USE = [
  ('sign-in', ('Sign in and look around', 'سجّل الدخول وتعرّف على المكان'), ('Open Vintidia for the first time and learn where things are.', 'افتح فينتيديا لأول مرة واعرف مكان كل شيء.'),
@@ -73,73 +70,44 @@ USE = [
   NOTE('This works best when every person has their own account. Never share one.', 'يفيد السجل عندما يكون لكل شخص حسابه. لا تتشاركوا حسابًا واحدًا.')),
 ]
 
-BUILD = [
- ('set-up', ('Set up your computer', 'جهّز جهازك'), ('Run Vintidia Core on your own machine. You should already know some PHP and Laravel.', 'شغّل Vintidia Core على جهازك. يُفترض أن لديك معرفة بـ PHP وLaravel.'),
-  H('You need', 'ما تحتاجه') + '<ul class="ck">' + ''.join(f'<li>{{{{i:check}}}}<span>{x}</span></li>' for x in ('PHP 8.4, SQLite', 'Composer', 'Node.js 22', T('A copy of Vintidia Core. <a href="mailto:{{contact}}?subject=Vintidia%20Core%20for%20developers">Ask for it by email</a>.', 'نسخة من Vintidia Core. <a href="mailto:{{contact}}?subject=Vintidia%20Core%20for%20developers">اطلبها بالبريد</a>.'))) + '</ul>' +
-  H('Start it', 'شغّلها') + CODE('Terminal', '''cd vintidia-core/src
-composer install
-cp .env.example .env
-php artisan key:generate
-npm ci && npm run build
-touch database/database.sqlite
-php artisan migrate --seed
-php artisan admin:create you@example.com --file=.admin-pass
-php artisan serve''') +
-  P('Open <code dir="ltr">http://127.0.0.1:8000</code> and sign in with that email. Your password is in the file <code dir="ltr">.admin-pass</code>.', 'افتح <code dir="ltr">http://127.0.0.1:8000</code> وسجّل الدخول بهذا البريد. كلمة المرور في الملف <code dir="ltr">.admin-pass</code>.') +
-  H('What you will build', 'ما الذي ستبنيه') + P('A plugin called Bookings: a list of appointments, with permissions, a dashboard number and search.', 'إضافة اسمها Bookings: قائمة مواعيد، لها صلاحيات ورقم في لوحة التحكم وبحث.') + SHOT('bookings', 'The finished Bookings plugin', 'إضافة الحجوزات بعد اكتمالها')),
- ('create', ('Create the plugin', 'أنشئ الإضافة'), ('One command makes a working plugin. You then turn it into yours.', 'أمر واحد ينشئ إضافة تعمل، ثم تحوّلها إلى إضافتك.'),
-  CODE('Terminal', 'php artisan module:make Bookings\ncomposer dump-autoload') + P('Use a plural name that starts with a capital letter. The command copies the Projects plugin and renames everything in it.', 'استخدم اسمًا بصيغة الجمع يبدأ بحرف كبير. ينسخ الأمر إضافة Projects ويعيد تسمية كل ما فيها.') +
-  H('What is inside', 'ماذا بداخلها') + CODE('modules/Bookings/', '''module.json                    # what the plugin is
-BookingsServiceProvider.php    # connects it to the platform
-routes.php                     # its pages
-Http/Controllers/              # what each page does
-Models/                        # its records
-database/migrations/           # its tables
-resources/views/               # its screens
-lang/ar.json  lang/it.json     # its translations
-tests/
-CHANGELOG.md''') + P('This course does not use the folder <code dir="ltr">resources/views/dashboard</code>. Delete it.', 'لا نستخدم المجلد <code dir="ltr">resources/views/dashboard</code> في هذه الدورة. احذفه.') +
-  NOTE('Everything stays in this folder. A plugin never changes the platform.', 'كل شيء يبقى في هذا المجلد. الإضافة لا تغيّر المنصة أبدًا.')),
- ('manifest', ('Describe it: module.json', 'عرّفها: module.json'), ('The platform reads this file to know what the plugin is and where it fits.', 'تقرأ المنصة هذا الملف لتعرف ما هي الإضافة وأين تناسب.'),
-  FILE('module.json') + IS((('name', 'name'), ('The folder name in small letters.', 'اسم المجلد بحروف صغيرة.')), (('core', 'core'), ('The platform versions it works with. Others refuse to install it.', 'إصدارات المنصة التي تعمل معها. غيرها يرفض التثبيت.')), (('requires', 'requires'), ('Other plugins it needs, for example <code dir="ltr">{ "files": ">=1.0" }</code>.'.replace('{', '&#123;').replace('}', '&#125;'), 'إضافات أخرى تحتاجها، مثل <code dir="ltr">{ "files": ">=1.0" }</code>.'.replace('{', '&#123;').replace('}', '&#125;'))), (('menu', 'menu'), ('Where its menu goes: top, users, tools or settings.', 'مكان قائمتها: top أو users أو tools أو settings.')), (('version', 'version'), ('Make it higher for each release.', 'ارفعه مع كل إصدار.')))),
- ('table', ('Store the data', 'احفظ البيانات'), ('Create a table and the model that reads it.', 'أنشئ جدولًا والموديل الذي يقرأه.'),
-  FILE('database/migrations/*.php') + FILE('Models/Booking.php') + H('Three rules', 'ثلاث قواعد') +
-  DO(('Table names start with the plugin name: <code dir="ltr">bookings</code>, <code dir="ltr">bookings_notes</code>.', 'أسماء الجداول تبدأ باسم الإضافة: <code dir="ltr">bookings</code> و<code dir="ltr">bookings_notes</code>.'), ('<code dir="ltr">down()</code> must work, because uninstalling uses it.', 'يجب أن تعمل <code dir="ltr">down()</code> لأن إزالة التثبيت تستخدمها.'), ('Never read or change the tables of another plugin.', 'لا تقرأ جداول إضافة أخرى ولا تغيّرها.'))),
- ('pages', ('Pages and permissions', 'الصفحات والصلاحيات'), ('Each page has a route, and each route asks for a permission.', 'لكل صفحة مسار، وكل مسار يطلب صلاحية.'),
-  FILE('routes.php') + NOTE('A route without <code dir="ltr">->can()</code> opens for everyone who signs in. Never leave one out.', 'المسار بدون <code dir="ltr">->can()</code> يفتح لكل من يسجّل الدخول. لا تنسه أبدًا.') + H('What the pages do', 'ماذا تفعل الصفحات') + FILE('Http/Controllers/BookingController.php') + P('Check every value on the server with <code dir="ltr">validate()</code>. Write important changes to the activity log with <code dir="ltr">AdminLog::add()</code>.', 'افحص كل قيمة على الخادم باستخدام <code dir="ltr">validate()</code>. وسجّل التغييرات المهمة في سجل النشاط باستخدام <code dir="ltr">AdminLog::add()</code>.')),
- ('screens', ('Build the screens', 'صمّم الشاشات'), ('Use the platform layout, and your pages match the rest of Vintidia.', 'استخدم تصميم المنصة لتشبه صفحاتك بقية فينتيديا.'),
-  H('The list', 'القائمة') + FILE('resources/views/index.blade.php') + SHOT('empty', 'The list before the first booking', 'القائمة قبل أول حجز') + P('An empty list says what to do next. Never fill it with sample rows.', 'القائمة الفارغة توضح الخطوة التالية. لا تملأها ببيانات وهمية.') + H('The form', 'النموذج') + FILE('resources/views/edit.blade.php') +
-  NOTE('Put every text inside <code dir="ltr">__()</code>, so it can be translated.', 'ضع كل نص داخل <code dir="ltr">__()</code> حتى يمكن ترجمته.')),
- ('connect', ('Connect it to the platform', 'اربطها بالمنصة'), ('The service provider adds your plugin to the menu, the roles, the dashboard and the search.', 'يضيف الـ Service Provider إضافتك إلى القائمة والأدوار ولوحة التحكم والبحث.'),
-  H('Files, permissions and menu', 'الملفات والصلاحيات والقائمة') + FILE('BookingsServiceProvider.php', '$this->routes', '$this->kpi') + H('Dashboard and search', 'لوحة التحكم والبحث') + FILE('BookingsServiceProvider.php', '$this->kpi', '    }\n}') +
-  P('Now install it and open the dashboard:', 'ثبّتها الآن وافتح لوحة التحكم:') + CODE('Terminal', 'php artisan module:install bookings') + SHOT('connected', 'The dashboard with the Bookings number and button', 'لوحة التحكم وفيها رقم الحجوزات وزرها') +
-  P('The permissions are now on the Roles page too:', 'وتظهر الصلاحيات الآن في صفحة الأدوار أيضًا:') + SHOT('role2', 'The Bookings permissions in a role', 'صلاحيات الحجوزات داخل دور')),
- ('translate', ('Translate it', 'ترجمها'), ('Vintidia opens in English, Arabic and Italian, and so must your plugin.', 'تعمل فينتيديا بالإنجليزية والعربية والإيطالية، وكذلك يجب أن تعمل إضافتك.'),
-  P('Write English in the code. Each language file gives the translation of the same text.', 'اكتب الإنجليزية في الكود. وفي ملف كل لغة ترجمة النص نفسه.') + FILE('lang/ar.json') + FILE('lang/it.json') +
-  DO(('Both files must have the same texts.', 'يجب أن يحتوي الملفان على النصوص نفسها.'), ('Words the platform already knows, such as View, Edit and Cancel, need no translation.', 'الكلمات التي تعرفها المنصة مثل View وEdit وCancel لا تحتاج إلى ترجمة.'), ('In CSS use <code dir="ltr">margin-inline-start</code>, not <code dir="ltr">margin-left</code>, so Arabic works.', 'في CSS استخدم <code dir="ltr">margin-inline-start</code> بدل <code dir="ltr">margin-left</code> حتى تعمل العربية.'))),
- ('test', ('Test it', 'اختبرها'), ('Tests prove that the plugin works and that people without permission stay out.', 'الاختبارات تثبت أن الإضافة تعمل وأن من لا يملك صلاحية لا يدخل.'),
-  FILE('tests/BookingsTest.php') + CODE('Terminal', 'vendor/bin/phpunit modules/Bookings/tests') + P('You should see <code dir="ltr">OK (2 tests, 11 assertions)</code>.', 'يجب أن ترى <code dir="ltr">OK (2 tests, 11 assertions)</code>.') + H('Try it by hand too', 'جرّبها بنفسك أيضًا') +
-  DO(('Open each page in Arabic and on a phone.', 'افتح كل صفحة بالعربية وعلى الهاتف.'), ('Sign in as a Viewer and check that the add button is gone.', 'ادخل بدور «مشاهد» وتأكد أن زر الإضافة غير ظاهر.'), ('Switch the plugin off and on. The bookings must still be there.', 'أوقف الإضافة ثم شغّلها. يجب أن تبقى الحجوزات موجودة.'))),
- ('publish', ('Zip, check and install', 'اضغطها وافحصها وثبّتها'), ('Send your plugin as one .zip file. Vintidia checks it before anything is installed.', 'أرسل إضافتك كملف ‎.zip‎ واحد. تفحصها فينتيديا قبل تثبيت أي شيء.'),
-  DO(('Raise the version in <code dir="ltr">module.json</code> and write what changed in <code dir="ltr">CHANGELOG.md</code>.', 'ارفع الإصدار في <code dir="ltr">module.json</code> واكتب ما تغيّر في <code dir="ltr">CHANGELOG.md</code>.'), ('Zip the folder itself, so <code dir="ltr">Bookings/</code> is at the top of the file.', 'اضغط المجلد نفسه ليكون <code dir="ltr">Bookings/</code> في أعلى الملف.')) + CODE('Terminal', 'cd modules && zip -r Bookings.zip Bookings') +
-  DO(('On the system that will use it, open <b>Tools</b>, then <b>Plugins</b>.', 'على النظام الذي سيستخدمها افتح <b>الأدوات</b> ثم <b>الإضافات</b>.'), ('Choose the file, then <b>Check the plugin</b>.', 'اختر الملف ثم <b>فحص الإضافة</b>.'), ('All checks passed? Choose <b>Install</b>.', 'نجحت كل الفحوصات؟ اختر <b>تثبيت</b>.')) + SHOT('check', 'The report after uploading Bookings.zip', 'التقرير بعد رفع Bookings.zip') +
-  H('If a check fails', 'إذا فشل أحد الفحوصات') + IS((('A text has no translation', 'نص بلا ترجمة'), ('Add it to both language files.', 'أضفه إلى ملفي اللغتين.')), (('Wrong table name', 'اسم جدول خاطئ'), ('Start it with the plugin name.', 'ابدأه باسم الإضافة.')), (('Contacts another server', 'يتصل بخادم آخر'), ('Use the connection SDK. <a href="{{home}}academy/build/sdk/">Learn it here</a>.', 'استخدم أداة الاتصال SDK. <a href="{{home}}academy/build/sdk/">تعلّمها هنا</a>.')), (('Same or older version', 'إصدار مساوٍ أو أقدم'), ('An update needs a higher version.', 'التحديث يحتاج إلى إصدار أعلى.'))) +
-  H('The finished plugin', 'الإضافة الكاملة') + P('<a href="{{base}}assets/academy/Bookings.zip" download>Download Bookings.zip</a> and compare it with yours. To offer your own plugin in the marketplace, <a href="mailto:{{contact}}?subject=Marketplace%20plugin">write to us</a>.', '<a href="{{base}}assets/academy/Bookings.zip" download>نزّل Bookings.zip</a> وقارنها بإضافتك. ولعرض إضافتك في المتجر <a href="mailto:{{contact}}?subject=Marketplace%20plugin">راسلنا</a>.')),
-]
-from sdkdocs import SDK  # noqa: E402 (needs the helpers above)
-TRACKS = {'use': (('Use Vintidia', 'استخدم فينتيديا'), 'users', USE), 'build': (('Build a plugin', 'ابنِ إضافة'), 'code', BUILD), 'sdk': (('Connect other systems', 'اربط أنظمة أخرى'), 'plug-connected', SDK)}
-ROOT = {'use': 'academy/use/', 'build': 'academy/build/', 'sdk': 'academy/build/sdk/'}  # the server opens everything under build/ for developers only
-url = lambda t, i: ROOT[t] + ('' if i == 0 else TRACKS[t][2][i][0] + '/')
-def items(t, cur=None): return ''.join(f'<li><a href="{{{{home}}}}{url(t, i)}" data-l="{t}/{l[0]}"{" aria-current=page" if i == cur else ""}><i><b>{i + 1}</b>{{{{i:check}}}}</i><span>{T(*l[1])}</span></a></li>' for i, l in enumerate(TRACKS[t][2]))
+from plugindocs import BUILD  # noqa: E402 (needs the helpers above)
+TRACKS = {'use': (('Use Vintidia', 'استخدم فينتيديا'), 'users', USE), 'build': (('Build a plugin', 'ابنِ إضافة'), 'code', BUILD)}
+ROOT = {'use': 'academy/use/', 'build': 'academy/build/'}  # the server opens everything under build/ for developers only
+# The first page of each course: title, introduction, screen, and the lessons in stages (name, what it is about, number of lessons)
+COURSE = {
+ 'use': (('Get to work in Vintidia', 'ابدأ العمل على فينتيديا'), ('Sign in, find what you need and work with your team. Each lesson shows one thing.', 'سجّل الدخول واعثر على ما تحتاجه واعمل مع فريقك. كل درس يشرح شيئًا واحدًا.'), 'dashboard',
+  ((('First day', 'اليوم الأول'), ('Find your way and make it yours.', 'تعرّف على المكان ورتّبه كما تحب.'), 4), (('Daily work', 'العمل اليومي'), ('Work in a plugin and add your team.', 'اعمل داخل إضافة وأضف فريقك.'), 3), (('Run the system', 'إدارة النظام'), ('Plugins, languages and who changed what.', 'الإضافات واللغات ومن غيّر ماذا.'), 3)),
+  (('lock', ('Your login', 'بيانات الدخول'), ('The address, email and password from your company.', 'العنوان والبريد وكلمة المرور من شركتك.')), ('device-mobile', ('Any device', 'أي جهاز'), ('A computer is best. A phone works too.', 'الحاسوب أفضل، والهاتف يعمل أيضًا.')), ('users', ('The right role', 'الدور المناسب'), ('You only see what your role allows. Ask your manager for more.', 'لا يظهر لك إلا ما يسمح به دورك. اطلب المزيد من مديرك.')))),
+ 'build': (('Build your first plugin', 'ابنِ إضافتك الأولى'), ('Make a real bookings plugin with our SDK. It runs on your computer and appears inside Vintidia.', 'اصنع إضافة حجوزات حقيقية بالـ SDK الخاص بنا. تعمل على جهازك وتظهر داخل فينتيديا.'), 'app-list',
+  ((('Prepare', 'التجهيز'), ('Download the SDK and connect it.', 'نزّل الـ SDK واربطه.'), 3), (('Build', 'البناء'), ('Pages, records, forms and events. No database and no HTML.', 'الصفحات والسجلات والنماذج والأحداث، بدون قاعدة بيانات أو HTML.'), 6), (('Publish', 'النشر'), ('Languages, tests and your own server.', 'اللغات والاختبارات وخادمك الخاص.'), 3)),
+  (('code', ('Some PHP', 'معرفة بـ PHP'), ('Variables, arrays and functions are enough. No framework.', 'تكفي المتغيرات والمصفوفات والدوال، بدون إطار عمل.')), ('lock', ('A test system', 'نظام اختبار'), ('We run it for you. <a href="mailto:{{contact}}?subject=Vintidia%20test%20system">Ask for access by email</a>.', 'نشغّله لك. <a href="mailto:{{contact}}?subject=Vintidia%20test%20system">اطلب الدخول بالبريد</a>.')), ('shield-check', ('Safe to try', 'تجربة آمنة'), ('Your code stays on your computer, so you cannot break anything.', 'يبقى الكود على جهازك، فلا يمكنك تعطيل أي شيء.')))),
+}
+for k, v in COURSE.items(): assert sum(x[2] for x in v[3]) == len(TRACKS[k][2]), k
+url = lambda t, i: ROOT[t] + TRACKS[t][2][i][0] + '/'
+LINK = lambda t, i, inner, cur=False: f'<li><a href="{{{{home}}}}{url(t, i)}" data-l="{t}/{TRACKS[t][2][i][0]}"{" aria-current=page" if cur else ""}><i><b>{i + 1}</b>{{{{i:check}}}}</i>{inner}</a></li>'
+def switch(t): return f'<nav class="cr-sw" aria-label="{T("Choose a course", "اختر الدورة")}">' + ''.join(f'<a href="{{{{home}}}}{ROOT[k]}"{" aria-current=true" if k == t else ""}>{{{{i:{v[1]}}}}}{T(*v[0])}</a>' for k, v in TRACKS.items()) + '</nav>'
+count = lambda ls: T(f'{len(ls)} lessons', f'{len(ls)} {"دروس" if len(ls) < 11 else "درسًا"}')
+done = lambda t: f'<span class="pg" data-t="{t}" data-x="{T("# of % lessons done", "أنهيت # من %")}">{count(TRACKS[t][2])}</span>'
+
+def course(t):
+    (h1, lead, shot, stages, need), ls, n, st = COURSE[t], TRACKS[t][2], 0, ''
+    for name, about, k in stages:
+        st += f'<section class="cr-st"><div><h3>{T(*name)}</h3><p>{T(*about)}</p></div><ol>' + ''.join(LINK(t, i, f'<span><strong>{T(*ls[i][1])}</strong><small>{T(*ls[i][2])}</small></span>{{{{i:arrow-right}}}}') for i in range(n, n + k)) + '</ol></section>'; n += k
+    return f"""<div class="cr"><div class="cr-bar"><div class="wrap"><p class="cr-bc"><a href="{{{{home}}}}academy/">{T("Academy", "الأكاديمية")}</a></p>{switch(t)}</div></div>
+<section class="wrap cr-top"><div><h1>{T(*h1)}</h1><p class="cr-ld">{T(*lead)}</p><div class="acts"><a class="btn" data-go="{t}" data-again="{T("Continue: ", "أكمل: ")}" href="{{{{home}}}}{url(t, 0)}">{T("Start the course", "ابدأ الدورة")}</a><a class="btn ghost" href="#lessons">{T("See the lessons", "شاهد الدروس")}</a></div><div class="cr-pr"><div class="br"><i></i></div>{done(t)}</div></div>
+<figure class="cr-v" aria-hidden="true"><div><img src="{{{{base}}}}assets/academy/{shot}-{{{{lang}}}}.webp" width="1400" height="800" alt=""></div></figure></section>
+<section class="wrap cr-sec" id="lessons"><h2>{T("Your path", "مسار التعلّم")}</h2><div class="cr-l" data-t="{t}">{st}</div></section>
+<section class="wrap cr-need"><h2>{T("Before you start", "قبل أن تبدأ")}</h2>{"".join(f"<div>{{{{i:{i}}}}}<h3>{T(*a)}</h3><p>{T(*b)}</p></div>" for i, a, b in need)}</section></div>"""
 
 def pages():
-    """(path, title, description, body) of every lesson"""
+    """(path, title, description, body) of every course page and lesson"""
     for t, (name, _, ls) in TRACKS.items():
+        yield ROOT[t], f'[[{name[0]} | Vintidia Academy||{name[1]} | أكاديمية فينتيديا]]', T(*COURSE[t][1]), course(t)
         for i, (slug, title, intro, body) in enumerate(ls):
-            sw = ''.join(f'<a href="{{{{home}}}}{ROOT[k]}"{" aria-current=true" if k == t else ""}>{{{{i:{v[1]}}}}}{T(*v[0])}</a>' for k, v in TRACKS.items())
             last = i == len(ls) - 1
-            nxt = '{{home}}academy/' if last else '{{home}}' + url(t, i + 1)
-            prev = f'<a class="pv" href="{{{{home}}}}{url(t, i - 1)}">{{{{i:arrow-right}}}}{T("Previous lesson", "الدرس السابق")}</a>' if i else ''
-            yield url(t, i), f'[[{title[0]} | Vintidia Academy||{title[1]} | أكاديمية فينتيديا]]', T(*intro), f'''<section class="band lh"><div class="wrap"><p><a href="{{{{home}}}}academy/">{T("Academy", "الأكاديمية")}</a> / <a href="{{{{home}}}}{ROOT[t]}">{T(*name)}</a></p><h1>{T(*title)}</h1><p>{T(*intro)}</p></div></section>
-<div class="wrap les"><aside><nav class="sw" aria-label="{T("Choose a course", "اختر الدورة")}">{sw}</nav><details open><summary><span class="pg" data-t="{t}" data-x="{T("# of % lessons done", "أنهيت # من % دروس")}">{T(f"{len(ls)} lessons", f"{len(ls)} دروس")}</span>{{{{i:chevron-down}}}}</summary><div class="br"><i></i></div><ol class="ll" data-t="{t}">{items(t, i)}</ol></details><p class="me" hidden><b></b><button type="button" data-out>{T("Log out", "تسجيل الخروج")}</button></p></aside>
-<article class="doc ls" data-done="{t}/{slug}">{body}<footer><a class="btn" data-next href="{nxt}">{T("Finish the course", "أنهِ الدورة") if last else T("Done, next lesson", "تم، الدرس التالي")}</a>{prev}</footer></article></div>'''
+            nxt = f'<a class="fw" data-next href="{{{{home}}}}{ROOT[t] if last else url(t, i + 1)}"><span><small>{T("Done", "تم") if last else T("Done. Next lesson", "تم. الدرس التالي")}</small><strong>{T("Finish the course", "أنهِ الدورة") if last else T(*ls[i + 1][1])}</strong></span>{{{{i:arrow-right}}}}</a>'
+            prev = f'<a class="bk" href="{{{{home}}}}{url(t, i - 1)}">{{{{i:arrow-right}}}}{T("Previous", "السابق")}</a>' if i else ''
+            side = ''.join(LINK(t, k, f'<span>{T(*l[1])}</span>', k == i) for k, l in enumerate(ls))
+            yield url(t, i), f'[[{title[0]} | Vintidia Academy||{title[1]} | أكاديمية فينتيديا]]', T(*intro), f"""<div class="cr"><div class="cr-bar"><div class="wrap"><p class="cr-bc"><a href="{{{{home}}}}academy/">{T("Academy", "الأكاديمية")}</a><span>/</span><a href="{{{{home}}}}{ROOT[t]}">{T(*name)}</a></p>{switch(t)}</div></div>
+<div class="wrap cr-les les"><aside><details open><summary>{done(t)}{{{{i:chevron-down}}}}</summary><div class="br"><i></i></div><ol class="ll" data-t="{t}">{side}</ol></details></aside>
+<article class="doc ls" data-done="{t}/{slug}"><header class="cr-h"><span>{T(f"Lesson {i + 1} of {len(ls)}", f"الدرس {i + 1} من {len(ls)}")}</span><h1>{T(*title)}</h1><p>{T(*intro)}</p></header>{body}<footer class="cr-nx">{prev}{nxt}</footer></article></div></div>"""
