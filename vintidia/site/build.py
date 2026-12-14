@@ -3,8 +3,8 @@
    python3 build.py            -> ../public/preview (noindex)
    python3 build.py --out DIR  -> DIR/preview, to test before replacing the preview
    python3 build.py --live     -> ../public (backs up index.html first)"""
-import re, shutil, subprocess, sys, time, hashlib, pathlib
-here = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(here)); from content import GEN; import lessons
+import re, shutil, subprocess, sys, time, hashlib, pathlib, zipfile
+here = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(here)); from content import GEN; import lessons, sdkdocs
 live = '--live' in sys.argv
 out = here.parent / 'public' / ('' if live else 'preview')
 if '--out' in sys.argv: out = pathlib.Path(sys.argv[sys.argv.index('--out') + 1]) / 'preview'
@@ -24,6 +24,10 @@ for v, name in (('light', 'logo-ar'), ('dark', 'logo-ar-white')):
     s = re.sub(r'viewBox="[^"]*" width="[^"]*" height="[^"]*"', 'viewBox="56 22 464 116" width="464" height="116"', s, count=1)
     s = s.replace('translate(347.38 -54.40)', 'translate(347.38 -88.40)')  # centre the mark on the word
     (A / f'{name}.svg').write_text(s)
+# Rates.zip: the SDK example, always the tested files of Vintidia Core
+with zipfile.ZipFile(A / 'academy/Rates.zip', 'w', zipfile.ZIP_DEFLATED) as z:
+    for p in sorted(lessons.RATES.rglob('*')):
+        if p.is_file(): z.writestr(zipfile.ZipInfo('Rates/' + str(p.relative_to(lessons.RATES)), (2026, 12, 14, 0, 0, 0)), p.read_bytes(), zipfile.ZIP_DEFLATED)
 ver = hashlib.md5(b''.join((here / 'assets' / f).read_bytes() for f in ('site.css', 'new.css', 'site.js', 'home.css', 'home.js')) + b''.join(x.read_bytes() for x in sorted((here / 'assets/ind').glob('*.svg')))).hexdigest()[:8]
 SIGNUP_CONNECTED = False  # True once sign-up creates real accounts; until then the form must not ask visitors for a password on the live site
 assert not live or SIGNUP_CONNECTED, 'sign-up is not connected to an account system yet'
@@ -48,6 +52,7 @@ def sources():  # (name, path, meta, body) of every page: pages/*.html, then the
     for name in PAGES:
         top, body = (here / 'pages' / f'{name}.html').read_text().split('\n---\n', 1)
         yield name, '' if name == 'home' else name.replace('-', '/') + '/', dict(l.split(': ', 1) for l in top.splitlines()), body
+    yield 'developers', *sdkdocs.reference()
     for path, title, desc, body in lessons.pages(): yield 'academy', path, {'title': title, 'desc': desc}, body
 for name, page, meta, body in sources():
     for i, lang in enumerate(('en', 'ar')):

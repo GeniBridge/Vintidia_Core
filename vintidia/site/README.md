@@ -17,3 +17,4 @@ Static site in English and Arabic. Brand: /srv/Vintidia-Brand-Kit_last.
 - `systems.py`: the business systems in the home hero window (example data, labelled on the page). Add one to `SYSTEMS` with a short name in `SHORT`, and it joins the switch above the window.
   Also `MINI` (the six industry cards) and `BILLS` (the payment demo) on the home page. The drawings in `assets/ind` are now used only on the industries and membership pages.
 - `assets/home.css`, `assets/home.js`: loaded on the home page only; every class starts with `x-`. The founder wants no developer code on the home page.
+- `sdkdocs.py`: the connection SDK in English and Arabic: Academy course "Connect other systems" (`academy/build/sdk/`, 9 lessons) and the reference page `developers/sdk/`. Both open with a developer account. The code and `Rates.zip` come from `/srv/vintidia_core/examples/Rates`; when `docs/SDK.md` there changes, change this file too.

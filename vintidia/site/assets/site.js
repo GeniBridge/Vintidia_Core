@@ -165,6 +165,9 @@
     for (const k in otp) if (old.otp?.[k]?.state && old.otp[k].state !== 'send') otp[k] = old.otp[k]; const start = Math.min(history.state?.s || 0, old.far || 0); far = old.far || 0; history.replaceState({ s: start }, ''); go(start, false); if (v('slug') || v('business')) ask(0);
   }
 
+  // Copy buttons on code
+  $$('.cp').forEach(b => { const first = b.textContent; b.onclick = async () => { const c = $('code', b.closest('figure')); try { await navigator.clipboard.writeText(c.textContent); b.textContent = b.dataset.ok; setTimeout(() => b.textContent = first, 1800); } catch { getSelection().selectAllChildren(c); } }; });
+
   // Academy: finished lessons are remembered in this browser, in both languages
   const ll = $$('.ll');
   if (ll.length) {
@@ -174,7 +177,6 @@
 }); };
     draw(); addEventListener('pageshow', draw); const les = $('[data-done]'), side = $('.les details'); if (side && innerWidth <= 900) side.open = false;
     if (les) $('[data-next]', les).addEventListener('click', () => { try { localStorage.setItem(KEY, JSON.stringify([...new Set([...read(), les.dataset.done])])); } catch {} });
-    $$('.cp').forEach(b => { const first = b.textContent; b.onclick = async () => { const c = $('code', b.closest('figure')); try { await navigator.clipboard.writeText(c.textContent); b.textContent = b.dataset.ok; setTimeout(() => b.textContent = first, 1800); } catch { getSelection().selectAllChildren(c); } }; });
   }
 
   // Academy accounts: register, log in, log out. The server decides who opens a lesson; this only shows the right buttons.

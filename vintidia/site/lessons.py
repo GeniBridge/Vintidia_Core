@@ -1,11 +1,13 @@
-"""Academy lessons, English and Arabic. Two ways: "use" (customers) and "build" (developers).
+"""Academy lessons, English and Arabic. Courses: "use" (customers), "build" and "sdk" (developers).
 
 Screens: assets/academy/NAME-en.webp and NAME-ar.webp, taken from a real Vintidia Core with example names.
 Code: read from academy/Bookings/, a plugin that is tested and passes every upload check. Change it there, run its tests, then build.
+The sdk course and the reference page (sdkdocs.py) read the code of /srv/vintidia_core/examples/Rates, which the Core tests check.
 """
 import html, pathlib, re
 
 HERE = pathlib.Path(__file__).parent / 'academy' / 'Bookings'
+RATES = pathlib.Path(__file__).resolve().parents[2] / 'vintidia_core/examples/Rates'
 T = lambda en, ar: f'[[{en}||{ar}]]'
 P = lambda en, ar: f'<p>{T(en, ar)}</p>'
 H = lambda en, ar: f'<h2>{T(en, ar)}</h2>'
@@ -15,12 +17,12 @@ def IS(*rows): return '<dl class="is">' + ''.join(f'<div><dt>{T(*a)}</dt><dd>{T(
 def SHOT(n, en, ar): return f'<figure class="sc"><a href="{{{{base}}}}assets/academy/{n}-{{{{lang}}}}.webp" target="_blank" rel="noopener"><img src="{{{{base}}}}assets/academy/{n}-{{{{lang}}}}.webp" width="1400" height="800" loading="lazy" alt="{T(en, ar)}"></a></figure>'
 safe = lambda s: re.sub(r'[\[\]{}|]', lambda m: f'&#{ord(m.group())};', html.escape(s, quote=False))  # page code never meets the site's own [[ ]] and {{ }}
 def CODE(title, text): return f'<figure class="file" dir="ltr"><figcaption><span>{title}</span><button type="button" class="cp" data-ok="{T("Copied", "تم النسخ")}">{T("Copy", "نسخ")}</button></figcaption><pre tabindex="0"><code>{safe(text.strip(chr(10)))}</code></pre></figure>'
-def FILE(path, start=None, end=None):
-    f = next(HERE.glob(path)); s = f.read_text()
+def FILE(path, start=None, end=None, at=None):
+    at = at or HERE; f = next(at.glob(path)); s = f.read_text()
     if start: a = s.index(start); b = s.index(end, a) if end else len(s); s = s[a:b].rstrip()
     ls = s.split('\n'); pad = min((len(l) - len(l.lstrip()) for l in ls[1:] if l.strip()), default=0) if start else 0
     if start: a0 = f.read_text().index(start); pad = a0 - f.read_text().rfind('\n', 0, a0) - 1; s = '\n'.join([ls[0]] + [l[pad:] if l[:pad].strip() == '' else l for l in ls[1:]])
-    return CODE('modules/Bookings/' + re.sub(r'\d{4}_\d\d_\d\d_\d{6}', '…', str(f.relative_to(HERE))), s)
+    return CODE(('modules/Bookings/' if at == HERE else 'Rates/') + re.sub(r'\d{4}_\d\d_\d\d_\d{6}', '…', str(f.relative_to(at))), s)
 
 USE = [
  ('sign-in', ('Sign in and look around', 'سجّل الدخول وتعرّف على المكان'), ('Open Vintidia for the first time and learn where things are.', 'افتح فينتيديا لأول مرة واعرف مكان كل شيء.'),
@@ -121,21 +123,23 @@ CHANGELOG.md''') + P('This course does not use the folder <code dir="ltr">resour
  ('publish', ('Zip, check and install', 'اضغطها وافحصها وثبّتها'), ('Send your plugin as one .zip file. Vintidia checks it before anything is installed.', 'أرسل إضافتك كملف ‎.zip‎ واحد. تفحصها فينتيديا قبل تثبيت أي شيء.'),
   DO(('Raise the version in <code dir="ltr">module.json</code> and write what changed in <code dir="ltr">CHANGELOG.md</code>.', 'ارفع الإصدار في <code dir="ltr">module.json</code> واكتب ما تغيّر في <code dir="ltr">CHANGELOG.md</code>.'), ('Zip the folder itself, so <code dir="ltr">Bookings/</code> is at the top of the file.', 'اضغط المجلد نفسه ليكون <code dir="ltr">Bookings/</code> في أعلى الملف.')) + CODE('Terminal', 'cd modules && zip -r Bookings.zip Bookings') +
   DO(('On the system that will use it, open <b>Tools</b>, then <b>Plugins</b>.', 'على النظام الذي سيستخدمها افتح <b>الأدوات</b> ثم <b>الإضافات</b>.'), ('Choose the file, then <b>Check the plugin</b>.', 'اختر الملف ثم <b>فحص الإضافة</b>.'), ('All checks passed? Choose <b>Install</b>.', 'نجحت كل الفحوصات؟ اختر <b>تثبيت</b>.')) + SHOT('check', 'The report after uploading Bookings.zip', 'التقرير بعد رفع Bookings.zip') +
-  H('If a check fails', 'إذا فشل أحد الفحوصات') + IS((('A text has no translation', 'نص بلا ترجمة'), ('Add it to both language files.', 'أضفه إلى ملفي اللغتين.')), (('Wrong table name', 'اسم جدول خاطئ'), ('Start it with the plugin name.', 'ابدأه باسم الإضافة.')), (('Contacts another server', 'يتصل بخادم آخر'), ('Not allowed in uploaded plugins. Talk to us if you need it.', 'غير مسموح في الإضافات المرفوعة. راسلنا إذا احتجت إليه.')), (('Same or older version', 'إصدار مساوٍ أو أقدم'), ('An update needs a higher version.', 'التحديث يحتاج إلى إصدار أعلى.'))) +
+  H('If a check fails', 'إذا فشل أحد الفحوصات') + IS((('A text has no translation', 'نص بلا ترجمة'), ('Add it to both language files.', 'أضفه إلى ملفي اللغتين.')), (('Wrong table name', 'اسم جدول خاطئ'), ('Start it with the plugin name.', 'ابدأه باسم الإضافة.')), (('Contacts another server', 'يتصل بخادم آخر'), ('Use the connection SDK. <a href="{{home}}academy/build/sdk/">Learn it here</a>.', 'استخدم أداة الاتصال SDK. <a href="{{home}}academy/build/sdk/">تعلّمها هنا</a>.')), (('Same or older version', 'إصدار مساوٍ أو أقدم'), ('An update needs a higher version.', 'التحديث يحتاج إلى إصدار أعلى.'))) +
   H('The finished plugin', 'الإضافة الكاملة') + P('<a href="{{base}}assets/academy/Bookings.zip" download>Download Bookings.zip</a> and compare it with yours. To offer your own plugin in the marketplace, <a href="mailto:{{contact}}?subject=Marketplace%20plugin">write to us</a>.', '<a href="{{base}}assets/academy/Bookings.zip" download>نزّل Bookings.zip</a> وقارنها بإضافتك. ولعرض إضافتك في المتجر <a href="mailto:{{contact}}?subject=Marketplace%20plugin">راسلنا</a>.')),
 ]
-TRACKS = {'use': (('Use Vintidia', 'استخدم فينتيديا'), 'users', USE), 'build': (('Build a plugin', 'ابنِ إضافة'), 'code', BUILD)}
-url = lambda t, i: f'academy/{t}/' + ('' if i == 0 else TRACKS[t][2][i][0] + '/')
+from sdkdocs import SDK  # noqa: E402 (needs the helpers above)
+TRACKS = {'use': (('Use Vintidia', 'استخدم فينتيديا'), 'users', USE), 'build': (('Build a plugin', 'ابنِ إضافة'), 'code', BUILD), 'sdk': (('Connect other systems', 'اربط أنظمة أخرى'), 'plug-connected', SDK)}
+ROOT = {'use': 'academy/use/', 'build': 'academy/build/', 'sdk': 'academy/build/sdk/'}  # the server opens everything under build/ for developers only
+url = lambda t, i: ROOT[t] + ('' if i == 0 else TRACKS[t][2][i][0] + '/')
 def items(t, cur=None): return ''.join(f'<li><a href="{{{{home}}}}{url(t, i)}" data-l="{t}/{l[0]}"{" aria-current=page" if i == cur else ""}><i><b>{i + 1}</b>{{{{i:check}}}}</i><span>{T(*l[1])}</span></a></li>' for i, l in enumerate(TRACKS[t][2]))
 
 def pages():
     """(path, title, description, body) of every lesson"""
     for t, (name, _, ls) in TRACKS.items():
         for i, (slug, title, intro, body) in enumerate(ls):
-            sw = ''.join(f'<a href="{{{{home}}}}academy/{k}/"{" aria-current=true" if k == t else ""}>{{{{i:{v[1]}}}}}{T(*v[0])}</a>' for k, v in TRACKS.items())
+            sw = ''.join(f'<a href="{{{{home}}}}{ROOT[k]}"{" aria-current=true" if k == t else ""}>{{{{i:{v[1]}}}}}{T(*v[0])}</a>' for k, v in TRACKS.items())
             last = i == len(ls) - 1
             nxt = '{{home}}academy/' if last else '{{home}}' + url(t, i + 1)
             prev = f'<a class="pv" href="{{{{home}}}}{url(t, i - 1)}">{{{{i:arrow-right}}}}{T("Previous lesson", "الدرس السابق")}</a>' if i else ''
-            yield url(t, i), f'[[{title[0]} | Vintidia Academy||{title[1]} | أكاديمية فينتيديا]]', T(*intro), f'''<section class="band lh"><div class="wrap"><p><a href="{{{{home}}}}academy/">{T("Academy", "الأكاديمية")}</a> / <a href="{{{{home}}}}academy/{t}/">{T(*name)}</a></p><h1>{T(*title)}</h1><p>{T(*intro)}</p></div></section>
+            yield url(t, i), f'[[{title[0]} | Vintidia Academy||{title[1]} | أكاديمية فينتيديا]]', T(*intro), f'''<section class="band lh"><div class="wrap"><p><a href="{{{{home}}}}academy/">{T("Academy", "الأكاديمية")}</a> / <a href="{{{{home}}}}{ROOT[t]}">{T(*name)}</a></p><h1>{T(*title)}</h1><p>{T(*intro)}</p></div></section>
 <div class="wrap les"><aside><nav class="sw" aria-label="{T("Choose a course", "اختر الدورة")}">{sw}</nav><details open><summary><span class="pg" data-t="{t}" data-x="{T("# of % lessons done", "أنهيت # من % دروس")}">{T(f"{len(ls)} lessons", f"{len(ls)} دروس")}</span>{{{{i:chevron-down}}}}</summary><div class="br"><i></i></div><ol class="ll" data-t="{t}">{items(t, i)}</ol></details><p class="me" hidden><b></b><button type="button" data-out>{T("Log out", "تسجيل الخروج")}</button></p></aside>
 <article class="doc ls" data-done="{t}/{slug}">{body}<footer><a class="btn" data-next href="{nxt}">{T("Finish the course", "أنهِ الدورة") if last else T("Done, next lesson", "تم، الدرس التالي")}</a>{prev}</footer></article></div>'''
