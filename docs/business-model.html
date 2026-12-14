@@ -1,0 +1,349 @@
+<title>Vintidia business model</title>
+<meta name="claude:search" content="Business model and plan for Vintidia, a modular business software company starting with shops in Egypt. A reader sees the offer, prices, customer economics, sales channels, stages, risks and decisions, and can change costs and growth in a calculator to see cash and break-even. White and royal blue report with charts and tables. Also called a business plan or financial plan.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE work: a plan to read and decide from
+   IDEA a growth curve that must cross a cost line; every later section moves that crossing
+   PICTURE paying customers over 36 months in three cases against the break-even line
+   COLOUR royal blue field, white ground, azure second, green only for money kept
+   TYPE Plus Jakarta Sans, the Vintidia brand face
+   LAYOUT blue band with title and figures, chart beneath; phone stacks in the same order */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1430);--ink:light-dark(#0b225f,#eaf0ff);--text:light-dark(#42506f,#b9c6e6);--line:light-dark(#dde5f3,#26355f);--tint:light-dark(#f1f5fd,#121e42);--blue:light-dark(#1747c2,#7fb0ff);--azure:light-dark(#4ea8ff,#4ea8ff);--pale:light-dark(#b9d3fb,#33528f);--green:light-dark(#0b7a5f,#4fd0a8);--field:#1747c2}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--text);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1120px;margin-inline:auto}
+h1,h2,h3{color:var(--ink);line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(25px,3vw,34px);font-weight:600;max-width:27em}
+h3{font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+p{margin:12px 0 0;max-width:70ch}
+b,strong{color:var(--ink);font-weight:600}
+a{color:var(--blue)}
+ul,ol{margin:12px 0 0;padding-left:20px;max-width:70ch}
+li{margin-top:6px}
+.top{background:var(--field);color:#dbe7ff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 44px);padding-bottom:40px}
+.top h1{color:#fff;font-size:clamp(32px,4.4vw,50px);font-weight:600}
+.top p{font-size:18px;max-width:62ch}
+.top b{color:#fff}
+.top .st{font-size:14px;color:#c3d6ff;margin-top:14px}
+.head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:end}
+.kf{margin:0;display:grid;gap:14px}
+.kf div{display:grid;grid-template-columns:8.6em 1fr;gap:14px;align-items:baseline;border-top:1px solid rgba(255,255,255,.28);padding-top:12px}
+.kf dt{font-size:24px;font-weight:600;color:#fff;letter-spacing:-.02em;white-space:nowrap}
+.kf dd{margin:0;font-size:14px;line-height:1.45}
+section{padding-block:clamp(34px,4.4vw,60px);border-top:1px solid var(--line)}
+section.first{border:0;padding-top:30px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 48px;margin-top:24px}
+.two>div>p:first-of-type{margin-top:6px}
+.scroll{overflow-x:auto;margin-top:22px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
+th{font-weight:600;color:var(--ink);text-align:left;border-bottom:2px solid var(--ink);padding:8px 16px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:11px 16px 11px 0;vertical-align:top}
+td:first-child{color:var(--ink);font-weight:600}
+.days td:first-child{white-space:nowrap}
+td:last-child,th:last-child{padding-right:0}
+.num td:not(:first-child),.num th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig{position:relative;height:340px;margin-top:18px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;font-size:14px}
+.fig text{fill:var(--text);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.cap{font-size:14px;margin-top:10px;max-width:90ch}
+.strip{display:flex;height:74px;margin-top:22px;border-radius:8px;overflow:hidden}
+.strip i{display:block}
+.key{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 20px;max-width:none;font-size:14px}
+.key li{margin:0;border-top:4px solid var(--c);padding-top:8px}
+.key b{display:block;font-size:20px}
+.calc{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:40px;margin-top:24px;align-items:start}
+.calc label{display:block;font-size:14px;margin-top:16px}
+.calc label span{display:flex;justify-content:space-between;gap:10px}
+.calc output{color:var(--ink);font-weight:600;white-space:nowrap}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--blue)}
+.seg{display:flex;background:var(--tint);border-radius:10px;padding:4px}
+.seg button{flex:1;border:0;background:none;color:var(--text);font:inherit;font-size:15px;min-height:44px;border-radius:8px;cursor:pointer}
+.seg [aria-pressed=true]{background:var(--field);color:#fff;font-weight:600}
+.seg button:focus-visible,input:focus-visible{outline:2px solid var(--azure);outline-offset:2px}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px;margin:0}
+.res dt{font-size:14px;line-height:1.4}
+.res dd{margin:2px 0 0;font-size:25px;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.route{list-style:none;padding:0;margin:26px 0 0;max-width:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.route li{margin:0;padding:24px 18px 0 0;position:relative;border-top:6px solid var(--azure);font-size:14.5px;line-height:1.5}
+.route li:first-child{border-color:var(--field)}
+.route li:before{content:"";position:absolute;top:-13px;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:5px solid var(--blue)}
+.route p{margin-top:8px}
+.gate{background:var(--tint);border-radius:8px;padding:10px 12px}
+.ask{background:var(--field);color:#dbe7ff;border:0}
+.ask h2,.ask b,.ask td:first-child,.ask th{color:#fff}
+.ask td{border-color:rgba(255,255,255,.25)}
+.ask th{border-color:#fff}
+.src{font-size:14px}
+@media(max-width:900px){.head,.calc{grid-template-columns:minmax(0,1fr);gap:28px}.route{grid-template-columns:minmax(0,1fr)}.route li{border-top:0;border-left:6px solid var(--azure);padding:0 0 24px 22px}.route li:first-child{border-color:var(--azure)}.route li:before{top:0;left:-13px}.key{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.res{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{height:300px}table{font-size:14px}.num{font-size:13px}.num th,.num td{padding-right:8px}.stack thead{display:none}.stack tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td:first-child{font-size:17px}.stack td[data-l]::before{content:attr(data-l) ": ";color:var(--ink);font-weight:600}.ask .stack tr{border-color:rgba(255,255,255,.25)}.ask td[data-l]::before{color:#fff}}
+@media print{@page{size:A4;margin:14mm 0}@page:first{margin-top:0}.top{margin-top:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-size:13px}section{padding-block:24px}tr,.fig,.route li,.strip,.key,.calc{break-inside:avoid}h2,h3{break-after:avoid}}
+</style>
+
+<header class="top band"><div class="in head">
+  <div><h1>Vintidia business model 2027–2030</h1>
+  <p><b>Sell one complete system to Egyptian shops first, and earn from monthly subscriptions.</b> Open partners, outside developers and new countries only when paying customers prove each step.</p>
+  <p class="st">Proposal for the founder’s approval, 14 December 2026. Forecasts are calculated from stated assumptions. They are not results.</p></div>
+  <dl class="kf"><div><dt id="k1">EGP 844</dt><dd>average a customer pays per month, before VAT</dd></div>
+  <div><dt id="k2">EGP 683</dt><dd>of that is left after payment fees, hosting and support</dd></div>
+  <div><dt id="k3">220 shops</dt><dd>cover fixed costs of EGP 150,000 a month, before the cost of winning new customers</dd></div></dl>
+</div></header>
+
+<main>
+<section class="first band"><div class="in">
+  <h2>Growth and retention decide everything: the expected case reaches about 820 customers in three years</h2>
+  <div class="fig"><svg id="c1" role="img" aria-label="Paying customers over 36 months after launch: cautious about 300, expected about 820, strong about 1,710. The line at 220 customers covers fixed costs of EGP 150,000 a month."></svg></div>
+  <p class="cap">Month 1 is the public launch, after the pilot. The EGP 150,000 monthly cost is an example, not your real cost. Replace it in the calculator below.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>One engine earns the money. The other activities bring customers or keep them</h2>
+  <p>Your plan describes five businesses. Starting five at once would split a small team. This model keeps all five but gives each one a job and an opening moment.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Activity</th><th>Its job</th><th>How it earns</th><th>Opens</th></tr></thead><tbody>
+  <tr><td>Products (SaaS)</td><td data-l="Job">The engine: a complete system for one industry at a time</td><td data-l="Earns">Monthly and yearly plans, paid add-ons, extra branches and users</td><td data-l="Opens">Now, as a pilot</td></tr>
+  <tr><td>Services</td><td data-l="Job">Pay part of the costs while subscriptions grow</td><td data-l="Earns">Fixed-price projects, set-up visits, yearly support</td><td data-l="Opens">Now, with limits</td></tr>
+  <tr><td>Partners</td><td data-l="Job">Bring and serve customers outside your own reach</td><td data-l="Earns">More subscriptions; a commission is paid only on collected money</td><td data-l="Opens">At 100 paying customers</td></tr>
+  <tr><td>Academy</td><td data-l="Job">Teach customers so they stay; prepare developers</td><td data-l="Earns">Free at first; a paid certificate exam later</td><td data-l="Opens">Free courses at launch</td></tr>
+  <tr><td>Developers and marketplace</td><td data-l="Job">Cover special needs the team should not build</td><td data-l="Earns">20% of each outside plugin sale</td><td data-l="Opens">At 300 paying customers</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>The first customer is a shop with one to three branches that has outgrown its notebook or old till</h2>
+  <div class="two">
+    <div><h3>Why shops first</h3><p>In 2017 Egypt had about 2.2 million small wholesale and retail businesses, more than half of all establishments under 50 employees. One thousand customers would be less than 0.05% of them. A café needs the same system plus a menu and kitchen orders, so cafés and restaurants come second.</p></div>
+    <div><h3>What the shop buys</h3><p>One system in Arabic and English: point of sale, products, stock, invoices and customers. It does not buy “a platform”. It buys a faster till, stock it can trust and a clear figure at the end of the day.</p></div>
+    <div><h3>What the first version must do well</h3><ul><li>Keep selling when the internet stops, then send the sales later</li><li>Work with common barcode readers and receipt printers</li><li>Import products from Excel in one visit</li><li>Close the cash drawer and show the difference</li><li>Be ready to connect to the tax authority’s e-receipt system</li></ul></div>
+    <div><h3>Why choose Vintidia</h3><ul><li>It starts as a till and grows with the business, with the same login and data</li><li>Arabic is designed in, not translated later</li><li>Each person sees only the screens for their role</li><li>The whole price is clear: no charge for each small feature</li></ul><p>These are the reasons we will test. The pilot must show which one makes shops pay.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Your prices fit the market: keep EGP 499, 999 and 1,999, and define clearly what each includes</h2>
+  <div class="fig" style="height:270px"><svg id="c2" role="img" aria-label="Monthly prices in EGP. Kashir 299 and 799. Solo POS 499, 999, 1,499 and 2,999. Daftra 733, 1,225 and 2,448. Vintidia 499, 999 and 1,999."></svg></div>
+  <p class="cap">Monthly billing, EGP. Kashir and Solo POS from their own pages, December 2026. Daftra as reported by a competitor’s comparison page, September 2026. What each plan includes differs.</p>
+  <div class="scroll"><table class="num"><thead><tr><th>Plan</th><th>Starter</th><th>Professional</th><th>Business</th></tr></thead><tbody>
+  <tr><td>Per month</td><td>499</td><td>999</td><td>1,999</td></tr>
+  <tr><td>Per year (10 months)</td><td>4,990</td><td>9,990</td><td>19,990</td></tr>
+  <tr><td>Branches</td><td>1</td><td>2</td><td>5</td></tr>
+  <tr><td>Users</td><td>3</td><td>8</td><td>20</td></tr>
+  <tr><td>Industry plugins</td><td>All</td><td>All</td><td>All</td></tr>
+  <tr><td>Add-ons included</td><td>None</td><td>1</td><td>3</td></tr>
+  <tr><td>Support</td><td>Standard</td><td>Priority</td><td>Priority</td></tr>
+  </tbody></table></div>
+  <div class="two"><div><h3>Simple rules</h3><ul><li>Every plan includes the full system for the industry. Plans differ by size, not by missing basics.</li><li>Extra branch EGP 299 a month; extra user EGP 79.</li><li>Add-on plugins EGP 99 to 399 a month.</li><li>14-day trial without a card.</li><li>Prices are shown before VAT. Your accountant must confirm this.</li></ul></div>
+  <div><h3>Getting the first customers</h3><ul><li>The first 50 shops keep their price for 24 months and get a free set-up visit.</li><li>Later, a set-up visit costs EGP 1,500 and is free with a yearly plan.</li><li>Enterprise starts only with a written agreement. Its minimum is EGP 6,000 a month.</li><li>No free plan: support for free shops would cost more than it brings.</li></ul></div></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>From every EGP 100 a customer pays, about EGP 81 stays before commissions and team costs</h2>
+  <div class="strip" aria-hidden="true"><i style="width:3.1%;background:var(--ink)"></i><i style="width:5.3%;background:var(--azure)"></i><i style="width:10.7%;background:var(--pale)"></i><i style="width:7%;background:var(--blue)"></i><i style="flex:1;background:var(--green)"></i></div>
+  <ul class="key"><li style="--c:var(--ink)"><b>3</b>Payment fee: 2.75% + EGP 3</li><li style="--c:var(--azure)"><b>5</b>Hosting and messages: EGP 45 per customer</li><li style="--c:var(--pale)"><b>11</b>Support: EGP 90 per customer</li><li style="--c:var(--blue)"><b>7</b>Affiliates, first year only, if 35% of customers come from them</li><li style="--c:var(--green)"><b>74</b>Left for team, marketing and profit in the first year</li></ul>
+  <div class="scroll"><table class="num"><thead><tr><th>Average month</th><th>Starter</th><th>Professional</th><th>Business</th></tr></thead><tbody id="t1"></tbody></table></div>
+  <p>One Professional customer is worth more than two Starter customers, because support and hosting cost almost the same. Sales should lead with Professional. Starter is the way in.</p>
+  <p class="cap">Assumptions: 55% Starter, 35% Professional, 10% Business; 40% pay yearly; EGP 75 of add-ons and extras per customer on average (not included in the table). Hosting and support costs are estimates to check in the pilot.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Test the plan with your own costs</h2>
+  <div class="calc"><div>
+    <div class="seg" role="group" aria-label="Growth case"><button type="button" data-k="cautious" aria-pressed="false">Cautious</button><button type="button" data-k="base" aria-pressed="true">Expected</button><button type="button" data-k="strong" aria-pressed="false">Strong</button></div>
+    <label for="fx"><span>Fixed costs per month <output id="ofx"></output></span><input type="range" id="fx" min="50000" max="500000" step="10000" value="150000"></label>
+    <label for="sv"><span>Profit from services per month <output id="osv"></output></span><input type="range" id="sv" min="0" max="200000" step="5000" value="0"></label>
+    <label for="ch"><span>Customers lost per month <output id="och"></output></span><input type="range" id="ch" min="1.5" max="8" step="0.5" value="4"></label>
+    <label for="ca"><span>Cost to win one customer <output id="oca"></output></span><input type="range" id="ca" min="500" max="8000" step="250" value="2500"></label>
+    <label for="pr"><span>Average paid per month <output id="opr"></output></span><input type="range" id="pr" min="400" max="1800" step="1" value="844"></label>
+  </div><div>
+    <dl class="res" aria-live="polite"><div><dt>First month without a loss</dt><dd id="r1"></dd></div><div><dt>Cash needed until then</dt><dd id="r2"></dd></div><div><dt>Customers after 36 months</dt><dd id="r3"></dd></div><div><dt>Monthly subscriptions, month 36</dt><dd id="r4"></dd></div><div><dt>Months to earn back one sale</dt><dd id="r5"></dd></div><div><dt>Value of one customer ÷ cost to win</dt><dd id="r6"></dd></div></dl>
+    <div class="fig" style="height:300px"><svg id="c3" role="img" aria-label="Total cash over time for the chosen assumptions"></svg></div>
+  </div></div>
+  <p class="cap">Total cash, starting six months before launch with fixed costs and no income. Fixed costs stay the same for the whole period, so raise them if you plan to hire. Tax, equipment and loan costs are not included. Yearly payments are spread over the year, so real cash arrives earlier than shown.</p>
+  <div class="scroll"><table class="num"><thead><tr><th>At EGP 150,000 fixed costs</th><th>Cautious</th><th>Expected</th><th>Strong</th></tr></thead><tbody id="t2"></tbody></table></div>
+  <p><b>What this shows:</b> in the cautious case the company does not cover EGP 150,000 of fixed costs within three years. Keep the team small until the pilot proves demand, and use service projects to lower the cash you need.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Sell the first customers yourself, then pay partners only for money collected</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Channel</th><th>What they do</th><th>What they earn</th><th>Starts</th></tr></thead><tbody>
+  <tr><td>Founder and team</td><td data-l="Work">Visit shops in one area, install, learn, improve</td><td data-l="Earn">Salary</td><td data-l="Starts">Pilot</td></tr>
+  <tr><td>Website and search</td><td data-l="Work">One page for each industry, with a real demo in Arabic</td><td data-l="Earn">Advertising budget, only inside the cost limit</td><td data-l="Starts">Launch</td></tr>
+  <tr><td>Affiliates</td><td data-l="Work">Send a customer through a personal link</td><td data-l="Earn">20% of plan payments for the customer’s first 12 months</td><td data-l="Starts">100 customers</td></tr>
+  <tr><td>Resellers</td><td data-l="Work">Sell, install, train and give first-line support</td><td data-l="Earn">25% margin for as long as they support the customer</td><td data-l="Starts">100 customers</td></tr>
+  <tr><td>Agencies</td><td data-l="Work">Add Vintidia to their own projects</td><td data-l="Earn">Affiliate or reseller terms, plus their own service fees</td><td data-l="Starts">100 customers</td></tr>
+  </tbody></table></div>
+  <div class="two"><div><h3>Why 20% for 12 months</h3><p>HubSpot pays 30% for up to one year. A lifetime commission of 30% would take more than a third of what each customer leaves, for ever. A one-year limit is easy to explain and can be improved later. A promise for life cannot be taken back.</p></div>
+  <div><h3>Rules that protect both sides</h3><ul><li>The first valid link in 90 days gets the customer.</li><li>One sale pays one partner: affiliate or reseller, never both.</li><li>Commission is counted before VAT and paid 30 days after the payment.</li><li>A refund cancels its commission. No commission on your own purchases.</li><li>No commission on outside plugins.</li></ul></div></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Give developers 80% and one simple rule, because a new marketplace needs them more than they need it</h2>
+  <div class="two"><div><h3>The offer</h3><p>The developer keeps 80% after the payment fee and refunds. Vintidia keeps 20%. On a plugin sold for EGP 200, the payment fee is EGP 8.50, the developer receives EGP 153.20 and Vintidia keeps EGP 38.30.</p><p>Shopify takes nothing on a developer’s first one million dollars and 15% after that, plus a 2.9% processing fee. A 30% share would be hard to defend with a few hundred customers. Certified developers get a badge and a better place in the marketplace, not a different share.</p></div>
+  <div><h3>The safety rule</h3><p>Today a plugin runs inside the system with full access. So until a separate, limited connection is ready:</p><ul><li>the developer sends the plugin;</li><li>automatic checks and a person on your team review it;</li><li>only Vintidia publishes it, and can switch it off at once.</li></ul><p>Later, outside plugins connect through an API with only the permissions the customer accepts.</p></div></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Academy and services support the product and must not become separate companies yet</h2>
+  <div class="two"><div><h3>Academy</h3><ul><li>The customer course is free. A shop that learns the system is more likely to stay.</li><li>The first developer course is free too, because good plugins are worth more than course fees now.</li><li>Add a paid certificate exam when at least ten outside plugins are on sale.</li><li>Start a paid membership only when there is enough new content every month.</li></ul></div>
+  <div><h3>Services</h3><ul><li>Accept work that pays well or produces a plugin you can sell again.</li><li>Take 50% before starting and the rest by milestones.</li><li>Never change the main system for one customer. Build a plugin instead.</li><li>Keep services at or below 40% of the team’s time in year 1 and 20% from year 3.</li><li>Digital marketing: offer it through partner agencies until there is a team for it.</li></ul></div></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Move to the next stage when the numbers are reached, not when the calendar says so</h2>
+  <ol class="route">
+  <li><h3>Pilot with 10 shops</h3><p>Build the shop system and install it separately for each shop. Invoice by hand. No automatic billing is needed yet.</p><p>About 11–16 weeks to build.</p><p class="gate"><b>Pass:</b> 10 shops pay, use it daily for 30 days, and 8 want to continue</p></li>
+  <li><h3>Public launch</h3><p>Sign-up, separate customer spaces, plans and online payment.</p><p>About 8–10 weeks, overlapping the pilot.</p><p class="gate"><b>Pass:</b> 100 paying customers, 4% or fewer lost per month</p></li>
+  <li><h3>Cafés and partners</h3><p>Menu and kitchen orders. Affiliates and the first resellers.</p><p id="g1"></p><p class="gate"><b>Pass:</b> 300 paying customers, 30% from partners</p></li>
+  <li><h3>Outside developers</h3><p>Limited API, five invited developers, then open applications.</p><p id="g2"></p><p class="gate"><b>Pass:</b> 500 customers, Egypt makes no loss, 10 outside plugins sold</p></li>
+  <li><h3>First new country</h3><p>United Arab Emirates first, then Saudi Arabia. Each needs its own tax, payment and legal check.</p><p id="g3"></p><p class="gate"><b>Pass:</b> 20 customers signed before opening an office</p></li>
+  </ol>
+  <p class="cap">Build times are for one developer. The 8–10 weeks come from the existing Core roadmap. The pilot figure combines 3–4 weeks from that roadmap with my allowance of 8–12 weeks for the shop plugins, which must be confirmed in the requirements. Customer timings are the expected case.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Hire when the work is there</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>When</th><th>People</th><th>Reason</th></tr></thead><tbody>
+  <tr><td>Pilot</td><td data-l="People">Founder (sales and product), one senior developer, one person for set-up and support</td><td data-l="Reason">Ten shops need close attention, not departments</td></tr>
+  <tr><td>100 customers</td><td data-l="People">Second developer, part-time accountant</td><td data-l="Reason">Billing and tax start to carry risk</td></tr>
+  <tr><td>Each 200 customers</td><td data-l="People">One more support person</td><td data-l="Reason">Matches the EGP 90 per customer support estimate, if one person costs about EGP 18,000 a month</td></tr>
+  <tr><td>300 customers</td><td data-l="People">Partner manager, plugin reviewer</td><td data-l="Reason">Partners and outside developers are now open</td></tr>
+  <tr><td>New country</td><td data-l="People">Local partner first, employee later</td><td data-l="Reason">Test demand before fixed costs</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Four legal and money points must be ready before real customers pay</h2>
+  <div class="two">
+  <div><h3>Personal data</h3><p>Egypt’s data protection law has been fully enforceable since 1 November 2026. Companies that process personal data need a licence or permit, and storing it outside Egypt needs a separate one. Ask a lawyer before collecting customers’ data, and check in which country the server is.</p></div>
+  <div><h3>Invoices and receipts</h3><p>The tax authority adds businesses to the e-receipt system in phases. A shop that has been named needs a linked point of sale. Vintidia must support this, and must issue correct invoices for its own subscriptions.</p></div>
+  <div><h3>Payments</h3><p>Sign with one Egyptian provider that supports cards and repeated payments. Offer bank transfer for yearly plans. Card data never touches Vintidia’s servers.</p></div>
+  <div><h3>Other people’s money</h3><p>VAT, developer shares and partner commissions are debts, not income. Keep them in separate accounts from the first day and report only Vintidia’s share as revenue.</p></div></div>
+  <p>Also needed: registered company details, terms of service, privacy and refund policies, and separate agreements for affiliates, resellers and developers. A local lawyer should review them.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Seven numbers to read every month</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Number</th><th>Target</th><th>If it fails</th></tr></thead><tbody>
+  <tr><td>Trials that become paying</td><td data-l="Target">20% or more</td><td data-l="If it fails">Improve the first-day set-up before buying more ads</td></tr>
+  <tr><td>Customers lost per month</td><td data-l="Target">4% in year 1, 3% in year 2</td><td data-l="If it fails">Stop new features; call every customer who left</td></tr>
+  <tr><td>Monthly subscription income</td><td data-l="Target">About EGP 155,000 by month 12</td><td data-l="If it fails">Stay in the current stage</td></tr>
+  <tr><td>Average paid per customer</td><td data-l="Target">EGP 844 or more</td><td data-l="If it fails">Lead with Professional; check the add-ons</td></tr>
+  <tr><td>Cost to win a customer</td><td data-l="Target">Under EGP 5,000, paid back in 8 months</td><td data-l="If it fails">Stop that channel</td></tr>
+  <tr><td>Share left after direct costs</td><td data-l="Target">75% or more</td><td data-l="If it fails">Look at support time per customer</td></tr>
+  <tr><td>Months of cash left</td><td data-l="Target">6 or more</td><td data-l="If it fails">Freeze hiring; add service work</td></tr>
+  </tbody></table></div>
+  <p class="cap">Published figures for software sold to small businesses often show 3–7% of customers lost per month, so 4% is a fair first target. The other targets are my proposals.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>The biggest risk is building too much before ten shops pay</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Risk</th><th>What we do</th><th>Warning sign</th></tr></thead><tbody>
+  <tr><td>Too many products</td><td data-l="Action">One industry until its stage is passed</td><td data-l="Sign">Work starts on a plugin no shop asked for</td></tr>
+  <tr><td>Cheaper local tills</td><td data-l="Action">Win on stock accuracy, branches and service, not price</td><td data-l="Sign">More than half of lost sales are about price</td></tr>
+  <tr><td>Till stops during sales</td><td data-l="Action">Works offline, tested backups, support by phone in shop hours</td><td data-l="Sign">Any shop unable to sell for 15 minutes</td></tr>
+  <tr><td>Data leak or unsafe plugin</td><td data-l="Action">Separate database per customer, reviews, two-step sign-in for staff</td><td data-l="Sign">A plugin asks for access it does not need</td></tr>
+  <tr><td>Services take over</td><td data-l="Action">Limit on team time</td><td data-l="Sign">Product releases stop for a month</td></tr>
+  <tr><td>Prices fall behind inflation</td><td data-l="Action">Review prices every year, with 60 days’ notice</td><td data-l="Sign">Support and hosting pass 20% of income</td></tr>
+  </tbody></table></div>
+  <p><b>Stop rule:</b> if fewer than five of the ten pilot shops are paying 60 days after the tenth shop starts, do not launch. Change the offer or the industry first.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>What changed from your first document</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Subject</th><th>Your document</th><th>This model</th><th>Why</th></tr></thead><tbody>
+  <tr><td>Start</td><td data-l="Before">Several products, retail and restaurants</td><td data-l="Now">Shops, then cafés</td><td data-l="Why">Only the Projects plugin exists today</td></tr>
+  <tr><td>First 3 months</td><td data-l="Before">Products, accounts, billing, onboarding</td><td data-l="Now">Build the shop system and start the pilot, invoiced by hand</td><td data-l="Why">Proves demand before 8–10 weeks of billing work</td></tr>
+  <tr><td>Developer share</td><td data-l="Before">70, 75 or 80%</td><td data-l="Now">80% for everyone</td><td data-l="Why">Attracts the first developers; easier to explain</td></tr>
+  <tr><td>Affiliates</td><td data-l="Before">15–30% recurring, four levels</td><td data-l="Now">20% for 12 months, none on outside plugins</td><td data-l="Why">The old rates could leave a loss on plugin sales</td></tr>
+  <tr><td>Academy</td><td data-l="Before">Paid membership, developers only</td><td data-l="Now">Free courses for customers and developers, paid exam later</td><td data-l="Why">Keeps customers and grows the marketplace</td></tr>
+  <tr><td>New countries</td><td data-l="Before">Prepared in months 10–12</td><td data-l="Now">After 500 customers and no loss in Egypt</td><td data-l="Why">Each country adds tax, payment and legal cost</td></tr>
+  </tbody></table></div>
+  <p>Kept from your document: the prices, the 14-day trial, the 90-day referral window, one account for several companies and branches, one finance system, and “own the platform”.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>The first 90 days</h2>
+  <div class="scroll"><table class="stack days"><thead><tr><th>Days</th><th>Founder</th><th>Development</th></tr></thead><tbody>
+  <tr><td>1–15</td><td data-l="Founder">Visit 20 shops and watch how they sell. Start the company, tax and data-protection questions with an accountant and a lawyer</td><td data-l="Development">Write the shop requirements from those visits. Confirm the build time</td></tr>
+  <tr><td>16–45</td><td data-l="Founder">Choose 10 pilot shops and agree a price with each. Ask two payment providers for offers</td><td data-l="Development">Products, stock and point of sale. Security and backups</td></tr>
+  <tr><td>46–75</td><td data-l="Founder">At the end of this period, install the first three shops yourself, with the till, products and stock</td><td data-l="Development">Invoices, customers, offline selling, Excel import</td></tr>
+  <tr><td>76–90</td><td data-l="Founder">Send the first invoices. Fix the date of the decision to continue, change or stop: 60 days after the tenth shop starts</td><td data-l="Development">Fix what the first shops report. Install the others as the build is ready</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="ask band"><div class="in">
+  <h2>Approve these six points and the work can start</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Decision</th><th>Proposal</th></tr></thead><tbody>
+  <tr><td>First industry</td><td>Shops in Egypt, then cafés and restaurants</td></tr>
+  <tr><td>Plans</td><td>EGP 499, 999 and 1,999 before VAT, with the limits in this document</td></tr>
+  <tr><td>Affiliates and resellers</td><td>20% for 12 months; 25% margin for resellers who give support</td></tr>
+  <tr><td>Developers</td><td>80% share; only Vintidia reviews and publishes</td></tr>
+  <tr><td>Academy</td><td>Free for customers and for the first developer course</td></tr>
+  <tr><td>Growth</td><td>Each stage opens only when its numbers are reached</td></tr>
+  </tbody></table></div>
+  <p><b>Needed from the founder:</b> real monthly costs, cash available, company registration details, the country of the server, and the name of the accountant and lawyer.</p>
+</div></section>
+
+<section class="band src"><div class="in">
+  <h2>Sources</h2>
+  <ul><li>Prices: <a href="https://kashir.net/blog/cashier-software-prices-egypt-2026">Kashir</a>, <a href="https://www.getsolopos.com/free-pos-download">Solo POS</a>, <a href="https://cutme.org/compare/daftra">Daftra as reported by Cutme</a></li>
+  <li>Commissions: <a href="https://www.hubspot.com/partners/affiliates">HubSpot affiliates</a>, <a href="https://shopify.dev/docs/apps/launch/distribution/revenue-share">Shopify revenue share</a></li>
+  <li>Law: <a href="https://www.aoshearman.com/en/insights/ao-shearman-on-data/egypt-personal-data-protection-law-grace-period-ends-and-full-compliance-is-required">A&amp;O Shearman on the data protection law</a>, <a href="https://inyad.com/en-eg/blog/egypt-e-receipt">Inyad on the e-receipt</a> (a software seller’s guide, to confirm with the tax authority)</li>
+  <li>Customers lost per month: <a href="https://www.saastr.com/which-is-the-churn-benchmark-for-saas">SaaStr</a>, <a href="https://kalungi.com/blog/saas-churn-rate-benchmarks">Kalungi</a></li>
+  <li>Seen only as search results, to confirm: payment fee of 2.75% + EGP 3 (<a href="https://paymob.com/en/pricing">Paymob</a>) and the 2017 count of businesses (<a href="https://www.oecd.org/en/publications/sme-and-entrepreneurship-policy-in-egypt_195d9c43-en/full-report/sme-and-entrepreneurship-performance-and-characteristics-in-egypt_a963c2a5.html">OECD</a>)</li></ul>
+</div></section>
+</main>
+
+<script>{
+const $=s=>document.querySelector(s),n0=v=>Math.round(v).toLocaleString('en-US'),egp=v=>'EGP '+n0(v),mil=v=>v>=1e6?'EGP '+(v/1e6).toFixed(1)+'m':egp(Math.round(v/1000)*1000);
+const PLAN={Starter:499,Professional:999,Business:1999},MIX=[.55,.35,.1],YEAR=1-.4*2/12,ADD=75,HOST=45,SUP=90,fee=v=>v*.0275+3;
+const ARPA=Object.values(PLAN).reduce((a,p,i)=>a+p*MIX[i],0)*YEAR+ADD,left=p=>p-fee(p)-HOST-SUP;
+const CASE={cautious:[5,.6,5.5],base:[10,1.5,4],strong:[15,3,3]},NAME={cautious:'Cautious',base:'Expected',strong:'Strong'};
+// one model for every figure on the page
+function run({start,step,churn,fixed=150000,svc=0,cac=2500,price=ARPA}){
+  const g=left(price),aff=.2*.35*price,c=churn/100,news=[],cust=[0],cash=[0];let n=0,k=0,be=0;
+  for(let m=0;m<6;m++){k-=fixed-svc;cash.push(k)}
+  for(let m=1;m<=36;m++){const a=start+step*(m-1);news.push(a);n=n*(1-c)+a;
+    const first=news.reduce((s,x,i)=>m-1-i<12?s+x*(1-c)**(m-1-i):s,0),p=n*g-first*aff-a*cac-fixed+svc;
+    if(!be&&p>=0)be=m;k+=p;cash.push(k);cust.push(n)}
+  return{cust,cash,be,need:-Math.min(...cash),g,aff,life:g/c,price}}
+const of=(k,o={})=>run({start:CASE[k][0],step:CASE[k][1],churn:CASE[k][2],...o});
+const A=Object.fromEntries(Object.keys(CASE).map(k=>[k,of(k)]));
+const T=(x,y,t,a='start',c='')=>`<text x="${x}" y="${y}" text-anchor="${a}"${c}>${t}</text>`;
+const L=(x1,y1,x2,y2,s='var(--line)',w=1,d='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${s}" stroke-width="${w}" ${d}/>`;
+
+function growth(){const s=$('#c1'),W=s.clientWidth,H=s.clientHeight,l=48,r=W<520?78:128,t=16,b=34,X=m=>l+m/36*(W-l-r),Y=v=>H-b-v/1800*(H-t-b);let o='';
+  for(const v of[0,600,1200,1800])o+=L(l,Y(v),W-r,Y(v))+T(l-10,Y(v)+5,n0(v),'end');
+  for(const m of[0,12,24,36])o+=T(X(m),H-8,m?(W<520?m:'Month '+m):'Launch',m?'middle':'start');
+  const path=k=>A[k].cust.map((v,m)=>(m?'L':'M')+X(m)+' '+Y(v)).join('');
+  o+=`<path d="${path('base')}L${X(36)} ${Y(0)}L${X(0)} ${Y(0)}Z" fill="var(--field)" opacity=".13"/>`;
+  for(const[k,c,w]of[['cautious','var(--pale)',3],['strong','var(--azure)',3],['base','var(--blue)',5]]){const v=A[k].cust[36];o+=`<path d="${path(k)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/><circle cx="${X(36)}" cy="${Y(v)}" r="5" fill="${c}"/>`+T(X(36)+12,Y(v)-2,n0(v),'start',' style="fill:var(--ink);font-weight:600;font-size:18px"')+T(X(36)+12,Y(v)+15,NAME[k])}
+  const q=150000/A.base.g;o+=L(l,Y(q),W-r,Y(q),'var(--green)',2,'stroke-dasharray="6 5"')+L(l+14,Y(1640)+26,l+14,Y(q)-3,'var(--green)',1.5)+T(l+8,Y(1640),n0(q)+' customers cover','start',' style="fill:var(--green)"')+T(l+8,Y(1640)+18,'EGP 150,000 of fixed costs','start',' style="fill:var(--green)"');
+  s.innerHTML=o}
+
+function market(){const s=$('#c2'),W=s.clientWidth,H=s.clientHeight,l=86,r=24,D=[['Kashir',[299,799]],['Solo POS',[499,999,1499,2999]],['Daftra',[733,1225,2448]],['Vintidia',[499,999,1999]]],X=v=>l+v/3000*(W-l-r),h=(H-30)/4;let o='';
+  for(const v of[0,1000,2000,3000])o+=L(X(v),0,X(v),H-28)+T(X(v),H-8,n0(v),'middle');
+  D.forEach(([n,p],i)=>{const y=h*i+h/2+8,me=i===3,c=me?'var(--blue)':'var(--azure)';o+=L(X(p[0]),y,X(p.at(-1)),y,me?'var(--blue)':'var(--pale)',me?6:4)+T(0,y+5,n,'start',me?' style="fill:var(--ink);font-weight:700"':'')+p.map(v=>`<circle cx="${X(v)}" cy="${y}" r="${me?10:7}" fill="${c}"/>`+T(X(v),y-15,n0(v),'middle',me?' style="fill:var(--ink);font-weight:600"':'')).join('')});s.innerHTML=o}
+
+const val=id=>+$('#'+id).value;let kind='base',now;
+function cash(){const s=$('#c3'),W=s.clientWidth,H=s.clientHeight,l=66,r=14,t=16,b=32,d=now.cash,raw=Math.max(...d)-Math.min(...d),st=[2e5,5e5,1e6,2e6,5e6,1e7,2e7].find(x=>raw/x<=5)||5e7,lo=Math.floor(Math.min(...d)/st)*st,hi=Math.ceil(Math.max(...d)/st)*st,X=m=>l+m/42*(W-l-r),Y=v=>t+(hi-v)/(hi-lo||1)*(H-t-b);let o='';
+  for(let v=lo;v<=hi+1;v+=st)o+=L(l,Y(v),W-r,Y(v),v===0?'var(--ink)':'var(--line)',v===0?1.5:1)+T(l-8,Y(v)+5,v?(v<0?'−':'')+Math.abs(v/1e6)+'m':'0','end');
+  for(const m of[6,18,30,42])o+=T(X(m),H-6,m===6?'Launch':(W<520?m-6:'Month '+(m-6)),m===42?'end':'middle');
+  const i=d.indexOf(Math.min(...d));
+  o+=L(X(6),t,X(6),H-b,'var(--line)',1,'stroke-dasharray="3 4"')+`<path d="${d.map((v,m)=>(m?'L':'M')+X(m)+' '+Y(v)).join('')}" fill="none" stroke="var(--blue)" stroke-width="4" stroke-linejoin="round"/><circle cx="${X(i)}" cy="${Y(d[i])}" r="6" fill="var(--blue)"/>`+T(Math.max(l+60,Math.min(W-r-60,X(i))),Y(d[i])-14,'Lowest: −'+mil(-d[i]),'middle',' style="fill:var(--ink);font-weight:600"');s.innerHTML=o}
+function calc(){now=of(kind,{churn:val('ch'),fixed:val('fx'),svc:val('sv'),cac:val('ca'),price:val('pr')});
+  $('#ofx').textContent=egp(val('fx'));$('#osv').textContent=egp(val('sv'));$('#och').textContent=val('ch')+'%';$('#oca').textContent=egp(val('ca'));$('#opr').textContent=egp(val('pr'));
+  $('#r1').textContent=now.be?'Month '+now.be:'After month 36';$('#r2').textContent=mil(now.need)+(now.be?'':'+');$('#r3').textContent=n0(now.cust[36]);$('#r4').textContent=mil(now.cust[36]*now.price);
+  const m=now.g-now.aff;$('#r5').textContent=m>0?(val('ca')/m).toFixed(1):'Never';$('#r6').textContent=Math.max(0,now.life/val('ca')).toFixed(1)+'×';cash()}
+document.querySelectorAll('.seg button').forEach(x=>x.onclick=()=>{kind=x.dataset.k;document.querySelectorAll('.seg button').forEach(y=>y.setAttribute('aria-pressed',y===x));$('#ch').value=CASE[kind][2];calc()});
+document.querySelectorAll('.calc input').forEach(x=>x.oninput=calc);
+
+const row=(h,f)=>`<tr><td>${h}</td>${f.map(v=>`<td>${v}</td>`).join('')}</tr>`,P=Object.values(PLAN).map(p=>p*YEAR),all=Object.values(A);
+$('#t1').innerHTML=row('Received, with yearly discount',P.map(n0))+row('Payment fee',P.map(p=>n0(fee(p))))+row('Hosting and support',P.map(()=>n0(HOST+SUP)))+row('Left',P.map(p=>`<b>${n0(left(p))}</b>`));
+$('#t2').innerHTML=row('New customers, month 1',Object.values(CASE).map(c=>c[0]))+row('Added to that each month',Object.values(CASE).map(c=>c[1]))+row('Lost per month',Object.values(CASE).map(c=>c[2]+'%'))+[12,24,36].map(m=>row('Customers, month '+m,all.map(a=>n0(a.cust[m])))).join('')+row('Subscriptions, month 36',all.map(a=>mil(a.cust[36]*ARPA)))+row('First month without a loss',all.map(a=>a.be||'After 36'))+row('Cash needed',all.map(a=>mil(a.need)+(a.be?'':'+')));
+$('#k1').textContent=egp(ARPA);$('#k2').textContent=egp(A.base.g);$('#k3').textContent=n0(150000/A.base.g)+' shops';
+[['g1',100],['g2',300],['g3',500]].forEach(([i,v])=>$('#'+i).textContent='Opens around month '+A.base.cust.findIndex(x=>x>=v)+' after launch.');
+calc();const ro=new ResizeObserver(()=>{growth();market();cash()});['#c1','#c2','#c3'].forEach(x=>ro.observe($(x)));growth();market();
+}</script>
