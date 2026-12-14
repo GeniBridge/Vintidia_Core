@@ -2,7 +2,7 @@
 
 // Version of the core. Plugins declare which core versions they work with ("core" in module.json).
 return [
-    'version' => '1.1.0',
+    'version' => '1.3.0',
 
     // Developer mode: for writing plugins, never on a system with real customers. Only in the .env file (docs/SDK.md).
     // dev_plugins_path: a folder with plugins being written; they are used as they are, without a .zip.

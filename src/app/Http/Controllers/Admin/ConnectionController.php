@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Admin\Perms;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\HookController;
 use App\Models\AdminLog;
@@ -104,15 +103,7 @@ class ConnectionController extends Controller
 
     public function createKey() { return view('admin.api-key', ['groups' => $this->scopes()]); }
 
-    /** Only permissions that plugins really offer through the API. */
-    private function scopes(): array
-    {
-        $used = collect(app('router')->getRoutes()->getRoutes())->filter(fn ($x) => str_starts_with($x->uri(), 'api/v1/'))->flatMap(fn ($x) => $x->gatherMiddleware())
-            ->filter(fn ($m) => is_string($m) && str_starts_with($m, 'scope:'))->flatMap(fn ($m) => explode(',', substr($m, 6)))->unique()->all();
-        $out = [];
-        foreach (Perms::groups() as $rows) foreach ($rows as $row => $perms) if ($p = array_intersect_key($perms, array_flip($used))) $out[$row] = $p;
-        return $out;
-    }
+    private function scopes(): array { return \App\Sdk\Scopes::rows(); }
 
     public function storeKey(Request $r)
     {

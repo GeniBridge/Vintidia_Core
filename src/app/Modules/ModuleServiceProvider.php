@@ -40,6 +40,9 @@ abstract class ModuleServiceProvider extends ServiceProvider
     /** Runs when another system sends a message for this connection; its signature is already checked. $do(App\Sdk\Event $event). */
     protected function webhook(string $key, \Closure $do): void { $this->modules()->add('webhooks', $this->name(), compact('key', 'do')); }
 
+    /** An event connected plugins can listen to; $can is the permission they need. Send it with App\Apps\Events::fire('project.created', [...]). */
+    protected function event(string $name, string $can): void { $this->modules()->add('events', $this->name(), compact('name', 'can')); }
+
     /** Views used as view('projects::index'). */
     protected function views(string $dir): void { $this->loadViewsFrom($dir, $this->name()); }
 

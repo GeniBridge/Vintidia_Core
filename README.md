@@ -38,6 +38,10 @@ Plugins work with other systems only through the connection SDK: **Tools → Con
 
 Developer mode (`CORE_DEV_MODE=true` in `.env`, then recreate the container) adds **Tools → Developer**, draft uploads and practice connections. Never on a system with real customers. On your own computer: `./docker/dev/start.sh`.
 
+## Connected plugins
+
+Outside developers never upload code. They download our SDK (`sdk/php`), run their plugin on their own computer and see it here under Tools → Connected plugins. How it works: [docs/APPS.md](docs/APPS.md).
+
 ## Languages
 
 English, Arabic and Italian come with the code. Any other language is added per installation from **System → Languages** (permission `languages.manage`), with no code change:

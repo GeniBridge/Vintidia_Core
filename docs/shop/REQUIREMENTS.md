@@ -216,7 +216,7 @@ Every requirement above has at least one test with its number in the name. In ad
 | S1 | First type of shop? | Shops with barcoded ready items (section 2) |
 | S2 | Pilot equipment? | Windows computer, Chrome, 80 mm USB printer. Tablets later |
 | S3 | Sale on account in version 1? | Yes, but after the first three shops start |
-| S4 | Is PostgreSQL approved? | Yes, before any money table |
+| S4 | Is PostgreSQL approved? | Founder, 14 December 2026: yes, later. It must still come before the first money table |
 | S5 | Italian in the shop plugins? | Not for the pilot. This needs a change to the Core rule and the upload check; it saves translation work |
 | S6 | Who lends or buys the test printer, reader and drawer? | One set for development, needed in the first week |
 

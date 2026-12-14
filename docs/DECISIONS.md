@@ -13,6 +13,9 @@ Last updated: 14 December 2026. Only the founder moves a line from "Proposed" or
 | Connection SDK | Any plugin can connect to other systems through an API. Built in Core 1.1.0 ([SDK.md](SDK.md)) | 14 Dec 2026 |
 | Developer mode | Developers can test their plugins while writing them ([SDK.md §5](SDK.md)) | 14 Dec 2026 |
 | Several projects | One customer can have several projects on the SaaS, each with its own membership (answers O11; [SAAS.md §9](SAAS.md)) | 14 Dec 2026 |
+| Developers and our code | Outside developers use Vintidia Core only on a test system run by Vintidia. They may not download or copy the Core code (answers O15). `docker/dev` is for our own team only | 14 Dec 2026 |
+| PostgreSQL | Yes, but later, not now | 14 Dec 2026 |
+| Outside developers: method | The same logic as Shopify: developers download our SDK, their plugin runs on their side, no migrations and no code in our system. Built in Core 1.2.0 ([APPS.md](APPS.md)). Uploaded plugins are only for our own team | 14 Dec 2026 |
 
 ## Proposed (needs approval)
 
@@ -45,4 +48,4 @@ Last updated: 14 December 2026. Only the founder moves a line from "Proposed" or
 | O12 | ~~Which industry launches first in the SaaS?~~ Answered 14 Dec 2026: shops | First edition and first business plugins |
 | O13 | Free trial: one for each customer, or one for each project? | Recommendation: one for each customer, so a trial cannot be repeated with new projects |
 | O14 | Several projects of one customer: separate payments, or one monthly invoice? | Recommendation: separate payments first; one invoice later |
-| O15 | May outside developers receive the developer kit, which contains the Core code? | The kit is ready. Until this is decided, they can upload drafts on a test system run by Vintidia |
+| O15 | ~~May outside developers receive the developer kit?~~ Answered 14 Dec 2026: no | They get the SDK instead, which holds none of the Core code (APPS.md) |

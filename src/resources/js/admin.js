@@ -63,6 +63,10 @@ if (grid) {
     $$('[data-show-card]', panel).forEach((i) => i.addEventListener('change', () => { const slot = $$('[data-card]', grid).find((x) => x.dataset.card === i.value); if (i.checked) save(!slot); else { drop(slot); save(); } }));
 }
 
+// dashboard cards of connected plugins load after the page; the answer is made by this system, not by the plugin
+document.querySelectorAll('[data-load]').forEach(async (el) => { try { const r = await fetch(el.dataset.load, { headers: { 'X-Requested-With': 'XMLHttpRequest' } }); if (!r.ok) throw 0; el.innerHTML = await r.text(); } catch { el.firstElementChild.textContent = el.dataset.fail; } });
+// a button of a connected plugin may ask first
+document.addEventListener('submit', e => { const q = e.target.dataset?.ask; if (q && !confirm(q)) e.preventDefault(); });
 // delete confirmation
 const del = $('#del');
 if (del) del.addEventListener('show.bs.modal', (e) => { const b = e.relatedTarget; $('form', del).action = b.dataset.url; $('[data-name]', del).textContent = b.dataset.name; });

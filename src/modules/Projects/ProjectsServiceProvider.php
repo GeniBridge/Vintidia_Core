@@ -12,6 +12,7 @@ class ProjectsServiceProvider extends ModuleServiceProvider
     {
         $this->routes(__DIR__.'/routes.php');
         $this->api(__DIR__.'/api.php');
+        foreach (['project.created', 'project.changed', 'project.deleted'] as $e) $this->event($e, 'projects.view');
         $this->views(__DIR__.'/resources/views');
         $this->translations(__DIR__.'/lang');
 

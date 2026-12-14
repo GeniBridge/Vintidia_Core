@@ -15,7 +15,8 @@ The dashboard starter (`/srv/dashboard_starter`) becomes **one core** that every
 | 7 | [SAAS.md](SAAS.md) | Self-service: customer signs up, chooses industry, gets compatible plugins, included in the membership or paid add-ons |
 | 8 | [DECISIONS.md](DECISIONS.md) | What is decided, what is proposed, and open questions for the founder |
 | 9 | [shop/REQUIREMENTS.md](shop/REQUIREMENTS.md) | The first industry: what the shop system must do, with build order and time ([visit questions](shop/VISITS.md)) |
-| 10 | [SDK.md](SDK.md) | How plugins work with other systems through an API, and Developer mode for writing and testing plugins |
+| 10 | [SDK.md](SDK.md) | For our own plugins: other systems through an API, and Developer mode |
+| 11 | [APPS.md](APPS.md) | Connected plugins: how outside developers write plugins with the SDK; their code never enters the system |
 
 Related:
 - Design rules and components: [../DESIGN.md](../DESIGN.md)

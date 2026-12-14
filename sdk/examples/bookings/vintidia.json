@@ -1,0 +1,13 @@
+{
+  "name": { "en": "Bookings", "ar": "الحجوزات", "it": "Prenotazioni" },
+  "description": "Appointments and who they are for",
+  "pages": [
+    { "key": "home", "title": { "en": "All bookings", "ar": "كل الحجوزات", "it": "Tutte" }, "menu": true },
+    { "key": "edit", "title": { "en": "New booking", "ar": "حجز جديد", "it": "Nuova" }, "menu": true }
+  ],
+  "cards": [
+    { "key": "next", "title": { "en": "Next bookings", "ar": "الحجوزات القادمة", "it": "Prossime prenotazioni" } }
+  ],
+  "permissions": ["projects.view"],
+  "events": ["project.created"]
+}

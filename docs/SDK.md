@@ -1,7 +1,8 @@
 # Connection SDK and Developer mode
 
+> For plugins of **our own team**, which run inside the Core. Outside developers use the SDK in `sdk/php`: [APPS.md](APPS.md).
+
 Version 1, Core 1.1.0, 14 December 2026. Status: built and tested. Working example: [`examples/Rates`](../examples/Rates).
-The website explains the same for developers in English and Arabic (`/srv/vintidia/site/sdkdocs.py`). Change both together.
 
 A plugin may talk to other systems only through this SDK. The upload check refuses any other way.
 
@@ -125,9 +126,9 @@ CORE_DEV_PLUGINS_PATH=/plugins     # optional: a folder with plugins being writt
 }
 ```
 
-### On your own computer
+### On your own computer (Vintidia team only)
 
-Needs Docker and a copy of Vintidia Core.
+Outside developers never receive this kit or the Core code (founder, 14 December 2026); they use a test system that we run. Needs Docker and a copy of Vintidia Core.
 
 ```sh
 ./docker/dev/start.sh            # http://localhost:8080
